@@ -1,0 +1,588 @@
+2|Sharptalon's Claw|30|20|2450|331|0|81:100
+23|Ursangous's Paw|24|20|1950|331|0|81:100
+24|Shadumbra's Head|27|20|2200|331|0|81:100
+25|Stonetalon Standstill|25|23|2000|331|0|76:100
+104|The Coastal Menace|20|15|1550|40|3|
+152|The Coast Isn't Clear|19|10|1450|40|0|
+185|Tiger Mastery|31|28|1250|33|0|
+186|Tiger Mastery|33|28|1300|33|0|
+187|Tiger Mastery|35|28|2050|33|0|
+188|Tiger Mastery|37|28|2850|33|0|
+189|Bloodscalp Ears|35|30|2050|33|0|21:100,87:-500
+190|Panther Mastery|31|28|1250|33|0|
+191|Panther Mastery|33|28|1300|33|0|
+192|Panther Mastery|38|28|2150|33|0|
+193|Panther Mastery|40|28|3150|33|0|
+194|Raptor Mastery|34|28|1350|33|0|
+195|Raptor Mastery|36|28|1400|33|0|
+196|Raptor Mastery|41|28|2450|33|0|
+197|Raptor Mastery|43|28|3600|33|0|
+201|Investigate the Camp|32|28|255|33|0|21:50,87:-250
+208|Big Game Hunter|43|28|5350|33|4|
+209|Skullsplitter Tusks|42|37|3450|33|0|21:100,87:-500
+213|Hostile Takeover|36|31|2800|33|0|21:100,87:-500
+216|Between a Rock and a Thistlefur|24|21|1950|331|0|76:100
+232|Errand for Apothecary Zinge|45|38|390|1497|0|68:10
+235|The Ashenvale Hunt|20|20|155|1637|0|81:10
+247|The Hunt Completed|30|20|3050|331|0|81:150
+338|The Green Hills of Stranglethorn|40|30|4700|33|0|
+339|Chapter I|40|30|780|33|0|
+340|Chapter II|40|30|780|33|0|
+341|Chapter III|40|30|780|33|0|
+342|Chapter IV|40|30|780|33|0|
+348|Stranglethorn Fever|45|40|5850|33|0|21:200,87:-1000
+442|Assault on Fenris Isle|24|10|1950|130|4|68:100
+451|A Recipe For Death|18|9|2050|130|3|68:200
+461|The Hidden Niche|18|12|680|130|0|68:50
+480|The Weaver|22|10|1750|130|2|68:100
+491|Wand to Bethor|18|12|1700|130|3|68:150
+493|Journey to Hillsbrad Foothills|20|19|1150|130|0|68:75
+494|Time To Strike|20|19|780|267|0|68:50
+495|The Crown of Will|39|34|300|1497|0|
+496|Elixir of Suffering|22|19|175|267|0|68:25
+498|The Rescue|22|17|2200|267|2|76:150
+499|Elixir of Suffering|22|19|1750|267|0|68:100
+501|Elixir of Pain|24|21|1950|267|4|68:100
+502|Elixir of Pain|24|21|1450|267|0|68:75
+503|Gol'dir|36|29|2800|267|0|76:100
+506|Blackmoore's Legacy|36|29|2100|267|0|76:75
+507|Lord Aliden Perenolde|42|29|4300|267|0|
+508|Taretha's Gift|40|29|3900|267|2|76:150
+509|Elixir of Agony|28|24|2300|267|0|68:100
+513|Elixir of Agony|28|24|1150|267|0|68:50
+515|Elixir of Agony|30|24|3050|267|3|68:150
+516|Beren's Peril|21|16|1250|130|0|68:75
+517|Elixir of Agony|30|24|1200|267|0|68:50
+518|The Crown of Will|39|34|2250|267|0|68:100
+519|The Crown of Will|41|34|3300|267|0|68:100
+520|The Crown of Will|43|34|4450|267|0|68:150
+521|The Crown of Will|43|34|3600|267|0|68:100
+524|Elixir of Agony|30|24|3650|267|0|68:200
+527|Battle of Hillsbrad|24|19|1950|267|0|68:100
+528|Battle of Hillsbrad|25|19|2000|267|0|68:100
+529|Battle of Hillsbrad|26|19|2100|267|0|68:100
+530|A Husband's Revenge|20|10|1550|130|0|68:100
+532|Battle of Hillsbrad|26|19|2100|267|0|68:100
+533|Infiltration|34|29|2700|267|0|76:100
+535|Valik|34|29|270|36|0|
+539|Battle of Hillsbrad|28|19|2300|267|0|68:100
+541|Battle of Hillsbrad|30|19|2450|267|0|68:100
+544|Prison Break In|33|30|3300|267|0|68:150
+545|Dalaran Patrols|35|30|2050|36|0|68:75
+546|Souvenirs of Death|25|20|2550|267|0|68:150
+547|Humbert's Sword|30|26|3050|267|3|68:150
+549|WANTED: Syndicate Personnel|22|17|1750|267|0|68:100
+550|Battle of Hillsbrad|32|19|2550|267|3|68:100
+552|Helcular's Revenge|33|29|2650|267|0|68:100
+553|Helcular's Revenge|33|29|3300|267|0|68:150
+556|Stone Tokens|33|30|2650|267|0|68:100
+557|Bracers of Binding|33|30|2650|267|0|68:100
+566|WANTED: Baron Vardus|40|35|3150|267|0|68:100
+567|Dangerous!|28|19|2300|267|3|68:100
+568|The Defense of Grom'gol|36|33|2800|33|0|76:100
+569|The Defense of Grom'gol|37|33|2850|33|0|76:100
+570|Mok'thardin's Enchantment|38|33|2150|33|0|76:100
+571|Mok'thardin's Enchantment|41|33|2450|33|0|76:100
+573|Mok'thardin's Enchantment|44|33|4650|33|0|76:150
+575|Supply and Demand|31|26|1250|33|0|21:100,87:-500
+576|Keep An Eye Out|42|37|2550|33|0|21:150,87:-750
+577|Some Assembly Required|36|31|1400|33|0|21:100,87:-500
+581|Hunt for Yenniku|34|30|2000|33|0|530:100
+582|Headhunting|37|30|2100|33|2|530:100
+583|Welcome to the Jungle|30|28|245|33|0|
+584|Bloodscalp Clan Heads|41|30|3300|33|0|530:100
+585|Speaking with Nezzliok|40|30|2350|33|0|530:75
+587|Up to Snuff|41|37|1650|33|0|21:100,87:-500
+588|The Fate of Yenniku|45|30|390|33|0|530:25
+589|The Singing Crystals|45|30|3900|33|0|530:100
+594|Message in a Bottle|45|45|2900|33|0|
+595|The Bloodsail Buccaneers|41|37|2450|33|0|21:75,87:-375
+596|Bloody Bone Necklaces|37|30|2100|33|0|530:100
+598|Split Bone Necklace|42|30|3450|33|2|530:100
+600|Venture Company Mining|41|30|3300|33|3|21:100,87:-500
+604|The Bloodsail Buccaneers|43|37|3600|33|0|21:100,87:-500
+605|Singing Blue Shards|35|30|2750|33|0|21:100,87:-500
+606|Scaring Shaky|41|30|3300|33|0|21:25
+607|Return to MacKinley|41|30|2450|33|0|21:75
+608|The Bloodsail Buccaneers|45|37|4850|33|3|21:150,87:-750
+609|Voodoo Dues|44|30|3750|33|0|21:100,87:-500
+613|Cracking Maury's Foot|44|30|4650|33|3|21:150,87:-750
+617|Akiris by the Bundle|43|38|3600|33|0|21:100,87:-500
+621|Zanzil's Secret|44|35|3750|33|0|21:100,87:-500
+624|Cortello's Riddle|43|35|3600|33|0|
+628|Excelsior|38|31|2850|33|0|21:100,87:-500
+629|The Vile Reef|37|30|2850|33|0|530:100
+635|Crystal in the Mountains|35|30|1350|45|0|
+638|Trollbane|37|32|710|33|0|530:25
+639|Sigil of Strom|37|32|2850|45|0|530:100
+640|The Broken Sigil|40|32|3150|45|0|76:100
+641|Sigil of Thoradin|40|32|315|45|0|530:25
+642|The Princess Trapped|37|30|2850|45|0|
+643|Sigil of Arathor|41|32|3300|45|0|530:100
+644|Sigil of Trollbane|42|32|3450|45|0|530:100
+646|Trol'kalar|42|32|4300|45|4|530:150
+651|Stones of Binding|38|30|2850|45|0|
+652|Breaking the Keystone|42|30|3450|45|0|
+655|Hammerfall|34|29|270|45|0|76:25
+662|Deep Sea Salvage|40|35|3150|45|0|21:100,87:-500
+663|Land Ho!|35|35|690|45|0|21:25,87:-125
+664|Drowned Sorrows|40|35|3150|45|0|21:100,87:-500
+665|Sunken Treasure|40|35|3150|45|0|21:100,87:-500
+667|Death From Below|44|35|4650|45|2|21:150,87:-750
+671|Foul Magics|33|30|2650|45|0|530:100
+672|Raising Spirits|34|29|2700|45|0|76:100
+673|Foul Magics|40|35|3150|45|3|530:100
+676|The Hammer May Fall|32|30|2550|267|0|530:100
+677|Call to Arms|32|30|2550|45|0|76:100
+678|Call to Arms|38|30|2850|45|0|76:100
+679|Call to Arms|40|30|3150|45|3|76:100
+680|The Real Threat|40|30|3900|45|3|76:150
+687|Theldurin the Lost|40|30|1550|45|0|
+688|Myzrael's Allies|40|30|315|45|0|
+692|The Lost Fragments|41|30|3300|3|0|
+698|Lack of Surplus|40|35|3150|8|0|76:100
+699|Lack of Surplus|42|35|3450|8|0|76:100
+701|Guile of the Raptor|37|29|2850|45|0|76:100
+703|Barbecued Buzzard Wings|40|33|2350|3|0|21:75,87:-375
+705|Pearl Diving|37|30|3550|3|2|21:150,87:-750
+710|Study of the Elements: Rock|37|35|2850|3|0|
+711|Study of the Elements: Rock|39|35|3000|3|0|
+712|Study of the Elements: Rock|42|35|3450|3|0|
+713|Coolant Heads Prevail|37|35|2850|3|0|
+714|Gyro... What?|37|35|2850|3|0|
+715|Liquid Stone|37|35|2100|3|0|
+716|Stone Is Better than Cloth|42|35|2550|3|0|
+728|To the Undercity for Yagyin's Digest|40|30|780|3|0|
+737|Forbidden Knowledge|40|30|2350|3|0|
+742|The Ashenvale Hunt|20|20|155|1638|0|81:10
+778|This Is Going to Be Hard|45|35|4850|3|0|
+782|Broken Alliances|43|40|3600|3|0|76:100
+822|Chen's Empty Keg|24|11|970|17|0|76:50
+824|Je'neu of the Earthen Ring|27|23|2200|331|3|530:100
+843|Gann's Reclamation|23|17|1850|17|0|81:100
+846|Revenge of Gann|26|17|2100|17|0|81:100
+847|Guile of the Raptor|37|29|2850|45|0|76:100
+851|Verog the Dervish|18|11|1000|17|0|76:75
+852|Hezrul Bloodmark|19|11|1100|17|0|76:75
+857|The Tear of the Moons|30|22|2450|17|0|
+858|Ignition|18|13|1350|17|0|470:100
+863|The Escape|18|13|1700|17|2|470:150
+865|Raptor Horns|18|13|1350|17|0|470:100
+868|Egg Hunt|22|17|1750|17|2|530:100
+873|Isha Awak|27|10|2750|17|2|81:150
+874|Mahren Skyseer|27|9|550|17|0|81:25
+876|Serena Bloodfeather|20|12|1950|17|3|76:150
+878|Tribes at War|21|14|1650|17|0|76:100
+879|Betrayal from Within|25|17|1500|17|0|76:75
+882|Ishamuhale|19|10|1800|17|0|81:150
+883|Lakota'mani|22|10|1300|17|0|81:75
+884|Owatanka|24|10|1450|17|0|81:75
+885|Washte Pawne|25|10|1500|17|0|81:75
+891|The Guns of Northwatch|20|13|1550|17|2|470:100,67:50
+893|Weapons of Choice|24|17|1950|17|2|76:100
+896|Miner's Fortune|18|13|1700|17|0|470:150
+897|The Harvester|24|10|2400|17|0|81:150
+898|Free From the Hold|20|13|1950|17|3|470:150
+899|Consumed by Hatred|20|14|1950|17|2|76:150
+906|Betrayal from Within|25|17|3050|17|2|76:200
+907|Enraged Thunder Lizards|18|10|1700|17|0|81:150
+909|Baron Aquanis|30|25|3050|331|2|530:150
+913|Cry of the Thunderhawk|20|10|1950|17|2|81:150
+1058|Jin'Zil's Forest Magic|26|20|2100|406|2|530:100
+1060|Letter to Jin'Zil|20|15|1550|17|0|530:100
+1062|Goblin Invaders|19|13|1450|406|0|76:100
+1063|The Elder Crone|18|13|680|406|0|
+1064|Forsaken Aid|18|13|340|1638|0|81:25
+1065|Journey to Tarren Mill|18|13|1350|1638|0|81:100
+1066|Blood of Innocents|23|13|1850|1638|0|68:100
+1067|Return to Thunder Bluff|23|13|1400|1638|0|68:75
+1068|Shredding Machines|23|13|1850|406|0|76:100
+1069|Deepmoss Spider Eggs|20|15|1950|17|0|470:150
+1086|The Flying Machine Airport|23|13|2300|1638|0|68:150
+1087|Cenarius' Legacy|25|20|1500|406|0|
+1088|Ordanus|29|20|2350|406|0|
+1089|The Den|29|20|2950|406|0|
+1090|Gerenzo's Orders|22|17|2200|406|0|470:150
+1093|Super Reaper 6000|21|16|1650|406|0|470:100
+1094|Further Instructions|21|16|830|406|0|470:50
+1095|Further Instructions|27|16|1100|406|0|470:50
+1096|Gerenzo Wrenchwhistle|27|16|2200|406|2|470:100
+1104|Salt Flat Venom|30|28|1850|400|0|
+1105|Hardened Shells|30|28|2450|400|0|
+1106|Martek the Exiled|35|26|1350|400|0|
+1107|Encrusted Tail Fins|35|28|3450|400|0|
+1108|Indurium|39|28|3000|400|0|
+1110|Rocket Car Parts|31|28|2500|400|0|
+1111|Wharfmaster Dizzywig|36|30|1400|400|0|
+1112|Parts for Kravel|36|30|1400|400|0|
+1114|Delivery to the Gnomes|36|30|700|400|0|
+1115|The Rumormonger|36|30|1400|400|0|
+1116|Dream Dust in the Swamp|36|30|3500|400|0|
+1117|Rumors for Kravel|36|30|3500|400|0|
+1118|Back to Booty Bay|43|35|890|400|0|
+1119|Zanzil's Mixture and a Fool's Stout|44|35|3750|400|0|
+1122|Report Back to Fizzlebub|44|35|1850|400|0|
+1130|Melor Sends Word|30|20|0|1638|0|
+1131|Steelsnap|30|20|2450|1638|0|81:100
+1136|Frostmaw|37|26|4250|1638|0|81:200
+1137|News for Fizzle|38|28|1450|400|2|
+1145|The Swarm Grows|33|29|1300|17|0|76:50
+1146|The Swarm Grows|33|29|1950|1637|0|76:75
+1147|The Swarm Grows|35|29|2750|400|0|76:100
+1148|Parts of the Swarm|35|28|2750|400|0|530:100
+1149|Test of Faith|26|25|1050|400|0|81:50
+1150|Test of Endurance|30|25|2450|400|0|81:100
+1151|Test of Strength|30|25|3050|400|0|81:150
+1152|Test of Lore|30|26|1200|400|0|81:50
+1153|A New Ore Sample|29|25|2350|17|0|76:100
+1154|Test of Lore|30|26|1850|400|0|81:75
+1164|To Steal From Thieves|36|27|2800|1497|2|68:100
+1166|Overlord Mok'Morokk's Concern|43|38|4450|15|3|
+1168|Army of the Black Dragon|43|38|3600|15|2|
+1169|Identifying the Brood|43|38|5350|15|2|
+1172|The Brood of Onyxia|45|38|4850|15|3|
+1173|Challenge Overlord Mok'Morokk|45|38|4850|15|2|
+1175|A Bump in the Road|33|28|2650|400|0|
+1176|Load Lightening|30|29|1850|400|0|470:100
+1177|Hungry!|36|32|2800|15|2|
+1178|Goblin Sponsorship|37|29|710|400|0|470:25
+1184|Parts of the Swarm|35|28|1350|400|2|76:50
+1187|Razzeric's Tweaking|41|29|3300|400|0|470:100
+1188|Safety First|41|29|820|400|0|369:25
+1190|Keeping Pace|41|29|1650|400|0|470:50
+1194|Rizzle's Schematics|41|29|1650|400|0|470:50
+1195|The Sacred Flame|25|20|2550|1638|0|81:150
+1196|The Sacred Flame|29|20|590|1638|0|81:25
+1197|The Sacred Flame|29|20|2350|1638|2|81:100
+1201|Theramore Spies|35|30|2750|15|0|76:100
+1202|The Theramore Docks|35|30|2750|15|0|76:100
+1203|Jarl Needs a Blade|35|30|3450|15|2|
+1205|Deadmire|45|35|3900|15|0|81:100
+1206|Jarl Needs Eyes|35|30|2750|15|0|
+1218|Soothing Spices|35|30|1350|15|0|
+1238|The Lost Report|35|30|2050|15|0|76:75
+1239|The Severed Head|35|30|2050|15|0|76:75
+1240|The Troll Witchdoctor|35|30|2750|15|0|530:100
+1251|The Black Shield|35|30|690|15|0|
+1261|Marg Speaks|40|30|3150|15|0|76:100
+1262|Report to Zor|40|30|3150|15|0|76:100
+1268|Suspicious Hoofprints|35|30|1350|15|0|
+1269|Lieutenant Paval Reethe|37|30|710|15|0|
+1270|Stinky's Escape|37|30|2850|15|0|470:100
+1273|Questioning Reethe|37|30|3550|15|2|
+1322|The Black Shield|37|30|2850|15|0|
+1361|Regthar Deathgate|32|30|640|405|0|76:25
+1362|The Kolkar of Desolace|32|30|640|405|0|76:25
+1365|Khan Dez'hepah|35|30|3450|405|0|76:150
+1366|Centaur Bounty|31|30|3750|405|2|76:150
+1367|Magram Alliance|33|30|660|405|0|93:250
+1369|Broken Tears|33|30|2650|405|0|93:500
+1371|Gizmo for Warug|35|30|2050|405|2|93:1000
+1375|Khan Shaka|37|30|2850|405|0|
+1381|Khan Hratha|42|30|4300|405|2|
+1383|Nothing But The Truth|42|37|4300|10|2|68:150
+1389|Draenethyst Crystals|35|30|2750|8|0|
+1392|Noboru the Cudgel|39|29|2250|8|0|
+1393|Galen's Escape|38|30|2850|8|0|
+1394|Final Passage|36|26|4200|400|2|67:200
+1418|Neeka Bloodscar|35|30|1350|8|0|76:50
+1419|Coyote Thieves|40|30|3150|3|0|76:100
+1420|Report to Helgrum|40|30|2350|3|0|76:75
+1424|Pool of Tears|43|38|4450|8|0|76:150
+1426|Threat From the Sea|43|35|4450|8|0|76:150
+1428|Continued Threat|45|35|3900|8|0|76:100
+1429|The Atal'ai Exile|44|38|3750|8|0|
+1430|Fresh Meat|44|35|3750|8|0|76:100
+1431|Alliance Relations|30|30|610|1637|0|76:25
+1434|Befouled by Satyr|33|25|2650|405|0|68:100
+1435|The Burning of Spirits|33|25|2650|405|0|68:100
+1436|Alliance Relations|33|30|2650|1637|2|76:100
+1444|Return to Fel'Zerul|44|38|3750|47|0|76:150
+1480|The Corrupter|33|25|1300|405|0|68:50
+1482|The Corrupter|35|25|2750|405|0|68:100
+1483|Ziz Fizziks|21|16|415|17|0|470:25
+1488|The Corrupter|40|26|3900|405|2|67:150
+1690|Wastewander Justice|43|40|3600|440|0|369:100
+1691|More Wastewander Justice|44|40|3750|440|0|369:100
+1707|Water Pouch Bounty|44|40|2800|440|0|369:75
+1918|The Befouled Element|27|23|550|331|0|76:25
+2258|Badlands Reagent Run|39|36|3000|3|0|530:100
+2766|Find OOX-22/FE!|45|40|3900|357|0|21:100,87:-500
+2767|Rescue OOX-22/FE!|45|40|4850|357|2|21:150,87:-750
+2862|War on the Woodpaw|42|39|2550|357|0|81:75
+2863|Alpha Strike|43|39|2700|357|0|81:75
+2873|Stoley's Shipment|45|40|3900|440|0|
+2875|WANTED: Andre Firebeard|45|40|3900|440|0|369:100
+2876|Ship Schedules|45|40|4850|440|0|369:150
+2902|Woodpaw Investigation|43|39|1800|357|0|81:50
+2903|The Battle Plans|43|39|3600|357|2|81:100
+2932|Grim Message|42|35|3450|47|0|530:100
+2933|Venom Bottles|43|40|3600|47|0|68:100
+2934|Undamaged Venom Sac|45|40|3900|47|0|68:100
+2935|Consult Master Gadrin|45|40|2900|47|0|530:75
+2950|Nogg's Ring Redo|35|28|2750|1637|0|76:100
+2973|A New Cloak's Sheen|45|38|3900|357|0|76:100
+2974|A Grim Discovery|45|38|3900|357|0|76:100
+2975|The Ogres of Feralas|43|38|2700|357|0|76:75
+2978|The Gordunni Scroll|43|38|1800|357|0|76:50
+2980|The Ogres of Feralas|44|38|3750|357|0|76:100
+2981|A Threat in Feralas|43|38|890|1637|0|76:25
+2987|Gordunni Cobalt|43|38|3600|357|3|76:100
+3121|A Strange Request|45|40|1950|357|0|76:50
+3125|Faerie Dragon Muisek|45|40|3900|357|0|530:100
+3261|Jorn Skyseer|18|10|135|17|0|81:10
+3281|Stolen Silver|18|9|1350|17|2|76:100
+3369|In Nightmares|25|10|2000|17|2|81:100
+3513|The Runed Scroll|25|15|2550|17|0|76:150
+3514|Horde Presence|29|15|2950|17|3|76:150
+3520|Screecher Spirits|44|40|3750|440|0|
+3923|Rilli Greasygob|18|10|340|17|0|470:25,67:10
+3924|Samophlange Manual|19|10|1800|17|2|470:150,67:75
+4021|Counterattack!|20|11|1950|17|0|76:150
+4542|Message to Freewind Post|25|23|510|400|0|81:25
+4767|Wind Rider|29|25|1750|400|0|81:75
+4770|Homeward Bound|29|25|2350|400|0|81:100
+4821|Alien Egg|26|24|2100|400|0|81:100
+4841|Pacify the Centaur|25|23|2000|400|0|81:100
+4865|Serpent Wild|26|24|1050|400|0|81:50
+4881|Assassination Plot|28|23|2300|400|0|81:100
+4904|Free at Last|29|25|2350|400|2|81:100
+4921|Lost in Battle|20|14|1150|17|0|76:75
+4966|Protect Kanati Greycloud|28|23|2300|400|3|81:100
+5052|Blood Shards of Agamaggan|21|14|1250|17|0|76:75
+5062|Sacred Fire|27|24|2200|400|0|
+5064|Grimtotem Spying|28|24|2300|400|3|81:100
+5088|Arikara|28|24|2300|400|4|81:100
+5147|WANTED: Arnak Grimtotem|29|25|2350|400|2|81:100
+5151|Hypercapacitor Gizmo|30|24|3050|400|2|
+5361|Family Tree|35|32|2050|400|0|81:75
+5381|Hand of Iruxos|38|32|2850|405|0|81:100
+5386|Catch of the Day|37|32|2100|405|3|81:75
+5501|Bone Collector|39|33|2250|405|0|470:75
+5561|Kodo Roundup|34|30|2000|405|2|470:75
+5581|Portals of the Legion|38|32|3550|405|2|81:150
+5741|Sceptre of Light|33|30|2650|405|0|529:100
+5762|Hemet Nesingwary|31|28|1250|400|0|
+5763|Hunting in Stranglethorn|31|28|1250|405|0|
+5821|Bodyguard for Hire|35|30|2750|405|0|470:100
+5881|Calling in the Reserves|28|23|1150|406|0|81:50
+5943|Gizelton Caravan|38|32|2850|405|4|470:100
+6027|Book of the Ancients|38|30|3550|405|2|529:150
+6132|Get Me Out of Here!|39|34|2250|405|0|
+6134|Ghost-o-plasm Round Up|39|34|2250|405|2|
+6142|Clam Bait|35|31|2750|405|3|530:100
+6143|Other Fish to Fry|36|32|2800|405|0|530:100
+6161|Claim Rackmore's Treasure!|36|30|2800|405|0|
+6282|Harpies Threaten|26|18|2100|406|0|81:100
+6283|Bloodfury Bloodline|26|18|2100|406|3|81:100
+6284|Arachnophobia|21|15|1650|406|2|81:100
+6301|Cycle of Rebirth|23|17|1400|406|0|81:75
+6381|New Life|25|17|2000|406|2|81:100
+6382|The Ashenvale Hunt|20|20|390|17|0|81:25
+6393|Elemental War|25|19|2000|406|0|
+6401|Kaya's Alive|18|12|1000|406|0|81:75
+6421|Boulderslide Ravine|18|14|1350|406|0|81:100
+6441|Satyr Horns|26|21|2100|331|0|470:100
+6442|Naga at the Zoram Strand|19|14|1450|331|0|530:100
+6461|Blood Feeders|19|13|1450|406|0|530:100
+6462|Troll Charm|24|19|1950|331|0|530:100
+6481|Earthen Arise|20|14|1550|406|3|81:100
+6482|Freedom to Ruul|24|19|2400|331|0|81:150
+6503|Ashenvale Outrunners|24|19|1950|331|0|530:100
+6504|The Lost Pages|30|23|3650|331|2|76:100
+6523|Protect Kaya|18|12|1350|406|0|
+6543|The Warsong Reports|19|17|1800|17|0|76:150
+6544|Torek's Assault|24|20|2400|331|2|76:150
+6548|Avenge My Village|18|12|1350|406|0|81:100
+6571|Warsong Supplies|27|22|2750|331|3|76:150
+6621|King of the Foulweald|26|21|2650|331|2|
+6629|Kill Grundig Darkcloud|18|12|1350|406|0|
+6641|Vorsha the Lasher|23|20|2300|331|0|
+6922|Baron Aquanis|30|21|3050|331|3|530:150
+7541|Service to the Horde|40|30|1550|15|2|76:150
+7730|Zukk'ash Infestation|45|39|3900|357|0|67:100
+8365|Pirate Hats Ahoy!|45|40|3900|440|0|369:100
+8366|Southsea Shakedown|45|40|3900|440|2|369:100
+78830|Terror of the Desert Skies|40|26|3900|3|2|
+79007|... and that note you found|22|14|1750|17|0|
+79192|Stepping Stones|24|14|1950|17|2|
+79229|Highway Robbery|40|30|1550|405|0|
+79235|On the Lam|40|30|1550|405|0|
+79236|Cherry for Your Thoughts?|40|30|1550|405|0|
+79242|No Honor Among Thieves|40|30|3900|405|3|
+79624|Anyone Can Cook|40|32|1550|45|0|
+79677|A Quick Grocery Run|40|26|3150|45|0|
+79678|Taste Testing|40|26|3150|45|0|
+79974|Wet Job|32|14|2550|406|0|
+79975|Eagle's Fist|32|14|2550|406|0|
+79976|This Must Be The Place|32|14|1950|406|0|
+92434|Blood in the Streets|34|30|270|36|0|
+92519|Ward Restocking|36|30|2800|45|2|
+92706|WANTED: Bruuz|20|15|1950|17|0|470:150
+92707|The Giant in the Den|33|30|3300|45|0|76:100
+92743|A Conqueror's Crown|40|30|3150|405|0|93:1000
+92755|Mysterious Mysticism|35|30|2050|405|2|92:1000
+92814|I Need a Tailor|35|30|2050|405|2|92:1000
+92817|Leather Technique|35|30|2050|405|2|92:1000
+92841|Valley of Bones|40|35|315|16651|0|93:125
+92844|Mountain of Bones|42|35|3450|16651|0|93:500
+92846|Outcast Necromancers|40|35|2350|16651|0|93:500
+92847|Corrupting Tears|42|35|3450|16651|0|93:500
+92873|Proof of Concept|41|35|2450|16651|3|93:500
+92878|Lost for Words|43|36|4450|357|3|470:100
+92893|No Mercy for the Weak|42|35|2550|16651|0|93:500
+92894|Bone Raising|40|35|2350|16651|0|93:500
+92914|Strange Pylons|43|35|3600|16651|0|
+93035|Ravaging Ravagers|38|35|1450|16651|0|92:500
+93037|Outing Outcasts|40|35|2350|16651|0|92:500
+93058|Saving Our Own|42|35|2550|16651|0|92:500
+93062|Bone Burying|42|35|3450|16651|0|92:500
+93066|Bristleback Retreat|43|35|3600|16651|0|93:500
+93072|Long-Term Solutions|43|35|3600|16651|0|93:500
+93125|Going Home|43|35|2700|16651|0|92:500
+93129|Threat of Starvation|43|35|1800|16651|0|93:500
+93176|My Little Friends|35|25|2750|8|0|
+93196|Khan Jehn|42|35|3450|405|3|93:6000
+93225|Carved Centaur Totems|40|30|2350|405|0|
+93341|Forlorn Gardens|43|35|1800|16651|0|
+93362|What They've Done to My Peonies|43|35|3600|16651|0|
+93429|Blood of My Blood|35|30|2750|8|0|
+93430|Taking the Bait Back|35|30|2050|8|0|
+93450|Phantasmal Problems|42|35|860|16651|0|
+93464|The Visiting Mage|38|30|1450|8|0|
+93465|Notes on Draenethyst|40|30|3150|405|0|
+93546|Spectral Iron Ore|42|35|2550|16651|0|
+93568|Partially Digested Collar|45|35|3900|16651|0|
+93609|Forlorn Necklace|45|35|4850|16651|2|
+93644|Tattered Journal|45|35|3900|16651|0|
+93663|Lost in Transit|35|30|1350|8|0|
+93678|Abridged Notes on Draenethyst|40|30|1550|405|0|
+93786|A Message in Blood|36|35|2800|16591|0|
+93787|Food for the Taking|36|36|2800|16591|0|
+93788|Borrowed Blades|38|36|2850|16591|0|
+93971|Farholde Scouting Report|45|36|4850|16591|2|
+94481|A Serving of Strength|38|36|2150|16591|0|
+94483|Show Them How It's Done|39|36|3000|16591|0|
+94532|Gnoll Infestation|38|36|2850|16591|0|
+94533|Snargl's Snout|40|36|3150|16591|4|
+94535|Bristle Hills Bandits|38|36|2850|16591|0|
+94556|Jom-jom's Escape|42|36|4300|16591|2|
+94670|Bloodmaster's Ring|41|36|4100|16591|0|
+94672|Encroaching Twilight|41|36|3300|16591|0|
+94680|Twilight Missives|41|36|2450|16591|0|
+94734|A Boar's Delight|41|36|3300|16591|0|
+94739|Bloodmaster's Ring|42|36|4300|16591|0|
+94745|Carving a Path|44|38|3750|16591|0|
+94748|Break Their Chains|44|38|3750|16591|0|
+94961|Biting the Hand|40|36|2350|16591|0|
+94963|Biting the Hand|40|36|3150|16591|0|
+94964|Bloodmaster's Ring|43|36|4450|16591|0|
+94965|Bloodmaster's Ring|44|36|4650|16591|2|
+95063|Bloodmaster's Ring|45|36|4850|16591|3|
+95118|Saltwater Savages|41|36|3300|16591|0|
+95119|Unfriendly Competition|43|38|3600|16591|0|
+95120|WANTED: Old Rot-Chum|42|36|4300|16591|0|
+95121|A Taste of the Sea|40|36|3150|16591|0|
+95122|Unchecked Expansion|44|38|3750|16591|0|
+95123|A Blast Ye Scurvy Dogs!|44|38|3750|16591|0|
+95124|Admiral Lamora|45|38|3900|16591|0|
+95162|Paletusk Harvesting|41|38|3300|16591|0|
+95163|Drive Them Back|40|38|3150|16591|0|
+95165|See Ya, Scallywags!|44|38|3750|16591|0|
+95183|Step One: Rock|41|38|1650|16591|0|
+95254|WANTED: Trapclaw|42|36|3450|16591|0|
+95261|It Takes Guts|42|38|3450|16591|0|
+95267|The Monster Surfaces|42|38|3450|16591|0|
+95288|Smuggler's Paradise|43|38|3600|16591|0|
+95293|Smuggler's Special|42|38|1700|16591|0|
+95321|Tazzik's Dues|40|36|3150|16591|0|
+95322|Get the Goods|40|36|2350|16591|0|
+95325|We've Been Robbed!|40|36|2350|16591|0|
+95326|The Big Payback|39|36|3000|16591|0|
+95327|All's Well That Ends Well|40|36|3150|16591|0|
+95384|Partial Mystical Notes|40|32|3150|33|0|21:50
+95385|Torn Mystical Scroll|43|35|3600|33|0|21:50
+95424|Might Makes Right|41|36|3300|16591|0|
+95425|Unworthy Champion|42|36|3450|16591|0|
+95427|Twilight No More!|41|36|3300|16591|0|
+95432|Rise Up!|43|36|1800|16591|0|
+95472|Consolation Prize|40|36|2350|16591|0|
+95494|Bruised Pride and Lion Hides|18|14|1350|17|0|76:100
+95507|Vrang's Game|18|14|1000|17|0|76:75
+95508|Unwelcome Guests|18|14|1350|17|3|76:50
+95534|Strahnbrad Mystery|36|25|2800|36|0|
+95599|The Old Key|42|35|3450|357|0|
+95601|The Purple Ones|40|36|3150|16591|0|
+95602|Sickening Lights|40|36|3150|16591|0|
+95621|Trouble in the Valley|18|14|1000|17|0|76:50
+95748|The Gurubashi Legends of Old|40|30|3150|33|0|530:100,76:75
+95770|Locating the Lost City|40|30|3150|33|0|530:100,76:75
+95773|Enemies in the Water|37|30|2850|33|0|530:100,76:75
+95774|Her Name Is Olgra|20|14|1550|17|0|
+95792|Clear 'em Out|42|36|3450|16591|0|
+95882|WANTED: Scoutmaster Vargas|43|38|4450|16591|0|
+95883|The Tortured Soul|23|20|1400|130|0|
+95885|The Offering of Blood|23|20|1850|130|0|
+95934|Proof of Profit|42|36|3450|16591|0|
+95936|Hail the Dragonslayer|43|36|4450|16591|0|
+95951|Fetch 'n' Fletch|38|36|2850|16591|0|
+95955|Stick 'Em|39|36|3000|16591|0|
+95981|Watching the Roads|20|10|1550|130|0|68:100
+95982|Not My Circus|38|36|2850|16591|0|
+95992|WANTED: Ghostmaw|42|38|4300|16591|0|
+96010|Fragments of the Pylons|41|35|2450|16651|0|
+96018|Powering the Pylons|43|35|3600|16651|0|
+96026|Step Two: More Rock|41|38|2450|16591|0|
+96027|Might Over Magic|41|38|3300|16591|0|
+96028|Magic Over Might|40|38|3150|16591|0|
+96060|Tempered Expectations|42|35|3450|16651|3|
+96063|Gaseous Gold|38|36|2850|16591|0|
+96067|Rock 'em and Sock 'em|40|36|2350|16591|0|
+96078|A Tale Spun Around the Fire|40|30|2350|33|3|530:150,76:50
+96104|Song of the Strider|39|36|3000|16591|0|
+96105|King of the Wild Plains|41|36|3300|16591|0|
+96107|Feathers for Fletching|40|36|3150|16591|0|
+96108|Poison Tips|40|36|2350|16591|0|
+96109|A Hunter's Quiver|40|36|3150|16591|0|
+96222|Khan Hratha|42|35|4300|405|4|
+96241|Talkin' bout Toxins, Mon|29|23|2350|215|0|530:100
+96259|Defending the Dead|29|23|2350|215|0|81:100
+96260|Stronger than Steel|29|23|1750|215|2|81:100
+96261|The Broodmother|30|23|3050|215|0|
+96294|A Darker Truth|30|23|1850|215|0|76:100,81:100
+96989|Your First Riding Raptor|40|40|0|14|3|530:25
+97003|Chol'aruk the Ravener|21|15|2050|17|4|76:150,470:150
+97047|The Cook in the Cage|38|30|2850|33|0|
+97048|Returning to Port|38|30|2850|33|3|
+97200|Learning to Ride|40|40|0|1637|0|530:25
+97250|Wrongly Blamed, Justly Corrected|23|18|2300|17|3|
+97265|Hate the Hatefury|33|28|2650|405|2|
+97287|Shrewd Negotiations|33|24|265|36|0|
+97290|Unending Torment|21|15|1650|1497|3|
+97328|Anything of Value|35|30|2750|33|0|
+97329|Where's the Key?|35|30|2750|33|0|
+97331|Zimmix's Great Escape|35|30|2750|33|0|
+97332|Twice Misplaced Trust|41|36|3300|33|3|
+97386|The Offense of Grom'gol|44|38|4650|33|3|76:100
+97446|Your First Riding Kodo|40|40|0|406|4|81:25
+97453|Weed Whacked|38|33|1450|33|0|
+97534|Gritty Business|45|40|2900|440|0|369:100
+97538|Pigments for Paints|26|20|2100|406|0|81:100
+97539|Silky Sutures|36|30|2800|45|0|76:100
+97663|Supplies and Studies|40|34|3150|3|0|
+97821|Mirage Mirror|42|37|4300|3|0|
+97884|Armory of Sunnyglade|40|36|3150|16591|0|68:100
+97985|Thundering Hearts|33|25|3300|1497|0|68:150
+98069|Stolen Freewind Supplies|30|25|2450|400|0|81:100
+98070|Stop the Screeching|30|25|2450|400|0|81:100
+98093|Field to Clear|23|18|1850|17|2|81:150
+98094|Scout Support|25|19|1000|267|0|81:150
+98095|Valuable Vantages|25|19|2000|267|2|81:150
+98192|Skin Careful, Skin Sharp|43|38|3600|15|0|
+98205|Whelps are the Worst!|44|39|3750|15|2|369:100
+98215|Dragon Scales, Post Burnt Tails|44|39|3750|15|0|369:100
+98231|Active Ingredient|44|39|3750|15|0|369:100
+98251|Never Coming Back|23|18|1400|1638|0|81:10
+98299|Stop the Spread|20|9|1550|130|0|68:100
+99257|A Heart of Crystal|43|35|3600|16651|0|
+99258|Mana Mania|43|35|4450|16651|0|

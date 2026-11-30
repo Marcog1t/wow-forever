@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#110e17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<title>Jonny Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: compagno di gioco, tono da libro degli incantesimi, chiaro e asciutto
+   IDEA il grimorio del Warlock: pagine scure, sigilli in verde vile, note a margine
+   PICTURE per ogni pagina un disegno vivo: sentiero XP 26-30, mappa dei dungeon per livello, percorso 1-60, barre con le soglie dei trainer
+   COLOUR fondo vuoto #110e17, pergamena #ece6d6, verde vile #7bd75a, ombra #a48be0, brace #ff9447 per gli avvisi
+   TYPE Cinzel per titoli e numeri grandi + Source Sans 3 per il testo
+   LAYOUT laptop: schede in alto e contenuto in due colonne; telefono: una colonna e barra delle schede in basso */
+:root{color-scheme:dark;--bg:#110e17;--pan:#1a1622;--pan2:#231d2e;--line:#342b42;--ink:#ece6d6;--dim:#a69db3;--fel:#7bd75a;--sh:#a48be0;--em:#ff9447}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.big{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw,env(safe-area-inset-left,0px))}
+header{border-bottom:1px solid var(--line);background:linear-gradient(#17121f,var(--bg))}
+.top{display:flex;align-items:center;gap:14px;padding-block:14px}
+.top svg{flex:none;width:46px;height:46px}
+.top h1{font-size:22px}
+.top small{display:block;color:var(--dim);font-size:14px}
+.lv{margin-left:auto;text-align:right}
+.lv b{font-family:Cinzel,serif;font-size:30px;color:var(--fel);display:block;line-height:1}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#15111c;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;min-height:56px;color:var(--dim);text-decoration:none;font-size:13px;font-weight:600}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a[aria-current=page]{color:var(--fel)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--fel);outline-offset:2px}
+@media(min-width:900px){body{padding-bottom:0}nav{position:sticky;top:0;bottom:auto;display:flex;justify-content:center;gap:8px;border-top:0;border-bottom:1px solid var(--line)}nav a{flex-direction:row;gap:8px;font-size:15px;padding:12px 18px;min-height:48px}}
+section.view{display:none;padding-block:24px 40px}
+section.view.on{display:block}
+.lead{color:var(--dim);max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:18px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card+.card{margin-top:22px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 8px}
+.seg{height:22px;border-radius:5px;background:var(--pan2);border:1px solid var(--line);overflow:hidden}
+.seg i{display:block;height:100%;background:var(--fel)}
+.segl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;color:var(--dim)}
+.segl span:last-child{text-align:right}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:16px}
+.fg{background:var(--pan2);border-radius:10px;padding:10px 12px}
+.fg .big{font-size:clamp(22px,4vw,30px);color:var(--ink);white-space:nowrap}
+.fg small{color:var(--dim);font-size:13px;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.stats div{border-bottom:1px solid var(--line);padding:6px 0;display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.stats b{font-variant-numeric:tabular-nums}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+.row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.row .r{margin-left:auto;color:var(--dim);font-size:14px;white-space:nowrap}
+.q-Rare{color:#6fa8ff}.q-Uncommon{color:#5fd35f}.q-Epic{color:#c27bff}
+.warn{color:var(--em);font-size:14px;margin-top:3px}
+.note{color:var(--dim);font-size:14px;margin-top:2px}
+.bar{height:8px;border-radius:4px;background:var(--pan2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--sh)}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--pan2);color:var(--dim);white-space:nowrap}
+.tag.ok{background:#22351c;color:var(--fel)}.tag.hi{background:#3a2616;color:var(--em)}.tag.sh{background:#2a2240;color:var(--sh)}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--fel);flex:none}
+.done .qn{text-decoration:line-through;color:var(--dim)}
+.stage{margin-top:16px}
+.stage>h3{display:flex;justify-content:space-between;gap:8px;color:var(--sh);font-size:16px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--fel);color:var(--fel)}
+.dmap{position:relative;margin-top:16px;padding-bottom:22px}
+.scale{position:relative;height:22px;margin-left:var(--lab);font-size:12px;color:var(--dim)}
+.scale span{position:absolute;transform:translateX(-50%)}
+.drow{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:34px;border-top:1px solid #241e2f}
+.drow .n{font-size:14px;padding-right:10px;line-height:1.2}
+.drow .n small{display:block;color:var(--dim);font-size:12px}
+.track{position:relative;height:16px}
+.track i{position:absolute;top:0;height:16px;border-radius:4px;background:#3b3149}
+.drow.in .track i{background:var(--fel)}
+.drow.in .n{color:var(--fel)}
+.drow.al{opacity:.5}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--em);pointer-events:none}
+.now b{position:absolute;bottom:-20px;left:6px;font-size:12px;color:var(--em);white-space:nowrap}
+.dmap{--lab:150px}
+@media(max-width:520px){.dmap{--lab:112px}.scale span:nth-child(even){display:none}}
+.lvls{display:grid;gap:8px;margin-top:16px}
+.lvc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px}
+.lvc .big{font-size:26px;color:var(--dim);text-align:center}
+.lvc.cur{border-color:var(--fel);box-shadow:0 0 0 1px var(--fel) inset}
+.lvc.cur .big{color:var(--fel)}
+.lvc.past{opacity:.55}
+.lvc p{margin:2px 0;font-size:15px}
+.k{color:var(--dim);font-size:13px;margin-right:6px}
+.tal{color:var(--sh);font-weight:700}
+.tal.demo{color:#e0b85a}.tal.dest{color:#ff7a3d}
+.tc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:16px}
+.tc-lv{display:flex;align-items:center;gap:8px;font-weight:600}
+.tc-lv input{font:inherit;font-size:18px;width:4.2em;min-height:44px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--ink)}
+.tc-pts .big{display:block;font-size:28px;color:var(--fel);line-height:1;white-space:nowrap}
+.tc-pts small{color:var(--dim);font-size:13px}
+.tc-btns{margin-top:0}
+.tc-tabs{display:none;gap:6px;margin-top:16px}
+.tc-tabs button{flex:1}
+.tc-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:16px;align-items:start}
+.tc-trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tree{border-radius:12px;border:1px solid var(--line);padding:12px 10px 14px;background:var(--pan)}
+.tree header{all:unset;display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:10px}
+.tree h3{margin:0;font-size:17px}
+.tree header b{font-family:Cinzel,serif;font-size:20px;white-space:nowrap}
+.tgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,64px);justify-items:center;align-items:center}
+.tal-b{position:relative;width:52px;height:52px;padding:0;border-radius:9px;border:2px solid #4a4058;background:#0d0b12;cursor:pointer;z-index:2;min-height:0}
+.tal-b svg{width:100%;height:100%;display:block;border-radius:7px}
+.tal-b .rk{position:absolute;right:-8px;bottom:-8px;min-width:30px;font-size:12px;font-weight:700;padding:1px 4px;border-radius:7px;background:#0d0b12;border:1px solid #4a4058;color:var(--dim);white-space:nowrap}
+.tal-b.lock svg{filter:grayscale(1) brightness(.45)}
+.tal-b.open{border-color:var(--fel)}.tal-b.open .rk{color:var(--fel);border-color:var(--fel)}
+.tal-b.max{border-color:#f0c75a}.tal-b.max .rk{color:#f0c75a;border-color:#f0c75a}
+.tal-b.sel{box-shadow:0 0 0 3px #fff6}
+.arr{position:absolute;width:4px;margin-left:-2px;background:#4a4058;border-radius:2px;z-index:1}
+.arr.on{background:var(--fel)}
+.tc-info{position:sticky;top:64px}
+.tc-info h3{margin-bottom:2px}
+.tc-info .en{color:var(--dim);font-size:14px;margin-bottom:10px}
+.tc-info .eff{background:var(--pan2);border-radius:9px;padding:10px 12px;margin:8px 0}
+.tc-info .eff small{display:block;color:var(--dim);font-size:13px}
+.tc-info .req{color:var(--em);font-size:14px}
+.tc-info .btns button{min-width:64px;font-size:20px}
+.tc-order{margin:10px 0 0;padding:0;list-style:none;columns:2;column-gap:20px}
+.tc-order li{break-inside:avoid;padding:5px 0;border-bottom:1px solid #241e2f;font-size:15px;display:flex;gap:10px}
+.tc-order li b{font-family:Cinzel,serif;color:var(--dim);width:2em;flex:none;text-align:right}
+.tc-order li.fut{color:var(--dim)}
+.zcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
+.zc{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--fel)}
+.zc h3{font-size:20px;margin-bottom:4px}
+.zc .rng{font-family:Cinzel,serif;font-size:15px;color:var(--fel);white-space:nowrap}
+.zc .zb{position:relative;height:8px;border-radius:4px;background:var(--pan2);margin:10px 0}
+.zc .zb i{position:absolute;top:-3px;width:3px;height:14px;background:var(--em);border-radius:2px}
+.it small{color:var(--dim);font-size:13px}
+@media(max-width:1100px){.tc-wrap{grid-template-columns:minmax(0,1fr)}.tc-info{position:static}}
+@media(max-width:860px){.tc-tabs{display:flex}.tc-trees{grid-template-columns:minmax(0,1fr)}.tree{display:none;max-width:380px;margin:0 auto;width:100%}.tree.vis{display:block}}
+@media(max-width:600px){.tc-order{columns:1}}
+.prof{display:grid;gap:14px}
+.ptrack{position:relative;height:18px;border-radius:9px;background:var(--pan2);margin:22px 0 6px}
+.ptrack>i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--fel)}
+.mk{position:absolute;top:-18px;transform:translateX(-50%);font-size:12px;color:var(--dim);white-space:nowrap}
+.mk::after{content:"";position:absolute;left:50%;top:16px;width:1px;height:20px;background:var(--dim)}
+.pnum{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pnum .big{font-size:34px;color:var(--fel)}
+.pnum .big small{font-size:18px;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px 6px 0}
+td{border-bottom:1px solid #241e2f;padding:8px 8px 8px 0;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cur-row td{color:var(--fel)}
+tr.past td{color:var(--dim);text-decoration:line-through}
+.scroll{overflow-x:auto}
+footer{color:var(--dim);font-size:14px;padding-block:10px 30px;border-top:1px solid var(--line)}
+.err{background:#3a1d1d;border:1px solid #6a2e2e;padding:12px;border-radius:10px;margin-top:16px;display:none}
+@media(max-width:600px){table{font-size:14px}.lvc{grid-template-columns:40px minmax(0,1fr);padding:10px}.lvc .big{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.seg i,.ptrack>i,.bar i{transition:width .8s ease}}
+:root{--gold:#c9a45a}
+body{background:radial-gradient(ellipse 90% 50% at 50% -10%,#2a1d3f 0,transparent 70%),var(--bg);background-attachment:fixed}
+header{background:#0f0c15cc;backdrop-filter:blur(6px)}
+.card{background:linear-gradient(180deg,#1e1828,#16121e);border:1px solid #3a3048;box-shadow:inset 0 1px 0 #ffffff0d,0 14px 30px -20px #000;position:relative}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+.card>h3{display:flex;align-items:center;gap:12px;font-size:19px;color:#f3ead2}
+.card>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c9a45a66,transparent)}
+nav a[aria-current=page]{color:var(--fel);text-shadow:0 0 14px #7bd75a66}
+@media(min-width:900px){nav{background:#120e18ee;backdrop-filter:blur(6px)}nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--fel)}}
+.hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid #3a3048;min-height:330px;display:flex;margin-bottom:22px;box-shadow:0 20px 40px -24px #000}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:28px clamp(18px,4vw,40px)}
+.hero-name{font-size:clamp(34px,6vw,54px);color:#f6eed8;text-shadow:0 2px 18px #000;margin:0}
+.hero-sub{color:#cfc3e0;margin:6px 0 16px;font-size:16px}
+.hero-goal{font-family:Cinzel,serif;font-size:clamp(20px,3vw,26px);color:var(--fel);margin:0 0 4px;text-shadow:0 0 18px #7bd75a55}
+.hero-lead{color:#ddd3ea;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#0d0a13bb;border:1px solid #3a3048;border-radius:20px;padding:5px 12px;font-size:14px;color:#cfc3e0;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%}
+.chip b{color:#f6eed8}
+.sigil{position:relative;width:clamp(150px,20vw,200px);aspect-ratio:1;margin-right:clamp(0px,6vw,90px);align-self:start}
+.sigil svg{width:100%;height:100%;filter:drop-shadow(0 0 22px #7bd75a44)}
+.sigil-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sigil-n b{font-family:Cinzel,serif;font-size:clamp(48px,7vw,66px);line-height:1;color:#f6eed8}
+.sigil-n small{color:var(--fel);font-size:14px;font-weight:700}
+.ember{fill:#9cff6b;opacity:0}
+@media(prefers-reduced-motion:no-preference){.ember{animation:rise 6s linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-200px);opacity:0}}.arc{transition:stroke-dasharray 1s ease}}
+@media(max-width:640px){.hero{min-height:0}.hero-in{grid-template-columns:minmax(0,1fr);padding:22px 18px}.sigil{position:absolute;right:14px;top:14px;width:104px;margin:0}.sigil-n b{font-size:38px}.sigil-n small{font-size:12px}.hero-name{padding-right:110px;font-size:32px}.hero-sub{padding-right:110px}}
+.journey{margin-bottom:0}
+.seg{height:14px;border-radius:7px;background:#251e30;border:0}
+.seg i{background:linear-gradient(90deg,#4fa83a,#9cff6b);box-shadow:0 0 12px #7bd75a66}
+.fg{background:#100d16;border:1px solid #2c2438}
+.doll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:520px){.doll{grid-template-columns:minmax(0,1fr)}}
+.slot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:8px;border-radius:10px;background:#120f18;border:1px solid #2c2438}
+.slot .ic{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;border:2px solid var(--q,#3a3048);color:var(--q,#5a5068);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--q,#3a3048) 25%,#0d0b12),#0d0b12)}
+.slot .ic svg{width:26px;height:26px}
+.slot .sl{display:block;font-size:12px;color:var(--dim)}
+.slot .nm{display:block;font-weight:600;line-height:1.25}
+.slot .st{display:block;font-size:13px;color:#bdb3c9}
+.slot .adv{display:block;font-size:13px;color:var(--em);margin-top:2px}
+.slot.weak{border-color:#ff944766}
+.slot.empty{opacity:.55;border-style:dashed}
+.slot.empty .nm{color:var(--dim);font-weight:400;font-style:italic}
+.bar{height:7px;background:#251e30}
+.zc{padding:0;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(180deg,#1e1828,#16121e)}
+.zc .zs{height:96px;display:block;border-bottom:1px solid #3a3048}
+.zc .zs svg{width:100%;height:100%;display:block}
+.zc .zt{padding:14px 16px 16px}
+.drow.in .track i{background:linear-gradient(90deg,#4fa83a,#9cff6b);box-shadow:0 0 10px #7bd75a55}
+.tal-b{box-shadow:0 4px 10px -4px #000}
+.tal-b.open{box-shadow:0 0 10px #7bd75a44}
+.tal-b.max{box-shadow:0 0 12px #f0c75a55}
+.tree{background:linear-gradient(180deg,#1e1828,#141019)}
+.ptrack>i{background:linear-gradient(90deg,#4fa83a,#9cff6b);box-shadow:0 0 12px #7bd75a55}
+.pnum .big{text-shadow:0 0 16px #7bd75a44}
+button{transition:background .15s,border-color .15s}
+button:hover{border-color:#5a4a6a;background:#2b2338}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:420px){nav a{font-size:12px}}
+.gbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.gbar button{min-height:40px;padding:6px 12px;font-size:14px}
+.gbar input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);flex:1 1 14em}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:12px;margin-top:16px}
+.spell{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#1e1828,#16121e);border:1px solid #3a3048}
+.spell .si{width:52px;height:52px;border-radius:9px;overflow:hidden;border:2px solid var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 30%,transparent)}
+.spell .si svg{width:100%;height:100%;display:block}
+.spell h4{margin:0;font-family:Cinzel,serif;font-size:17px;color:#f6eed8}
+.spell .sl2{margin:2px 0 6px;font-size:13px;color:var(--c);font-weight:600}
+.spell .sd{margin:0;font-size:15px;color:#d8cfe4}
+.spell.fut{opacity:.62}
+.spell.fut .si{filter:grayscale(.7)}
+.dsum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.dz{background:#120f18;border:1px solid #2c2438;border-radius:10px;padding:8px 12px;font-size:14px}
+.dz b{display:block;color:#f6eed8}
+.dz span{color:var(--dim)}
+.dzh{font-family:Cinzel,serif;color:var(--sh);font-size:16px;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.qd{border-bottom:1px solid #241e2f}
+.qd summary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:11px 0;cursor:pointer;list-style:none;min-height:44px}
+.qd summary::-webkit-details-marker{display:none}
+.qd summary::before{content:"▸";color:var(--gold);transition:transform .15s}
+.qd[open] summary::before{transform:rotate(90deg)}
+.qd .qn{font-weight:600;flex:1 1 12em}
+.qd .qt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qd .xp{font-size:13px;color:var(--fel);font-weight:700;white-space:nowrap}
+.qd dl{margin:0 0 12px;padding:10px 12px;background:#120f18;border-radius:10px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.qd dt{color:var(--gold);font-weight:600;font-size:14px}
+.qd dd{margin:0}
+.qd .co{font-size:13px;color:var(--fel);white-space:nowrap;background:#22351c;border-radius:6px;padding:1px 6px}
+@media(max-width:520px){.qd dl{grid-template-columns:minmax(0,1fr)}.qd dd{margin-bottom:6px}}
+.qsrch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;margin-top:16px;align-items:start}
+@media(max-width:860px){.qsrch{grid-template-columns:minmax(0,1fr)}}
+#q-in{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #5a4a6a;background:#120f18;color:var(--ink)}
+#q-in:focus{outline:2px solid var(--fel)}
+.qrs{display:grid;gap:6px;margin-top:10px;max-height:560px;overflow:auto}
+.qr{display:block;text-align:left;width:100%;min-height:52px;padding:8px 12px;border-radius:10px;background:#120f18;border:1px solid #2c2438}
+.qr.on{border-color:var(--fel)}
+.qr .qn{display:block;font-weight:600}
+.qr .qm{display:block;font-size:13px;color:var(--dim);font-weight:400}
+.qdet{position:sticky;top:64px}
+.qdet h3{font-size:22px;margin-bottom:6px}
+.qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin:10px 0}
+.qf div{background:#120f18;border:1px solid #2c2438;border-radius:9px;padding:8px 10px}
+.qf small{display:block;font-size:12px;color:var(--dim)}
+.qf b{font-family:Cinzel,serif;font-size:17px}
+.qdl{margin:10px 0;padding:10px 12px;background:#120f18;border-radius:10px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.qdl dt{color:var(--gold);font-weight:600;font-size:14px}
+.qdl dd{margin:0}
+.qdl .co{font-size:13px;color:var(--fel);background:#22351c;border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media(max-width:520px){.qdl{grid-template-columns:minmax(0,1fr)}}
+nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:480px){nav a{font-size:11px;padding:8px 2px}nav a svg{width:20px;height:20px}}
+.nem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.nem-n{font-family:Cinzel,serif;font-size:18px;color:#ff8a7a}
+.nem-k{display:flex;align-items:center;gap:8px}
+.nem-k b{font-family:Cinzel,serif;font-size:22px;color:#ff8a7a;min-width:1.5em;text-align:right}
+.nem-k button{min-width:44px;padding:4px 10px}
+.nform{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nform input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);flex:1 1 9em}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1a1622" stroke="#7bd75a" stroke-width="2"/><path d="M24 7 34 37 8 18h32L14 37Z" fill="none" stroke="#7bd75a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div><h1 id="nome">Jonny Maledetto</h1><small id="sub">Troll Warlock · WoW Forever EU</small></div>
+  <div class="lv"><b id="lvl">–</b><small>livello</small></div>
+ </div>
+</header>
+<nav aria-label="Sezioni">
+ <a href="#personaggio"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Scheda</a>
+ <a href="#cosa-fare"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Zone</a>
+ <a href="#missioni"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3Z"/><path d="M10 8h4M10 11h4"/></svg>Missioni</a>
+ <a href="#talenti"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 9l-6 5M12 9l6 5M6 14v5M18 14v5"/><circle cx="12" cy="3" r="1.5"/><circle cx="6" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Talenti</a>
+ <a href="#grimorio"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 7l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 9.3l2-.3Z"/></svg>Grimorio</a>
+ <a href="#professioni"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg>Mestieri</a>
+</nav>
+<main class="wrap">
+ <div class="err" id="err">Non riesco a leggere i dati del personaggio (dati-jonny.json). Riapri la pagina tra poco.</div>
+
+ <section class="view" id="v-personaggio">
+  <div class="hero">
+   <svg class="scene" id="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+   <div class="hero-in">
+    <div class="hero-txt">
+     <h2 class="hero-name" id="h-name">Jonny Maledetto</h2>
+     <p class="hero-sub">Troll Warlock · Orda · WoW Forever EU</p>
+     <p class="hero-goal" id="p-title"></p>
+     <p class="hero-lead" id="p-lead"></p>
+     <div class="chips" id="chips"></div>
+    </div>
+    <div class="sigil"><svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg><div class="sigil-n"><b id="h-lv">26</b><small id="h-pc"></small></div></div>
+   </div>
+  </div>
+  <div class="card journey"><h3 id="j-title">Verso il 30</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
+  <div class="grid2">
+   <div class="card"><h3>Equipaggiamento</h3><p class="note" id="eq-note"></p><div class="doll" id="equip"></div></div>
+   <div>
+    <div class="card"><h3>Statistiche</h3><div class="stats" id="stats"></div></div>
+    <div class="card"><h3>Reputazioni</h3><ul class="list" id="reps"></ul></div>
+    <div class="card"><h3>Nemici</h3><p class="note">Chi ti ha ucciso in PvP. Tocca +1 ogni volta che ti uccide di nuovo.</p><ul class="list" id="nem"></ul>
+     <form class="nform" id="nform"><input id="n-nome" placeholder="Nome del giocatore" aria-label="Nome del nemico" autocomplete="off"><input id="n-zona" placeholder="Zona" aria-label="Zona"><button type="submit">Aggiungi</button></form></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="v-cosa-fare">
+  <h2 id="c-title">Dove andare</h2>
+  <p class="lead">Le zone adatte al tuo livello, scelte tra quelle con missioni per l'Orda, il trainer e i dungeon.</p>
+  <div class="zcards" id="zcards"></div>
+  <div class="card" style="margin-top:22px"><h3>Tutte le zone per livello</h3><p class="note">In verde quelle giuste adesso; sbiadite quelle dell'Alleanza, senza missioni per te.</p><div class="dmap" id="zmap"></div></div>
+  <div class="grid2">
+   <div class="card"><h3 id="tr-title">Dal trainer</h3><div id="trainer"></div></div>
+   <div class="card"><h3>Dungeon per livello</h3><p class="note">In verde quelli adatti adesso; sbiaditi quelli in zona Alleanza.</p><div class="dmap" id="dmap"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-grimorio">
+  <h2 id="g-title">Grimorio</h2>
+  <p class="lead">Tutte le magie del Warlock e le razziali dei Troll: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.</p>
+  <div class="gbar" id="g-filt"></div>
+  <div class="gbar"><input id="g-q" type="search" placeholder="Cerca una magia, per esempio Drain o paura" aria-label="Cerca nel grimorio"></div>
+  <div class="glist" id="g-list"></div>
+ </section>
+
+ <section class="view" id="v-missioni">
+  <h2>Missioni</h2>
+  <p class="lead">Cerca qualsiasi missione dell'Orda tra il livello 18 e il 45 scrivendo il suo nome inglese, anche solo una parte. Sotto trovi le missioni del tuo diario.</p>
+  <div class="qsrch">
+   <div><input id="q-in" type="search" placeholder="Per esempio: Sacred Flame, Arnak, Hillsbrad" aria-label="Nome della missione" autocomplete="off"><p class="note" id="q-hint" style="margin-top:6px"></p><div class="qrs" id="q-res"></div></div>
+   <div class="card qdet" id="q-det"><h3>Scegli una missione</h3><p class="note">Tocca un risultato per vedere livello, esperienza, zona, ricompense e cosa devi fare.</p></div>
+  </div>
+  <div class="card" style="margin-top:26px"><h3 id="d-title">Il tuo diario</h3><p class="note" id="d-note"></p><div class="dsum" id="d-sum"></div><div id="diario"></div></div>
+ </section>
+
+ <section class="view" id="v-talenti">
+  <h2>Calcolatore dei talenti</h2>
+  <p class="lead">Gli alberi del Warlock di WoW Forever con la stessa disposizione del gioco. I nomi restano quelli inglesi che vedi in gioco; le descrizioni sono in italiano. Tocca un talento per leggerlo, poi usa + e −. Sul computer: clic sinistro aggiunge, clic destro toglie.</p>
+  <div class="tc-bar">
+   <label class="tc-lv" for="tc-level">Livello <input id="tc-level" type="number" min="10" max="60" inputmode="numeric"></label>
+   <div class="tc-pts"><b id="tc-left" class="big">17</b><small>punti liberi</small></div>
+   <div class="tc-pts"><b id="tc-split" class="big">0/0/0</b><small>Affl./Demo./Destr.</small></div>
+   <div class="btns tc-btns"><button id="tc-iv">Build leveling Icy Veins</button><button id="tc-game" hidden>I miei talenti in gioco</button><button id="tc-undo">Annulla ultimo</button><button id="tc-reset">Azzera</button><button id="tc-copy">Copia build</button></div>
+  </div>
+  <p class="note" id="tc-msg" aria-live="polite"></p>
+  <div class="tc-tabs" role="tablist" id="tc-tabs"></div>
+  <div class="tc-wrap">
+   <div class="tc-trees" id="tc-trees"></div>
+   <aside class="card tc-info" id="tc-info"></aside>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+   <div><h3>Il tuo piano, livello per livello</h3><p class="note">L'ordine in cui hai messo i punti: dal 10 un punto per livello.</p><ol class="tc-order" id="tc-order"></ol></div>
+   <div><h3>Magie del trainer</h3><div class="btns" style="margin-top:0"><button id="f-next" aria-pressed="true">Dal mio livello</button><button id="f-all" aria-pressed="false">Tutti i livelli</button></div><div class="lvls" id="lvls"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-professioni">
+  <h2>Professioni</h2>
+  <p class="lead">Dove sei, cosa craftare dal tuo punto in poi, quali erbe raccogliere e quando tornare dal trainer.</p>
+  <div class="grid2">
+   <div class="prof">
+    <div class="card" id="alc"></div>
+    <div class="card" id="herb"></div>
+   </div>
+   <div>
+    <div class="card"><h3>Lista della spesa fino a 150</h3><p class="note">Erbe per finire Alchemy dal punteggio attuale. Le fiale si comprano dai venditori.</p><div class="scroll"><table><thead><tr><th>Materiale</th><th style="text-align:right">Quantità</th><th>Dove (Orda)</th></tr></thead><tbody id="shop"></tbody></table></div></div>
+    <div class="card"><h3>Secondarie</h3><ul class="list" id="sec"></ul></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n).toLocaleString('it-IT');
+const XP={1:400,2:900,3:1400,4:2100,5:2800,6:3600,7:4500,8:5400,9:6500,10:7600,11:8800,12:10100,13:11400,14:12900,15:14400,16:16000,17:17700,18:19400,19:21300,20:23200,21:25200,22:27300,23:29400,24:31700,25:34000,26:36400,27:38900,28:41400,29:44300,30:47400,31:50800,32:54500,33:58600,34:62800,35:67100,36:71600,37:76100,38:80800,39:85700,40:90700,41:95800,42:101000,43:106300,44:111800,45:117500,46:123200,47:129100,48:135100,49:141200,50:147500,51:153900,52:160400,53:167100,54:173900,55:180800,56:187900,57:195000,58:202300,59:209800};
+
+const TRAINER={1:["Demon Skin, Immolate, Shadow Bolt, Summon Imp (missione)",""],4:["Corruption, Curse of Weakness",""],6:["Life Tap","Shadow Bolt 2"],8:["Bane of Agony, Fear",""],10:["Drain Soul, Create Healthstone, Summon Voidwalker (missione)","Demon Skin 2, Immolate 2"],12:["Health Funnel","Curse of Weakness 2, Shadow Bolt 3"],14:["Curse of Recklessness, Drain Life","Corruption 2"],16:["Unending Breath","Life Tap 2"],18:["Create Soulstone, Searing Pain","Bane of Agony 2"],20:["Curse of the Elements, Demon Armor, Ritual of Summoning, Rain of Fire, Summon Succubus (missione), Summon Incubus (missione)","Health Funnel 2, Immolate 3, Shadow Bolt 4"],22:["Eye of Kilrogg","Curse of Weakness 3, Drain Life 2, Create Healthstone 2"],24:["Drain Mana, Sense Demons","Corruption 3, Drain Soul 2"],26:["Curse of Tongues, Detect Invisibility","Life Tap 3, Searing Pain 2"],28:["Banish, Create Firestone","Bane of Agony 3, Curse of Recklessness 2, Health Funnel 3, Shadow Bolt 5"],30:["Hellfire, Subjugate Demon, Summon Felhunter (missione)","Drain Life 3, Curse of the Elements 2, Create Soulstone 2, Demon Armor 2, Immolate 4"],32:["Shadow Ward","Curse of Weakness 4, Fear 2"],34:["","Corruption 4, Drain Mana 2, Create Healthstone 3, Searing Pain 3, Rain of Fire 2"],36:["Create Spellstone","Life Tap 4, Health Funnel 4, Create Firestone 2, Shadow Bolt 6"],38:["","Bane of Agony 4, Drain Soul 3, Drain Life 4, Siphon Life 2, Detect Invisibility 2"],40:["Howl of Terror, Summon Felsteed (missione)","Curse of the Elements 3, Create Soulstone 3, Demon Armor 3, Immolate 5"],42:["Death Coil","Curse of Weakness 5, Curse of Recklessness 3, Shadow Ward 2, Searing Pain 4, Hellfire 2"],44:["","Corruption 5, Drain Mana 3, Health Funnel 5, Subjugate Demon 2, Shadow Bolt 7"],46:["","Life Tap 5, Drain Life 5, Create Healthstone 4, Create Firestone 3, Rain of Fire 3"],48:["Soul Fire","Bane of Agony 5, Siphon Life 3, Banish 2, Create Spellstone 2"],50:["Inferno (missione)","Curse of the Elements 4, Curse of Tongues 2, Death Coil 2, Create Soulstone 4, Demon Armor 4, Detect Invisibility 3, Immolate 6, Searing Pain 5"],52:["","Curse of Weakness 6, Drain Soul 4, Health Funnel 6, Shadow Ward 3, Shadow Bolt 8"],54:["","Corruption 6, Drain Life 6, Drain Mana 4, Howl of Terror 2, Hellfire 3"],56:["","Life Tap 6, Fear 3, Curse of Recklessness 4, Create Firestone 4, Soul Fire 2"],58:["","Bane of Agony 6, Siphon Life 4, Death Coil 3, Create Healthstone 5, Subjugate Demon 3, Searing Pain 6, Rain of Fire 4"],60:["Bane of Doom, Portal of Summoning, Ritual of Doom (missione), Summon Dreadsteed (missione)","Corruption 7, Health Funnel 7, Create Soulstone 5, Demon Armor 5, Shadow Ward 4, Create Spellstone 3, Immolate 8, Shadow Bolt 10"]};
+const HINT={26:"Life Tap 3 è il pezzo forte: più mana per ogni tap.",28:"Shadow Bolt 5 e Bane of Agony 3 alzano tutto il danno; Banish ti salva dagli elementali.",30:"Hellfire per i gruppi e la catena del Felhunter, ottimo contro i caster e in PvP.",40:"Cavalcatura del Warlock: ne vale ogni moneta."};
+
+const IT={"Shadow Bolt":"Dardo dell'Ombra","Immolate":"Immolazione","Corruption":"Corruzione","Bane of Agony":"Flagello dell'Agonia","Bane of Doom":"Flagello della Rovina","Bane of Havoc":"Flagello del Caos","Curse of Weakness":"Maledizione della Debolezza","Curse of Recklessness":"Maledizione della Temerarietà","Curse of Tongues":"Maledizione delle Lingue","Curse of the Elements":"Maledizione degli Elementi","Curse of Exhaustion":"Maledizione dello Sfinimento","Life Tap":"Prelievo Vitale","Drain Life":"Risucchio Vitale","Drain Soul":"Risucchio d'Anima","Drain Mana":"Risucchio di Mana","Health Funnel":"Travaso di Salute","Fear":"Paura","Howl of Terror":"Ululato del Terrore","Death Coil":"Spirale Mortale","Demon Skin":"Pelle Demoniaca","Demon Armor":"Armatura Demoniaca","Shadow Ward":"Barriera d'Ombra","Unending Breath":"Respiro Infinito","Detect Invisibility":"Individua Invisibilità","Sense Demons":"Percepisci Demoni","Eye of Kilrogg":"Occhio di Kilrogg","Create Healthstone":"Crea Pietra della Salute","Create Soulstone":"Crea Pietra dell'Anima","Create Firestone":"Crea Pietra del Fuoco","Create Spellstone":"Crea Pietra Incantata","Ritual of Summoning":"Rituale di Evocazione","Portal of Summoning":"Portale di Evocazione","Ritual of Doom":"Rituale della Rovina","Summon Imp":"Evoca Imp","Summon Voidwalker":"Evoca Ombra del Vuoto","Summon Succubus":"Evoca Succube","Summon Incubus":"Evoca Incubo","Summon Felhunter":"Evoca Vilsegugio","Summon Felsteed":"Evoca Destriero Vile","Summon Dreadsteed":"Evoca Destriero del Terrore","Inferno":"Inferno","Subjugate Demon":"Soggioga Demone","Banish":"Esilio","Rain of Fire":"Pioggia di Fuoco","Hellfire":"Fuoco Infernale","Searing Pain":"Dolore Rovente","Soul Fire":"Fuoco dell'Anima","Shadowburn":"Bruciatura d'Ombra","Conflagrate":"Conflagrazione","Incinerate":"Incenerimento","Siphon Life":"Sifone Vitale"};
+const TREES=[["Affliction","Affliction","#a48be0"],["Demonology","Demonology","#e0b85a"],["Destruction","Destruction","#ff7a3d"]];
+// [id, inglese, italiano, albero, riga, colonna, gradi, prerequisito, simbolo, effetto al grado massimo ({n} = valore che cresce con i gradi)]
+const TD=[
+["ilt","Improved Life Tap","Prelievo Vitale Migliorato",0,1,1,2,null,"drop","Aumenta del {20}% il mana ottenuto con Life Tap."],
+["sup","Suppression","Soppressione",0,1,2,5,null,"eye","+{5}% di probabilità di colpire con gli incantesimi e {20}% di minaccia in meno."],
+["ico","Improved Corruption","Corruzione Migliorata",0,1,3,5,null,"skull","Riduce di {2} s il tempo di lancio di Corruption e ne aumenta il danno del {10}%."],
+["grr","Grim Reach","Portata Sinistra",0,2,1,2,null,"hand","+{20}% di gittata per gli incantesimi Affliction."],
+["sh","Soul Harvest","Raccolto d'Anime",0,2,2,2,null,"gem","Se uccidi con Drain Soul un bersaglio che dà esperienza o onore, la rigenerazione del mana aumenta del {100}% per 10 s e continua mentre lanci."],
+["idr","Improved Drains","Risucchi Migliorati",0,2,3,3,null,"spiral","+{20}% alla salute, al danno o al mana risucchiati da Drain Life, Drain Soul e Drain Mana."],
+["iba","Improved Bane of Agony","Flagello dell'Agonia Migliorato",0,3,1,2,null,"skull","+{10}% al danno di Bane of Agony."],
+["fc","Fel Concentration","Concentrazione Vile",0,3,2,3,null,"eye","{70}% di probabilità che i Drain e Wrack non perdano tempo di canalizzazione quando subisci danni."],
+["amp","Amplify Curse","Amplifica Maledizione",0,3,3,1,null,"rune","Il prossimo Curse of Weakness o Bane of Agony è più forte del 50%, Curse of Exhaustion del 20%. Dura 30 s."],
+["pan","Pandemic","Pandemia",0,3,4,3,null,"spiral","+{100}% al bonus dei critici di Corruption, Bane of Agony, Bane of Doom, Drain Soul, Drain Life, Siphon Life e Wrack."],
+["mal","Malevolence","Malevolenza",0,4,1,5,null,"bolt","+{5}% di probabilità di critico con gli incantesimi d'Ombra."],
+["nf","Nightfall","Calar della Notte",0,4,2,2,null,"moon","{4}% di probabilità che Corruption, i Drain e Wrack ti diano Shadow Trance: il prossimo Shadow Bolt è istantaneo."],
+["coe","Curse of Exhaustion","Maledizione dello Sfinimento",0,4,3,1,"amp","rune","Rallenta il bersaglio del 30% per 12 s. Ogni Warlock può tenere una sola maledizione su un bersaglio."],
+["sl","Siphon Life","Sifone Vitale",0,5,2,1,null,"drop","Sottrae 11 salute al bersaglio ogni 3 s per 30 s e la dà a te."],
+["ss","Soul Siphon","Sifone d'Anima",0,5,3,3,null,"spiral","I Drain e Wrack fanno il {12}% in più per ogni Corruption, Siphon Life o Bane of Agony sul bersaglio, fino a +{36}%."],
+["sm","Shadow Mastery","Maestria dell'Ombra",0,6,3,5,null,"moon","+{10}% al danno e ai risucchi degli incantesimi d'Ombra."],
+["wr","Wrack","Strazio",0,7,2,1,"sl","skull","Canalizzi per 6 s e fai 60 danni d'Ombra al secondo. Intanto Siphon Life, Corruption e Bane of Agony colpiscono il doppio più in fretta."],
+["ihf","Improved Health Funnel","Travaso di Salute Migliorato",1,1,1,2,null,"drop","+{40}% di salute trasferita e {30}% di costo in meno, senza minaccia; funziona qualunque sia la salute del demone."],
+["iim","Improved Imp","Imp Migliorato",1,1,2,3,null,"flame","+{30}% al Firebolt dell'Imp e al suo Fire Shield."],
+["de","Demonic Embrace","Abbraccio Demoniaco",1,1,3,5,null,"shield","+{15}% di Stamina totale."],
+["uhp","Unholy Power","Potere Empio",1,1,4,5,null,"horn","+{10}% di danno per Imp, Voidwalker, Succubus, Incubus e Felhunter."],
+["dag","Demonic Aegis","Egida Demoniaca",1,2,1,2,null,"shield","+{30}% di efficacia per Demon Skin e Demon Armor."],
+["ivw","Improved Voidwalker","Ombra del Vuoto Migliorata",1,2,2,3,null,"horn","+{30}% di efficacia per Torment, Consume Shadows, Sacrifice e Suffering."],
+["fv","Fel Vitality","Vitalità Vile",1,2,3,3,null,"gem","+{15}% di salute e mana massimi per i demoni e +{15}% di mana massimo per te."],
+["den","Demonic Energies","Energie Demoniache",1,2,4,2,null,"spiral","Il demone si cura del {15}% del danno dei tuoi incantesimi e riceve il {100}% del mana di Life Tap."],
+["isy","Improved Sayaad","Sayaad Migliorata",1,3,1,3,null,"hand","+{30}% a Lash of Pain e Soothing Kiss, +{30}% di durata a Seduction e Lesser Invisibility."],
+["ds","Demonic Sacrifice","Sacrificio Demoniaco",1,3,2,1,null,"rune","Sacrifichi il demone per un bonus di 2 ore che dipende dal demone. Evocare un demone lo annulla."],
+["msu","Master Summoner","Maestro Evocatore",1,3,3,2,null,"star","Evocare un demone richiede {4} s in meno e costa il {40}% di mana in meno."],
+["dec","Decimation","Decimazione",1,4,1,2,null,"flame","Ricarica di Soul Fire ridotta del {90}%; più danni contro i bersagli con poca salute."],
+["fd","Fel Domination","Dominio Vile",1,4,3,1,"msu","star","La prossima evocazione di un demone dura 6 s in meno e costa il 50% di mana in meno."],
+["db","Demonic Brand","Marchio Demoniaco",1,4,4,3,null,"rune","Searing Pain genera il {50}% di minaccia in meno e marchia il bersaglio: i 6 attacchi successivi del demone fanno danni di Fuoco o d'Ombra."],
+["ifh","Improved Felhunter","Vilsegugio Migliorato",1,5,1,3,null,"eye","+{30}% a Tainted Blood, alle cure di Devour Magic e a Paranoia; ricarica di Spell Lock ridotta di {6} s."],
+["slk","Soul Link","Legame d'Anima",1,5,2,1,"ds","chain","Il 30% dei danni che subisci passa al demone; tu e il demone fate il 3% di danno in più."],
+["dk","Demonic Knowledge","Sapere Demoniaco",1,5,3,3,null,"gem","Il danno degli incantesimi tuoi e del demone aumenta fino al {100}% del tuo livello finché hai un demone attivo."],
+["md","Master Demonologist","Maestro Demonologo",1,6,3,5,null,"horn","Bonus diverso per ogni demone, a te e al demone: più danno oppure meno danni subiti."],
+["dp","Demonic Pact","Patto Demoniaco",1,7,2,1,"slk","chain","Evocare un altro demone non annulla più Demonic Sacrifice."],
+["drc","Destructive Reach","Portata Distruttiva",2,1,1,2,null,"hand","+{20}% di gittata per gli incantesimi Destruction."],
+["isb","Improved Shadow Bolt","Dardo dell'Ombra Migliorato",2,1,2,5,null,"bolt","I critici di Shadow Bolt fanno subire al bersaglio il {20}% di danni d'Ombra in più da te per 12 s."],
+["bn","Bane","Sventura",2,1,3,5,null,"bolt","Shadow Bolt, Immolate e Incinerate si lanciano {0.5} s più in fretta; Soul Fire {2} s."],
+["mol","Molten Skin","Pelle Fusa",2,2,1,5,null,"shield","-{10}% ai danni subiti."],
+["cat","Cataclysm","Cataclisma",2,2,2,3,null,"star","-{10}% al costo in mana degli incantesimi Destruction."],
+["aft","Aftermath","Conseguenze",2,2,3,5,null,"flame","+{50}% al danno iniziale di Immolate; al massimo grado Conflagrate rallenta sempre il bersaglio del 50% per 5 s."],
+["ruin","Ruin","Rovina",2,3,2,5,null,"skull","+{100}% al bonus dei critici degli incantesimi Destruction."],
+["sbn","Shadowburn","Bruciatura d'Ombra",2,3,3,1,null,"moon","Da 65 a 74 danni d'Ombra istantanei; se il bersaglio muore entro 8 s ottieni un Soul Shard."],
+["int","Intensity","Intensità",2,4,1,3,null,"eye","{70}% di probabilità che gli incantesimi Destruction non perdano tempo di lancio quando subisci danni."],
+["agf","Agonizing Flames","Fiamme Agonizzanti",2,4,2,3,null,"flame","+{10}% di critico per Searing Pain e +{10}% di danno per tutti gli incantesimi Destruction."],
+["cfg","Conflagrate","Conflagrazione",2,4,3,1,null,"flame","Infiamma un bersaglio con Immolate: da 88 a 111 danni di Fuoco, consumando Immolate."],
+["pyr","Pyroclasm","Piroclasma",2,5,1,2,"int","star","{26}% di probabilità che Soul Fire, Rain of Fire e Hellfire stordiscano per 3 s."],
+["boh","Bane of Havoc","Flagello del Caos",2,5,2,1,null,"rune","Per 5 minuti, su un solo bersaglio: il 15% dei danni che fai agli altri colpisce anche lui."],
+["fab","Fire and Brimstone","Fuoco e Zolfo",2,5,3,3,"cfg","flame","+{25}% di probabilità di critico per Conflagrate."],
+["saf","Shadow and Flame","Ombra e Fiamma",2,6,3,5,null,"moon","Conflagrate: +{20}% ai tuoi danni d'Ombra; Shadowburn: +{20}% ai danni di Fuoco, per 20 s. Al massimo grado Conflagrate non consuma Immolate e Shadowburn restituisce il Soul Shard."],
+["inc","Incinerate","Incenerimento",2,7,2,1,"boh","flame","Da 100 a 114 danni di Fuoco, +25% se il bersaglio ha Immolate."]];
+const T=TD.map(a=>({id:a[0],en:a[1],it:a[2],tree:a[3],row:a[4],col:a[5],max:a[6],pre:a[7],g:a[8],d:a[9]}));
+const TB=Object.fromEntries(T.map(t=>[t.id,t])),BYEN=Object.fromEntries(T.map(t=>[t.en,t]));
+const GL={drop:'<path d="M24 9c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20Z"/>',eye:'<path d="M8 24c5-8 11-11 16-11s11 3 16 11c-5 8-11 11-16 11S13 32 8 24Z"/><circle cx="24" cy="24" r="5" fill="#0d0b12"/>',skull:'<path d="M24 9c-8 0-13 6-13 13 0 5 3 8 5 9v6h16v-6c2-1 5-4 5-9 0-7-5-13-13-13Z"/><circle cx="19" cy="23" r="3.5" fill="#0d0b12"/><circle cx="29" cy="23" r="3.5" fill="#0d0b12"/>',hand:'<path d="M16 38V20a3 3 0 0 1 6 0v-6a3 3 0 0 1 6 0v6a3 3 0 0 1 6 0v10c0 5-4 8-9 8Z"/>',gem:'<path d="M24 8 36 20 24 40 12 20Z"/><path d="M12 20h24M24 8v32" stroke="#0d0b12" stroke-width="1.5" fill="none"/>',spiral:'<path d="M24 24m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0a15 15 0 0 1-15 15" fill="none" stroke-width="3.2"/>',rune:'<path d="M24 7 37 37H11Z" fill="none" stroke-width="3.2"/><circle cx="24" cy="27" r="4"/>',bolt:'<path d="M27 6 13 27h10l-3 15 15-22H25Z"/>',moon:'<path d="M30 9a15 15 0 1 0 9 22A13 13 0 0 1 30 9Z"/>',shield:'<path d="M24 7 37 12v10c0 9-6 15-13 19-7-4-13-10-13-19V12Z"/>',horn:'<path d="M10 12c4 2 7 6 8 12 2-3 4-4 6-4s4 1 6 4c1-6 4-10 8-12-1 8-3 16-9 21h-10C13 28 11 20 10 12Z"/>',flame:'<path d="M24 6c2 7 11 11 11 21a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6-2-7 0-12 2-17Z"/>',star:'<path d="m24 6 4 13h13l-11 8 4 14-10-8-10 8 4-14-11-8h13Z"/>',chain:'<rect x="9" y="17" width="18" height="12" rx="6" fill="none" stroke-width="3.2"/><rect x="21" y="19" width="18" height="12" rx="6" fill="none" stroke-width="3.2"/>'};
+const icon=t=>{const c=TREES[t.tree][2];return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${t.id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="#0d0b12"/></radialGradient></defs><rect width="48" height="48" fill="url(#g${t.id})"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[t.g]}</g></svg>`};
+const fmt=(d,r,max)=>d.replace(/\{([\d.]+)\}/g,(m,v)=>{const x=parseFloat(v)*r/max;return `<b>${String(Math.round(x*10)/10).replace('.',',')}</b>`});
+const IV=[[4,"sup"],[5,"ico"],[1,"grr"],[2,"iba"],[1,"grr"],[2,"ilt"],[2,"nf"],[3,"pan"],[1,"sl"],[5,"de"],[2,"dag"],[3,"fv"],[1,"ds"],[4,"mal"],[5,"sm"],[1,"wr"],[1,"mal"],[3,"ss"],[3,"idr"],[2,"fc"]].flatMap(([n,id])=>Array(n).fill(id));
+
+let TC={level:26,order:[]},sel='ico',tab=0;
+try{const s=JSON.parse(localStorage.getItem('jonny-talenti')||'null');if(s&&Array.isArray(s.order))TC=s}catch(e){}
+const saveTC=()=>{try{localStorage.setItem('jonny-talenti',JSON.stringify(TC))}catch(e){}};
+const ranksOf=o=>{const r={};for(const id of o)r[id]=(r[id]||0)+1;return r};
+const treePts=(r,tr,belowRow=99)=>T.filter(t=>t.tree===tr&&t.row<belowRow).reduce((s,t)=>s+(r[t.id]||0),0);
+function valid(o){const r=ranksOf(o);if(o.length>Math.max(0,TC.level-9))return false;
+ for(const t of T){const n=r[t.id]||0;if(!n)continue;if(n>t.max)return false;if(treePts(r,t.tree,t.row)<5*(t.row-1))return false;if(t.pre&&(r[t.pre]||0)<TB[t.pre].max)return false}
+ return true}
+function whyNot(t,r){if((r[t.id]||0)>=t.max)return 'Hai già il grado massimo.';if(TC.order.length>=Math.max(0,TC.level-9))return `Niente punti liberi: al livello ${TC.level} ne hai ${Math.max(0,TC.level-9)}.`;
+ const need=5*(t.row-1),have=treePts(r,t.tree);if(have<need)return `Servono ${need} punti in ${TREES[t.tree][1]} (ne hai ${have}).`;
+ if(t.pre&&(r[t.pre]||0)<TB[t.pre].max)return `Serve prima ${TB[t.pre].en} al massimo grado.`;return ''}
+function add(id){const t=TB[id],r=ranksOf(TC.order),w=whyNot(t,r);if(w){$('tc-msg').textContent=w;return}TC.order.push(id);$('tc-msg').textContent='';saveTC();drawTC()}
+function rem(id){const i=TC.order.lastIndexOf(id);if(i<0)return;const o=TC.order.filter((x,j)=>j!==i);
+ if(!valid(o)){$('tc-msg').textContent=`Non puoi togliere ${TB[id].en}: altri talenti dipendono da questi punti.`;return}
+ TC.order=o;$('tc-msg').textContent='';saveTC();drawTC()}
+function drawTC(){
+ const r=ranksOf(TC.order),free=Math.max(0,TC.level-9)-TC.order.length;
+ $('tc-level').value=TC.level;$('tc-left').textContent=free;$('tc-split').textContent=[0,1,2].map(i=>treePts(r,i)).join('/');
+ $('tc-tabs').innerHTML=TREES.map((x,i)=>`<button role="tab" aria-pressed="${i===tab}" data-tab="${i}">${x[1]} ${treePts(r,i)}</button>`).join('');
+ $('tc-trees').innerHTML=TREES.map((x,i)=>`<div class="tree ${i===tab?'vis':''}"><header><h3 style="color:${x[2]}">${x[1]}</h3><b style="color:${x[2]}">${treePts(r,i)}</b></header><div class="tgrid">${
+  T.filter(t=>t.tree===i&&t.pre).map(t=>{const p=TB[t.pre];return `<i class="arr ${r[p.id]===p.max?'on':''}" style="left:${(t.col-.5)*25}%;top:${(p.row-1)*64+58}px;height:${(t.row-p.row)*64-52}px"></i>`}).join('')+
+  T.filter(t=>t.tree===i).map(t=>{const n=r[t.id]||0,ok=!whyNot(t,r)||n>0;const cls=n>=t.max?'max':ok&&(n>0||!whyNot(t,r))?'open':'lock';
+   return `<button class="tal-b ${cls} ${sel===t.id?'sel':''}" style="grid-row:${t.row};grid-column:${t.col}" data-id="${t.id}" aria-label="${esc(t.en)}, ${n} su ${t.max}" title="${esc(t.en)}">${icon(t)}<span class="rk">${n}/${t.max}</span></button>`}).join('')}</div></div>`).join('');
+ const t=TB[sel],n=r[t.id]||0,w=whyNot(t,r);
+ $('tc-info').innerHTML=`<h3 style="color:${TREES[t.tree][2]}">${esc(t.en)}</h3><div class="en">${TREES[t.tree][1]}, riga ${t.row} · grado ${n}/${t.max}</div>
+  ${n?`<div class="eff"><small>Grado attuale (${n})</small>${fmt(t.d,n,t.max)}</div>`:''}${n<t.max?`<div class="eff"><small>${n?'Grado successivo':'Primo grado'} (${n+1})</small>${fmt(t.d,n+1,t.max)}</div>`:''}
+  ${t.row>1?`<p class="note">Richiede ${5*(t.row-1)} punti in ${TREES[t.tree][1]}.</p>`:''}${t.pre?`<p class="note">Richiede ${esc(TB[t.pre].en)} al massimo grado.</p>`:''}${w&&n<t.max?`<p class="req">${esc(w)}</p>`:''}
+  <div class="btns"><button data-act="rem" aria-label="Togli un punto">−</button><button data-act="add" aria-label="Aggiungi un punto">+</button></div>`;
+ const L=D?D.profilo.livello:TC.level;
+ if(D&&BOOK)grimorio();
+ $('tc-order').innerHTML=TC.order.map((id,i)=>`<li class="${10+i>L?'fut':''}"><b>${10+i}</b><span>${esc(TB[id].en)} ${ranksOf(TC.order.slice(0,i+1))[id]}</span></li>`).join('')||'<li>Nessun punto messo: tocca un talento o carica la build di Icy Veins.</li>';
+}
+const it_old=n=>{const m=n.match(/^(.*?)(?: (\d+))?( \(missione\))?$/);const b=m[1],x=IT[b];return x?`<span class="it">${esc(x)}${m[2]?' '+m[2]:''}${m[3]?' <small>(missione)</small>':''} <small>${esc(b)}</small></span>`:esc(n)};
+const itList=s=>esc(s).replace(/ \(missione\)/g,' <small class="note">(missione)</small>');
+const talAt=l=>{const id=TC.order[l-10];if(!id)return null;return {n:TB[id].en,t:'ADX'[TB[id].tree],r:ranksOf(TC.order.slice(0,l-9))[id]}};
+
+const DUN=[["Ragefire Chasm","Orgrimmar",9,19],["Hall of Thanes","Dun Morogh",11,19,1],["The Deadmines","Westfall",14,24,1],["Ruins of Lordaeron","Tirisfal Glades",15,24],["Wailing Caverns","The Barrens",15,24],["Shadowfang Keep","Silverpine Forest",18,28],["Blackfathom Deeps","Ashenvale",21,30],["The Stockade","Stormwind",22,30,1],["Excavation Site","Wetlands",24,31],["Razorfen Kraul","Barrens del sud",25,34],["Gnomeregan","Dun Morogh",25,38],["City of Dalaran","Alterac (missioni a Tarren Mill)",26,34],["Scarlet Monastery","Tirisfal Glades",26,45],["The Drowned City","Stranglethorn",30,43],["Razorfen Downs","Barrens del sud",35,44],["Uldaman","Badlands",37,47],["Krol'dok Stronghold","Riverglades",37,47],["Zul'Farrak","Tanaris",40,50],["Maraudon","Desolace",41,50],["Sunken Temple","Swamp of Sorrows",46,54],["Alcaz Prison","Dustwallow Marsh",48,53],["Blackrock Depths","Blackrock Mountain",50,60],["Dire Maul","Feralas",52,60],["Lower Blackrock Spire","Blackrock Mountain",54,60],["Scholomance","Western Plaguelands",54,60],["Stratholme","Eastern Plaguelands",54,60],["Blackmaw Hold","Azshara",55,60],["Shaper's Terrace","Un'Goro Crater",58,60]];
+
+const ALC=[[75,90,"Elixir of Minor Fortitude",{"Earthroot":2,"Peacebloom":1,"Empty Vial":1}],[90,120,"Elixir of Wisdom",{"Mageroyal":1,"Briarthorn":2,"Empty Vial":1}],[120,150,"Lesser Mana Potion",{"Mageroyal":1,"Stranglekelp":1,"Empty Vial":1}],[150,185,"Mana Potion",{"Kingsblood":1,"Stranglekelp":1,"Leaded Vial":1}],[185,205,"Elixir of Agility",{"Goldthorn":1,"Stranglekelp":1,"Leaded Vial":1}],[205,225,"Greater Mana Potion",{"Goldthorn":1,"Khadgar's Whisker":1,"Leaded Vial":1}]];
+const HERBS=[["Peacebloom",1,"Durotar, Barrens, Mulgore"],["Silverleaf",1,"Durotar, Barrens, Mulgore"],["Earthroot",15,"Barrens, Mulgore, Durotar"],["Mageroyal",50,"Barrens, Silverpine, Stonetalon"],["Briarthorn",70,"Barrens, Silverpine, Stonetalon"],["Stranglekelp",85,"Coste: Ratchet, Hillsbrad"],["Bruiseweed",100,"Stonetalon, Ashenvale, Hillsbrad"],["Wild Steelbloom",115,"Stonetalon, Thousand Needles, Arathi"],["Kingsblood",125,"Hillsbrad, Thousand Needles, Arathi"],["Liferoot",150,"Rive dei fiumi: Hillsbrad, Arathi"],["Fadeleaf",160,"Arathi, Stranglethorn, Swamp of Sorrows"],["Goldthorn",170,"Arathi, Stranglethorn, Dustwallow"],["Khadgar's Whisker",185,"Arathi, Hinterlands, Stranglethorn"]];
+const VEND={"Empty Vial":"Venditore di reagenti o alchimista","Leaded Vial":"Venditore di reagenti o alchimista"};
+
+let D=null,hideDone=false,showAll=false,done={};
+try{done=JSON.parse(localStorage.getItem('jonny-fatte')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('jonny-fatte',JSON.stringify(done))}catch(e){}};
+
+const SLOTS=[["Head","Testa"],["Neck","Collo"],["Shoulders","Spalle"],["Back","Mantello"],["Chest","Torso"],["Wrist","Polsi"],["Hands","Mani"],["Waist","Cintura"],["Legs","Gambe"],["Feet","Piedi"],["Ring 1","Anello"],["Ring 2","Anello"],["Trinket 1","Monile"],["Trinket 2","Monile"],["Main Hand","Arma"],["Off Hand","Mano sinistra"],["Ranged","Bacchetta"]];
+const SG={Head:'M6 20c0-8 4-13 10-13s10 5 10 13v4h-5v-5h-10v5H6Z',Neck:'M9 5c1 7 4 11 7 11s6-4 7-11M16 16v4m-4 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0',Shoulders:'M4 22c0-8 5-12 12-12s12 4 12 12l-5 2c-1-5-3-7-7-7s-6 2-7 7Z',Back:'M10 5h12l4 22-10-4-10 4Z',Chest:'M10 5l6 3 6-3 5 5-3 4v14H8V14l-3-4Z',Wrist:'M9 9h14v14H9ZM9 14h14M9 19h14',Hands:'M10 27V14a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v7c0 4-3 6-6 6Z',Waist:'M4 13h24v7H4ZM13 12h6v9h-6Z',Legs:'M9 5h14l-1 22h-5l-1-14-1 14h-5Z',Feet:'M11 5h7v13l8 4v5H8V18Z',Ring:'M16 10a8 8 0 1 0 .1 0M13 6l3-3 3 3-3 4Z',Trinket:'M16 4l9 9-9 15-9-15Z',"Main Hand":'M24 4l4 4-15 15-3 1 1-3ZM8 20l4 4-4 4-4-4Z',"Off Hand":'M16 6a10 10 0 1 0 .1 0M16 11a5 5 0 1 0 .1 0',Ranged:'M7 25 22 10m0 0 2-5 3 3-5 2M5 27l3-1-2-2Z'};
+const slotIcon=k=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${SG[k]||SG[k.replace(/ \d/,'')]||SG.Trinket}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const STAND={Hated:["Odiato","#c2382b"],Hostile:["Ostile","#e0442b"],Unfriendly:["Ostile","#ee6622"],Neutral:["Neutrale","#e8c541"],Friendly:["Amichevole","#4fc15b"],Honored:["Onorato","#2fbf8f"],Revered:["Riverito","#2ea3c5"],Exalted:["Osannato","#a77ef0"]};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function drawScene(){
+ seed=11;let st='';for(let i=0;i<70;i++){const x=rnd()*1200,y=rnd()*190,r=rnd()*1.3+.3;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#efe6ff" opacity="${(.25+rnd()*.6).toFixed(2)}"/>`}
+ let emb='';for(let i=0;i<18;i++){const x=760+rnd()*340,d=(4+rnd()*5).toFixed(1),dl=(-rnd()*8).toFixed(1);emb+=`<circle class="ember" cx="${x.toFixed(0)}" cy="330" r="${(1.2+rnd()*2).toFixed(1)}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}
+ const runes=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<path d="M${(930+Math.cos(a)*190).toFixed(0)} ${(318+Math.sin(a)*30).toFixed(0)}m-5 0h10m-5-5v10" stroke="#9cff6b" stroke-width="2" opacity=".8"/>`}).join('');
+ $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0812"/><stop offset=".7" stop-color="#22163a"/><stop offset="1" stop-color="#3a1f3a"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7bd75a" stop-opacity=".55"/><stop offset="1" stop-color="#7bd75a" stop-opacity="0"/></radialGradient><radialGradient id="moon" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#d8ffc4"/><stop offset="1" stop-color="#7bd75a"/></radialGradient></defs>
+ <rect width="1200" height="360" fill="url(#sky)"/>${st}
+ <circle cx="640" cy="70" r="30" fill="url(#moon)" opacity=".8"/><circle cx="653" cy="61" r="27" fill="#150e22"/>
+ <path d="M0 250 L90 200 L150 220 L210 170 L300 215 L380 190 L470 230 L560 180 L640 210 L720 170 L820 215 L900 185 L1000 220 L1100 175 L1200 205 V360 H0Z" fill="#241830"/>
+ <path d="M0 290 L60 250 h60 l20 -40 h50 l15 45 L300 260 L360 228 h70 l18 50 L560 270 L620 240 h80 l20 44 L860 285 L960 250 h60 l25 40 L1200 280 V360 H0Z" fill="#3a1c25"/>
+ <path d="M0 300 L60 250 h60 l20 -40 h50 l15 45 L300 260" fill="none" stroke="#6b2f35" stroke-width="2" opacity=".6"/>
+ <rect y="300" width="1200" height="60" fill="#150f1b"/>
+ <ellipse cx="930" cy="318" rx="260" ry="60" fill="url(#glow)"/>
+ <ellipse cx="930" cy="318" rx="190" ry="30" fill="none" stroke="#7bd75a" stroke-width="2.5" opacity=".9"/>
+ <ellipse cx="930" cy="318" rx="160" ry="24" fill="none" stroke="#7bd75a" stroke-width="1" opacity=".6"/>${runes}${emb}`;
+}
+function ring(p){const r=84,c=2*Math.PI*r,f=Math.max(0,Math.min(1,p/100));
+ $('ring').innerHTML=`<circle cx="100" cy="100" r="96" fill="#0d0a13" opacity=".75"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="#2c2438" stroke-width="10"/><circle class="arc" cx="100" cy="100" r="${r}" fill="none" stroke="#7bd75a" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#c9a45a" stroke-width="1" opacity=".6"/>`+Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2;return `<line x1="${100+Math.cos(a)*92}" y1="${100+Math.sin(a)*92}" x2="${100+Math.cos(a)*96}" y2="${100+Math.sin(a)*96}" stroke="#c9a45a" stroke-width="${i%6?1:2.5}"/>`}).join('')}
+
+let NEM=[];
+const nemLoc=(()=>{try{return JSON.parse(localStorage.getItem('jonny-nemici')||'{}')}catch(e){return {}}})();
+const saveNem=()=>{try{localStorage.setItem('jonny-nemici',JSON.stringify(nemLoc))}catch(e){}};
+function nemici(){
+ const m={};for(const n of NEM)m[n.nome.toLowerCase()]={...n};
+ for(const[k,v]of Object.entries(nemLoc)){const b=m[k]||{nome:v.nome,uccisioni:0,zona:v.zona,data:v.data,note:''};b.uccisioni=Math.max(b.uccisioni,0)+(v.extra||0);if(v.zona)b.zona=v.zona;if(v.data)b.data=v.data;m[k]=b}
+ const list=Object.values(m).sort((a,b)=>b.uccisioni-a.uccisioni);
+ $('nem').className='list nem';
+ $('nem').innerHTML=list.map(n=>`<li><div><span class="nem-n">${esc(n.nome)}</span><div class="note">${esc(n.zona||'')}${n.data?` · ultima volta ${esc(new Date(n.data).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}`:''}</div>${n.note?`<div class="note">${esc(n.note)}</div>`:''}</div><div class="nem-k"><b>${n.uccisioni}</b><button data-k="${esc(n.nome)}" aria-label="Un'altra uccisione di ${esc(n.nome)}">+1</button></div></li>`).join('')||'<li class="note">Nessun nemico segnato.</li>';
+}
+
+function personaggio(){
+ const p=D.profilo,L=p.livello;
+ drawScene();ring(p.percentuale);
+ $('h-name').textContent=p.nome;$('h-lv').textContent=L;$('h-pc').textContent=String(p.percentuale).replace('.',',')+'%';
+ const T=L>=60?60:Math.floor(L/10)*10+10;const segs=[];for(let l=L;l<T;l++){const need=XP[l]||1;const has=l===L?p.esperienza:0;segs.push([l,has/need]);}
+ const tot=segs.reduce((s,[l])=>s+(XP[l]||0),0),fatto=p.esperienza,manca=tot-fatto;
+ $('j-title').textContent=L<60?`Verso il ${T}`:'Livello massimo';
+ $('p-title').textContent=L<60?`${nf(manca)} XP al livello ${T}`:`Livello ${L}`;
+ $('p-lead').textContent=L<60?`Dal ${L} al ${T} hai fatto il ${Math.round(fatto/tot*100)}% della strada.`:'';
+ $('chips').innerHTML=[["Salute",p.salute,"#e0564b"],["Mana",p.mana,"#4d8fe8"],["Missioni",p.missioni_completate,"#c9a45a"]].map(([k,v,c])=>`<span class="chip"><i style="background:${c}"></i>${k} <b>${nf(v)}</b></span>`).join('');
+ $('path').style.gridTemplateColumns=`repeat(${Math.max(segs.length,1)},minmax(0,1fr))`;
+ $('pathl').style.gridTemplateColumns=$('path').style.gridTemplateColumns;
+ $('path').innerHTML=segs.map(([l,f])=>`<div class="seg" title="Livello ${l}"><i style="width:${(f*100).toFixed(1)}%"></i></div>`).join('');
+ $('pathl').innerHTML=segs.map(([l],i)=>`<span>${l}${i===segs.length-1?' → '+T:''}</span>`).join('');
+ $('figs').innerHTML=[[nf(p.esperienza),`XP su ${nf(p.xp_livello)}`],[nf(XP[L]-p.esperienza||0),`XP al ${L+1}`],[p.missioni_completate,'missioni completate'],[p.missioni_in_corso,'missioni nel diario']].map(([v,l])=>`<div class="fg"><div class="big">${esc(v)}</div><small>${esc(l)}</small></div>`).join('');
+ const by=Object.fromEntries(D.equip.map(e=>[e.slot,e]));const vuoti=SLOTS.filter(([k])=>!by[k]&&k!=='Off Hand').length;
+ $('eq-note').textContent=vuoti?`${vuoti} slot vuoti: qualunque pezzo con Intelletto o Stamina è già un miglioramento.`:'Tutti gli slot sono occupati.';
+ $('equip').innerHTML=SLOTS.map(([k,lab])=>{const e=by[k];if(!e)return `<div class="slot empty"><span class="ic">${slotIcon(k)}</span><div><span class="sl">${lab}</span><span class="nm">vuoto</span></div></div>`;
+  const q=QC[e.qualita]||'#9d9d9d';return `<div class="slot ${e.consiglio&&/debole|inutil|servono poco/i.test(e.consiglio)?'weak':''}" style="--q:${q}"><span class="ic">${slotIcon(k)}</span><div><span class="sl">${lab}${e.dps?` · ${esc(Number(e.dps).toFixed(1).replace('.',','))} DPS`:''}</span><span class="nm" style="color:${q}">${esc(e.oggetto)}</span><span class="st">${esc(e.statistiche)}</span>${e.consiglio?`<span class="adv">${esc(e.consiglio)}</span>`:''}</div></div>`}).join('');
+ $('stats').innerHTML=[["Salute",p.salute],["Mana",p.mana],["Intelletto",p.intelletto],["Stamina",p.stamina],["Spirito",p.spirito],["Spell power",p.spell_power],["Critico",String(p.critico_magie).replace('.',',')+'%'],["Armatura",p.armatura]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+ const ord={Exalted:0,Revered:1,Honored:2,Friendly:3,Neutral:4};
+ $('reps').innerHTML=[...D.reputazioni].sort((a,b)=>(ord[a.stato]??9)-(ord[b.stato]??9)||b.valore/b.massimo-a.valore/a.massimo).map(r=>{const s=STAND[r.stato]||[r.stato,'#888'];return `<li><div class="row"><span>${esc(r.fazione)}</span><span class="r"><b style="color:${s[1]}">${esc(s[0])}</b> · ${nf(r.valore)}/${nf(r.massimo)}</span></div><div class="bar"><i style="width:${Math.min(100,r.valore/r.massimo*100).toFixed(1)}%;background:${s[1]}"></i></div></li>`}).join('');
+}
+const QC={Poor:'#9d9d9d',Common:'#ece6d6',Uncommon:'#5fd35f',Rare:'#4d9bff',Epic:'#b46cf2',Legendary:'#ff9b3d'};
+const ZTYPE={"The Barrens":["plains","#3a2a14","#7a5a28","#b8903d"],"Stonetalon Mountains":["peaks","#22202a","#4a4148","#7d6e6a"],"Ashenvale":["forest","#0f1a24","#1f3a40","#5a4a8a"],"Hillsbrad Foothills":["hills","#16241a","#2f5a32","#6a9a4a"],"Thousand Needles":["needles","#2a1810","#7a3e1e","#d07a3a"],"Desolace":["plains","#1d1a1e","#4a4048","#8a8078"],"Arathi Highlands":["hills","#1a2014","#3e4a26","#8a8a48"],"Alterac Mountains":["peaks","#1a2030","#4a5468","#c8d4e0"],"Stranglethorn Vale":["forest","#0c1a10","#1c4a24","#3c8a3a"],"Silverpine Forest":["forest","#10161a","#25333a","#4a5a5a"]};
+function zscene(n){const [t,a,b,c]=ZTYPE[n]||["peaks","#1a1624","#3a2f48","#6a5a7a"];seed=n.length*97;
+ let mid='';if(t==='needles'){for(let i=0;i<15;i++){const x=rnd()*400,h=30+rnd()*58,w=8+rnd()*10;mid+=`<path d="M${x} 100 L${x+w*.3} ${100-h} L${x+w*.7} ${100-h+4} L${x+w} 100Z" fill="${b}"/>`}}
+ else if(t==='forest'){for(let i=0;i<22;i++){const x=rnd()*410,h=26+rnd()*30;mid+=`<path d="M${x} 100 L${x+9} ${100-h} L${x+18} 100Z" fill="${i%3?b:c}" opacity="${i%3?1:.8}"/>`}}
+ else if(t==='plains'){mid=`<path d="M0 78 Q100 66 200 76 T400 72 V100 H0Z" fill="${b}"/>`;for(let i=0;i<4;i++){const x=40+rnd()*330;mid+=`<path d="M${x} 74 v-16 m-14 4 q14 -12 28 0 q-14 -6 -28 0" stroke="${a}" stroke-width="3" fill="${a}"/>`}}
+ else if(t==='hills'){mid=`<path d="M0 70 Q60 40 130 66 T260 58 T400 62 V100 H0Z" fill="${b}"/><path d="M0 84 Q90 62 190 80 T400 78 V100 H0Z" fill="${c}" opacity=".7"/>`}
+ else{mid=`<path d="M0 90 L60 40 L100 66 L160 22 L230 70 L290 36 L360 72 L400 50 V100 H0Z" fill="${b}"/><path d="M160 22 L176 36 L168 40 L160 32 L150 38Z" fill="${c}"/>`}
+ return `<svg viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="100" fill="${a}"/><circle cx="330" cy="26" r="12" fill="${c}" opacity=".35"/>${mid}</svg>`}
+
+const ZONE=[["Durotar",1,10,"H","Razor Hill"],["Mulgore",1,10,"H","Bloodhoof Village"],["Tirisfal Glades",1,10,"H","Brill"],["Zephras Isle",1,12,"C",""],["The Barrens",10,25,"H","The Crossroads, Camp Taurajo"],["Silverpine Forest",10,20,"H","The Sepulcher"],["Darkshore",10,20,"A",""],["Westfall",10,20,"A",""],["Loch Modan",10,20,"A",""],["Stonetalon Mountains",15,25,"C","Sun Rock Retreat"],["Redridge Mountains",15,25,"A",""],["Ashenvale",18,30,"C","Splintertree Post, Zoram'gar"],["Duskwood",18,30,"A",""],["Hillsbrad Foothills",20,30,"C","Tarren Mill"],["Wetlands",20,30,"A",""],["Thousand Needles",25,35,"C","Freewind Post"],["Alterac Mountains",30,40,"C","missioni da Tarren Mill"],["Arathi Highlands",30,40,"C","Hammerfall"],["Desolace",30,40,"C","Shadowprey Village"],["Stranglethorn Vale",30,45,"C","Grom'gol"],["Badlands",35,45,"C","Kargath"],["Swamp of Sorrows",35,45,"C","Stonard"],["Riverglades",35,45,"C","zona nuova"],["Dustwallow Marsh",35,45,"C","Brackenwall Village"],["The Hinterlands",40,50,"C","Revantusk Village"],["Feralas",40,50,"C","Camp Mojache"],["Tanaris",40,50,"C","Gadgetzan"],["Searing Gorge",45,50,"C",""],["Azshara",45,55,"C","Valormok"],["Blasted Lands",45,55,"C",""],["Felwood",48,55,"C","Bloodvenom Post"],["Un'Goro Crater",48,55,"C","Marshal's Refuge"],["Burning Steppes",50,58,"C","Flame Crest"],["Deadwind Pass",50,60,"C",""],["Western Plaguelands",51,58,"C",""],["Eastern Plaguelands",53,60,"C","Light's Hope Chapel"],["Silithus",55,60,"C","Cenarion Hold"],["Winterspring",55,60,"C","Everlook"],["Mount Hyjal",60,60,"C",""]];
+const ZNOTE={"The Barrens":"Ti resta qualche missione arancione: buona solo se sei di passaggio.","Stonetalon Mountains":"Sei alla fine della zona: chiudi le ultime missioni e vai avanti.","Ashenvale":"Tante missioni per l'Orda, ma su un server PvP gira molta Alleanza.","Hillsbrad Foothills":"Tarren Mill ha moltissime missioni e porta fino al 30.","Thousand Needles":"Da Freewind Post, perfetta dal 25 al 30 e oltre.","Desolace":"Zona tranquilla con tante missioni, dal 30.","Arathi Highlands":"Dal 30, da Hammerfall.","Alterac Mountains":"Dal 30, missioni da Tarren Mill.","Stranglethorn Vale":"Enorme e piena di missioni, ma molto PvP."};
+const SPD={"Shadow Bolt":["X","Lancia un dardo d'ombra che fa danni d'Ombra al bersaglio. È la tua magia principale per fare danni."],
+"Immolate":["X","Dà fuoco al bersaglio: danni di Fuoco subito e altri nei secondi successivi."],
+"Corruption":["A","Corrompe il bersaglio: danni d'Ombra nel tempo. Con il talento Improved Corruption diventa istantanea."],
+"Bane of Agony":["A","Flagello che fa danni d'Ombra nel tempo, sempre più forti verso la fine. Un solo Bane per bersaglio."],
+"Bane of Doom":["A","Flagello lento: dopo un minuto fa danni enormi al bersaglio. Un solo Bane per bersaglio."],
+"Curse of Weakness":["A","Riduce la potenza d'attacco del bersaglio: picchia meno forte."],
+"Curse of Recklessness":["A","Il bersaglio non può fuggire e ha meno armatura, ma colpisce più forte. Utile contro i mob che scappano."],
+"Curse of Tongues":["A","Il bersaglio lancia gli incantesimi più lentamente. Ottima contro i caster."],
+"Curse of the Elements":["A","Il bersaglio subisce più danni magici e ha resistenze più basse. Si usa nei gruppi e nei raid."],
+"Life Tap":["A","Trasforma parte della tua salute in mana. Insieme ai Drain è il cuore del Warlock che non si ferma mai."],
+"Drain Life":["A","Canalizzi: togli salute al bersaglio e te la dai. Ti tiene in vita nei combattimenti lunghi."],
+"Drain Soul":["A","Canalizzi danni d'Ombra; se il bersaglio muore mentre canalizzi ottieni un Soul Shard."],
+"Drain Mana":["A","Canalizzi: rubi mana al bersaglio e lo dai a te."],
+"Fear":["A","Il bersaglio fugge terrorizzato per alcuni secondi. I danni possono spezzare l'effetto."],
+"Howl of Terror":["A","Fa fuggire terrorizzati tutti i nemici vicini a te."],
+"Death Coil":["A","Il bersaglio fugge per 3 secondi e subisce danni d'Ombra; tu ti curi di una parte dei danni."],
+"Siphon Life":["A","Toglie salute al bersaglio ogni pochi secondi per 30 s e te la dà."],
+"Health Funnel":["D","Canalizzi: trasferisci la tua salute al demone per curarlo."],
+"Demon Skin":["D","Armatura demoniaca di base: più armatura e rigenerazione della salute."],
+"Demon Armor":["D","Sostituisce Demon Skin: più armatura, più rigenerazione e resistenza all'Ombra."],
+"Shadow Ward":["D","Assorbe una certa quantità di danni d'Ombra."],
+"Unending Breath":["D","Ti permette di respirare sott'acqua a lungo. Si può lanciare anche sugli alleati."],
+"Detect Invisibility":["D","Ti permette di vedere le creature invisibili."],
+"Sense Demons":["D","Mostra i demoni vicini sulla minimappa."],
+"Eye of Kilrogg":["D","Evochi un occhio volante che controlli per esplorare la zona."],
+"Create Healthstone":["D","Crea una Healthstone che cura subito. Costa un Soul Shard; puoi darla ai compagni."],
+"Create Soulstone":["D","Crea una Soulstone: usata su un alleato, gli permette di rialzarsi dopo la morte."],
+"Create Firestone":["D","Crea una pietra da tenere in mano che aumenta i danni di Fuoco."],
+"Create Spellstone":["D","Crea una pietra da tenere in mano che si attiva per assorbire danni magici."],
+"Ritual of Summoning":["D","Con l'aiuto di due compagni evochi accanto a te un membro del gruppo. Costa un Soul Shard."],
+"Portal of Summoning":["D","Portale per evocare i membri del gruppo."],
+"Ritual of Doom":["D","Rituale di gruppo che evoca un potente Doomguard."],
+"Summon Imp":["D","Evoca l'Imp: piccolo demone che lancia fuoco e dà un buff di Stamina... e di simpatia."],
+"Summon Voidwalker":["D","Evoca il Voidwalker: tank che tiene i mob lontani da te. Il migliore per livellare."],
+"Summon Succubus":["D","Evoca la Succubus: fa molti danni e può sedurre un umanoide (Seduction)."],
+"Summon Incubus":["D","Evoca l'Incubus: versione maschile della Succubus, con abilità simili."],
+"Summon Felhunter":["D","Evoca il Felhunter: blocca e divora la magia nemica. Fortissimo contro i caster e in PvP."],
+"Summon Felsteed":["D","La tua prima cavalcatura del Warlock."],
+"Summon Dreadsteed":["D","Cavalcatura epica del Warlock."],
+"Inferno":["D","Fa precipitare un Infernale che stordisce i nemici nell'impatto e combatte per un po'."],
+"Subjugate Demon":["D","Prendi il controllo di un demone nemico per un periodo limitato."],
+"Banish":["D","Blocca un demone o un elementale: non può agire né subire danni finché dura."],
+"Rain of Fire":["X","Canalizzi una pioggia di fuoco su un'area: danni a tutti i nemici dentro."],
+"Hellfire":["X","Fiamme tutt'intorno a te che colpiscono i nemici vicini, ma bruciano anche te."],
+"Searing Pain":["X","Danno di Fuoco veloce che genera molta minaccia."],
+"Soul Fire":["X","Grosso danno di Fuoco, lento da lanciare. Costa un Soul Shard."]};
+const RAC=[["Berserking","Attiva: lanci e attacchi il 10% più velocemente per alcuni secondi."],["Rapid Regeneration","Attiva: recuperi il 50% della salute massima nel tempo, se resti fuori dai guai."],["Regeneration","Passiva: rigeneri salute il 10% più in fretta e una parte continua anche in combattimento."],["Beast Slaying","Passiva: fai più danni alle bestie."]];
+const TALSP={sbn:"X",cfg:"X",inc:"X",boh:"X",sl:"A",wr:"A",amp:"A",coe:"A",ds:"D",fd:"D",slk:"D"};
+const SCH={A:["Affliction","#a48be0"],D:["Demonology","#e0b85a"],X:["Destruction","#ff7a3d"],R:["Razziali","#7bd75a"]};
+function buildBook(){const m={};
+ for(const [lv,[nu,rk]] of Object.entries(TRAINER).map(([l,v])=>[+l,v]))for(const part of [nu,rk])for(const it of (part||'').split(', ').filter(Boolean)){const x=it.match(/^(.*?)(?: (\d+))?( \(missione\))?$/);const n=x[1];(m[n]=m[n]||{n,r:[],q:!!x[3]}).r.push([x[2]?+x[2]:1,lv]);if(x[3])m[n].q=true}
+ const out=Object.values(m).filter(s=>SPD[s.n]).map(s=>({n:s.n,s:SPD[s.n][0],d:SPD[s.n][1],r:s.r.sort((a,b)=>a[1]-b[1]),q:s.q}));
+ for(const[id,sc]of Object.entries(TALSP)){const t=TB[id];const ex=out.find(o=>o.n===t.en);if(ex){ex.tal=id;if(!ex.r.some(x=>x[0]===1))ex.r.unshift([1,10+5*(t.row-1)]);continue}out.push({n:t.en,s:sc,d:t.d.replace(/\{([\d.]+)\}/g,'$1'),r:[[1,10+5*(t.row-1)]],tal:id})}
+ for(const[n,d]of RAC)out.push({n,s:'R',d,r:[[1,1]]});
+ return out}
+const glyphFor=n=>/Bolt/.test(n)?'bolt':/Fire|Immolate|Searing|Incinerate|Conflagrate|Inferno|burn/.test(n)?'flame':/Curse|Bane/.test(n)?'rune':/Drain|Tap|Siphon|Funnel|Regeneration/.test(n)?'drop':/Fear|Howl|Coil|Corruption|Wrack/.test(n)?'skull':/Summon|Ritual|Portal|Subjugate|Banish|Sacrifice|Domination/.test(n)?'star':/Create/.test(n)?'gem':/Skin|Armor|Ward/.test(n)?'shield':/Eye|Detect|Sense/.test(n)?'eye':/Link/.test(n)?'chain':/Berserk|Beast/.test(n)?'horn':'spiral';
+const sicon=(n,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0d0b12"/><rect width="48" height="48" fill="${c}" opacity=".18"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[glyphFor(n)]}</g></svg>`;
+let BOOK=null,bkF='tutte',bkS='tutte',bkQ='';
+function grimorio(){
+ if(!BOOK)BOOK=buildBook();const L=D.profilo.livello,r=ranksOf(TC.order);
+ const st=s=>{if(s.tal&&!r[s.tal])return 'tal';const have=s.r.filter(x=>x[1]<=L);return have.length?'mia':'futura'};
+ const mine=BOOK.filter(s=>st(s)==='mia').length,fut=BOOK.filter(s=>st(s)!=='mia').length;
+ $('g-title').textContent=`Grimorio: ${mine} magie già tue, ${fut} in arrivo`;
+ $('g-filt').innerHTML=[['tutte','Tutte'],['mia','Già mie'],['futura','In arrivo']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${bkF===k}">${l}</button>`).join('')+Object.entries({tutte:'Tutte le scuole',A:'Affliction',D:'Demonology',X:'Destruction',R:'Razziali'}).map(([k,l])=>`<button data-s="${k}" aria-pressed="${bkS===k}">${l}</button>`).join('');
+ const list=BOOK.filter(s=>(bkS==='tutte'||s.s===bkS)&&(bkF==='tutte'||(bkF==='mia'?st(s)==='mia':st(s)!=='mia'))&&(!bkQ||(s.n+' '+s.d).toLowerCase().includes(bkQ)))
+  .sort((a,b)=>{const fa=st(a)==='mia'?0:1,fb=st(b)==='mia'?0:1;return fa-fb||(fa?a.r[0][1]-b.r[0][1]:a.n.localeCompare(b.n))});
+ $('g-list').innerHTML=list.map(s=>{const c=SCH[s.s][1],state=st(s),have=s.r.filter(x=>x[1]<=L),cur=have[have.length-1],nx=s.r.find(x=>x[1]>L),max=s.r[s.r.length-1][0];
+  let line;if(s.s==='R')line='Razziale dei Troll';else if(state==='tal')line=`Talento: serve ${esc(TB[s.tal].en)} nel calcolatore (dal livello ${s.r[0][1]})`;else if(state==='mia')line=`Grado ${cur[0]}${max>1?` di ${max}`:''}${nx?` · grado ${nx[0]} al livello ${nx[1]}`:max>1?' · grado massimo':''}`;else line=`Si impara al livello ${s.r[0][1]}${s.q?' con una missione':''}${max>1?` · ${max} gradi`:''}`;
+  return `<article class="spell ${state!=='mia'?'fut':''}" style="--c:${c}"><span class="si">${sicon(s.n,c)}</span><div><h4>${esc(s.n)}</h4><p class="sl2">${line}</p><p class="sd">${esc(s.d)}</p></div></article>`}).join('')||'<p class="note">Nessuna magia con questi filtri.</p>';
+}
+
+let QIT={};
+function diario(){
+ const L=D.profilo.livello,di=(D.diario||[]).map(q=>({...q,...(QIT[q.id]||{}),nome:q.nome}));
+ const dt=new Date(D.aggiornato);
+ $('d-title').textContent=`Il tuo diario: ${di.length} missioni`;
+ $('d-note').textContent=`Missioni lette dalle API di Blizzard il ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Testi riassunti in italiano da Wowhead. Tocca una missione per i dettagli.`;
+ const g={};for(const q of di)(g[q.zona||'Altro']=g[q.zona||'Altro']||[]).push(q);
+ const order=Object.keys(g).sort((a,b)=>{const w=k=>k==='Battleground'||k==='sconosciuta'||k==='Altro'?1:0;return w(a)-w(b)||g[b].length-g[a].length});
+ $('d-sum').innerHTML=order.filter(k=>k!=='Battleground'&&k!=='sconosciuta').map(k=>{const xp=g[k].reduce((s,q)=>s+(q.xp||0),0);return `<div class="dz"><b>${esc(k)}</b><span>${g[k].length} ${g[k].length===1?'missione':'missioni'}${xp?` · almeno ${nf(xp)} XP`:''}</span></div>`}).join('');
+ $('diario').innerHTML=order.map(k=>`<h4 class="dzh">${esc(k)}</h4>`+g[k].sort((a,b)=>(a.livello||0)-(b.livello||0)).map(q=>{
+  const lv=q.livello,cls=!lv?'':lv>L+2?'hi':lv<=L?'ok':'sh';
+  const tags=[lv?`<span class="tag ${cls}">liv. ${esc(lv)}</span>`:'',q.gruppo?'<span class="tag hi">gruppo</span>':'',q.pvp?'<span class="tag sh">PvP</span>':''].join('');
+  if(!q.cosa)return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}</span></summary><p class="note">Dettagli non ancora disponibili: chiedimi di aggiornare l'app.</p></details>`;
+  const c=q.consegna||[];const rew=[q.xp?`<b>${nf(q.xp)} XP</b>`:'',...(q.rep||[]).map(r=>`${esc(r.replace(/^(\d+) /,'+$1 reputazione con '))}`)].filter(Boolean).join(' · ');
+  return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}${q.xp?`<span class="xp">${nf(q.xp)} XP</span>`:''}</span></summary>
+  <dl><dt>Cosa fare</dt><dd>${esc(q.cosa)}</dd><dt>Dove</dt><dd>${esc(q.dove)}</dd><dt>Consegna</dt><dd>${esc(c[0]||'')}${c[1]?`, ${esc(c[1])}`:''}${c[2]?` <span class="co">${esc(c[2][0])}, ${esc(c[2][1])}</span>`:''}</dd>
+  <dt>Ricompensa</dt><dd>${rew||'non indicata'}${q.oggetti&&q.oggetti.length?`<br>${q.scelta?'A scelta: ':'Oggetti: '}${q.oggetti.map(esc).join(', ')}`:''}</dd>${q.storia?`<dt>Storia</dt><dd class="note">${esc(q.storia)}</dd>`:''}</dl></details>`}).join('')).join('')||'<p class="note">Nessuna missione nel diario.</p>';
+}
+
+const ZC={15:"Dustwallow Marsh",331:"Ashenvale",40:"Westfall",33:"Stranglethorn Vale",1497:"Undercity",1637:"Orgrimmar",130:"Silverpine Forest",267:"Hillsbrad Foothills",36:"Alterac Mountains",45:"Arathi Highlands",3:"Badlands",8:"Swamp of Sorrows",1638:"Thunder Bluff",17:"The Barrens",406:"Stonetalon Mountains",400:"Thousand Needles",405:"Desolace",440:"Tanaris",47:"The Hinterlands",357:"Feralas",10:"Duskwood",215:"Mulgore",14:"Durotar",16591:"Riverglades",16651:"Desolace (nuova area)"};
+const FAC={81:"Thunder Bluff",76:"Orgrimmar",68:"Undercity",530:"Darkspear Trolls",470:"Ratchet",21:"Booty Bay",87:"Bloodsail Buccaneers",369:"Gadgetzan",67:"Orda",92:"Gelkis Clan",93:"Magram Clan",529:"Argent Dawn",889:"Warsong Outriders"};
+let IDX=[],qSel=null,SAMPLE=null;
+const qCache=(()=>{try{return JSON.parse(localStorage.getItem('jonny-q-it')||'{}')}catch(e){return {}}})();
+function parseIdx(t){IDX=t.trim().split('\n').map(l=>{const p=l.split('|');return {id:+p[0],n:p[1],l:+p[2],r:+p[3],x:+p[4],z:ZC[p[5]]||'Altro',ic:+p[6],rp:(p[7]||'').split(',').filter(Boolean).map(s=>s.split(':')).filter(a=>FAC[a[0]]&&+a[1]>0).map(a=>`+${a[1]} ${FAC[a[0]]}`)}})}
+function cerca(){
+ const q=$('q-in').value.trim().toLowerCase(),L=D.profilo.livello;
+ let res;if(!q){res=IDX.filter(m=>m.l>=L-1&&m.l<=L+3&&m.r<=L).sort((a,b)=>b.x-a.x).slice(0,12);$('q-hint').textContent=`Nessuna ricerca: ecco alcune missioni adatte al livello ${L} che rendono bene.`}
+ else{res=IDX.filter(m=>m.n.toLowerCase().includes(q)).sort((a,b)=>Math.abs(a.l-L)-Math.abs(b.l-L)).slice(0,30);$('q-hint').textContent=res.length?`${res.length} risultati`:'Nessuna missione con questo nome nell\'archivio (livelli 18–45, Orda). Controlla come è scritta in inglese.'}
+ $('q-res').innerHTML=res.map(m=>`<button class="qr ${qSel===m.id?'on':''}" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${m.l}${m.x?` · ${nf(m.x)} XP`:''}</span></button>`).join('');
+}
+function scheda(id){
+ qSel=id;const m=IDX.find(x=>x.id===id),L=D.profilo.livello,det=QIT[id],c=qCache[id];if(!m)return;
+ const cls=m.l>L+2?'hi':m.l<=L?'ok':'sh';
+ const fatti=`<div class="qf"><div><small>Livello</small><b>${m.l}</b></div><div><small>Richiesto</small><b>${m.r}</b></div><div><small>Esperienza</small><b>${m.x?nf(m.x):'–'}</b></div><div><small>Zona</small><b>${esc(m.z)}</b></div></div>
+ ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:''}`;
+ let corpo='';
+ if(det){const k=det.consegna||[];corpo=`<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(det.cosa)}</dd><dt>Dove</dt><dd>${esc(det.dove)}</dd><dt>Consegna</dt><dd>${esc(k[0]||'')}${k[1]?`, ${esc(k[1])}`:''}${k[2]?` <span class="co">${k[2][0]}, ${k[2][1]}</span>`:''}</dd>${det.oggetti&&det.oggetti.length?`<dt>Oggetti</dt><dd>${det.scelta?'A scelta: ':''}${det.oggetti.map(esc).join(', ')}</dd>`:''}${det.storia?`<dt>Storia</dt><dd class="note">${esc(det.storia)}</dd>`:''}</dl><p class="note">Dettagli verificati su Wowhead.</p>`}
+ else if(c){corpo=renderAI(c)}
+ else if(m.id>=10000){corpo=`<p class="note">È una missione nuova di WoW Forever: non ne conosco ancora obiettivi e posizioni. Se la prendi, chiedimi di aggiornare l'app e la aggiungo con i dettagli verificati.</p>`}
+ else corpo=SAMPLE?`<button id="q-ai">Spiegamela in italiano</button><p class="note">La spiegazione la scrive Claude a memoria: per le missioni classiche è di solito giusta, ma può sbagliare un dettaglio.</p>`:`<p class="note">Dettagli non disponibili su questo dispositivo.</p>`;
+ $('q-det').innerHTML=`<h3>${esc(m.n)}</h3><p><span class="tag ${cls}">${m.l>L+2?'troppo alta per ora':m.l<=L?'adatta a te':'un po\' alta'}</span></p>${fatti}<div id="q-body">${corpo}</div>`;
+ cerca();
+ if(matchMedia('(max-width:860px)').matches)$('q-det').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderAI(c){if(c.ignota)return `<p class="note">${esc(c.ignota)}</p>`;
+ return `<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(c.cosa)}</dd><dt>Dove</dt><dd>${esc(c.dove)}</dd><dt>Chi la dà</dt><dd>${esc(c.inizio)}</dd><dt>Consegna</dt><dd>${esc(c.consegna)}</dd>${c.consiglio?`<dt>Consiglio</dt><dd>${esc(c.consiglio)}</dd>`:''}${c.storia?`<dt>Storia</dt><dd class="note">${esc(c.storia)}</dd>`:''}</dl><p class="note">Spiegazione scritta da Claude a memoria: controlla i dettagli in gioco.</p>`}
+async function chiediAI(){const m=IDX.find(x=>x.id===qSel);if(!m||!SAMPLE)return;const b=$('q-ai');b.disabled=true;b.textContent='Sto preparando la spiegazione…';
+ const prompt=`Sei un esperto di World of Warcraft Classic. Descrivi in italiano la missione "${m.n}" (id ${m.id}) per un Warlock troll dell'Orda. Dati certi dall'archivio: livello ${m.l}, livello richiesto ${m.r}, zona ${m.z}, ${m.x} XP. Rispondi SOLO con un oggetto JSON con le chiavi: "cosa" (cosa uccidere o raccogliere e quanti), "dove" (luogo preciso nella zona), "inizio" (PNG che la dà e dove), "consegna" (a chi e dove consegnarla), "consiglio" (un consiglio pratico per un Warlock da solo), "storia" (una frase sulla trama). Testo breve e concreto. Lascia in inglese i nomi propri di PNG, luoghi, oggetti e mostri. Se non conosci davvero questa missione rispondi solo {"ignota":"Non conosco abbastanza bene questa missione per descriverla senza inventare."}. Non inventare dettagli.`;
+ try{const r=await SAMPLE.json?await SAMPLE.json(prompt,{modelTier:'default'}):JSON.parse((await SAMPLE(prompt)).text);qCache[m.id]=r;try{localStorage.setItem('jonny-q-it',JSON.stringify(qCache))}catch(e){}$('q-body').innerHTML=renderAI(r)}
+ catch(e){b.disabled=false;b.textContent='Riprova';$('q-body').insertAdjacentHTML('beforeend',`<p class="req">${e&&e.code==='rate_limited'?'Troppe richieste: riprova tra poco.':e&&e.code==='not_granted'?'Permesso negato: senza il consenso non posso scrivere la spiegazione.':'Non sono riuscito a preparare la spiegazione.'}</p>`)}}
+
+function zone(){
+ const L=D.profilo.livello,usa=ZONE.filter(z=>z[3]!=='A');
+ const score=z=>{const span=z[2]-z[1];if(L<z[1]||L>z[2]-1)return -1;return 1-Math.abs((L-z[1])/Math.max(span,1)-.45)};
+ const rec=usa.map(z=>[z,score(z)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
+ $('c-title').textContent=`Al livello ${L}: ${rec.length} zone adatte`;
+ $('zcards').innerHTML=rec.map(([n,a,b,f,hub])=>`<div class="zc"><span class="zs">${zscene(n)}</span><div class="zt"><div class="row"><h3>${esc(n)}</h3><span class="rng r">${a}–${b}</span></div><div class="zb"><i style="left:calc(${((L-a)/Math.max(b-a,1)*100).toFixed(1)}% - 1px)"></i></div><p class="note">${hub?`Base dell'Orda: ${esc(hub)}. `:''}${f==='C'?'Zona contesa.':'Zona dell\'Orda.'}</p>${ZNOTE[n]?`<p style="margin:6px 0 0;font-size:15px">${esc(ZNOTE[n])}</p>`:''}</div></div>`).join('');
+ const list=ZONE.filter(z=>z[2]>=L-6&&z[1]<=L+14);
+ const lo=Math.floor((Math.min(L,...list.map(d=>d[1]))-1)/5)*5,hi=Math.ceil((Math.max(...list.map(d=>d[2]))+1)/5)*5,pc=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+ const ticks=[];for(let v=lo+5;v<hi;v+=5)ticks.push(v);
+ const isRec=n=>rec.some(r=>r[0]===n);
+ $('zmap').innerHTML=`<div class="scale">${ticks.map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('')}</div>`+list.map(([n,a,b,f,hub])=>`<div class="drow ${isRec(n)?'in':''} ${f==='A'?'al':''}"><div class="n">${esc(n)}<small>${a}–${b}${f==='A'?' · Alleanza':''}</small></div><div class="track"><i style="left:${pc(a)}%;width:${(pc(b)-pc(a))||1.5}%"></i></div></div>`).join('')+`<div class="now" style="left:calc(var(--lab) + (100% - var(--lab)) * ${pc(L)/100})"><b>tu, ${L}</b></div>`;
+ diario();
+}
+
+function trainer(){
+ const L=D.profilo.livello,next=[];
+ for(let l=L;l<=60&&next.length<3;l++)if(TRAINER[l])next.push(l);
+ $('tr-title').textContent='Dal trainer';
+ $('trainer').innerHTML=next.map(l=>{const[n,r]=TRAINER[l];const t=talAt(l);return `<div class="stage" style="margin-top:${l===next[0]?0:14}px"><h3><span>Livello ${l}</span>${l===L?'<span class="tag ok">adesso</span>':`<span class="tag">tra ${l-L}</span>`}</h3>${n?`<p style="margin-top:8px"><span class="k">Nuove</span>${itList(n)}</p>`:''}${r?`<p><span class="k">Gradi</span>${itList(r)}</p>`:''}${t?`<p><span class="k">Talento</span><span class="tal ${t.t==='D'?'demo':t.t==='X'?'dest':''}">${esc(t.n)} ${t.r}</span></p>`:''}${HINT[l]?`<p class="note">${esc(HINT[l])}</p>`:''}</div>`}).join('');
+}
+
+function dungeons(){
+ const L=D.profilo.livello,list=DUN.filter(d=>d[3]>=L-4&&d[2]<=L+14);
+ const lo=Math.floor((Math.min(L,...list.map(d=>d[2]))-1)/5)*5,hi=Math.ceil((Math.max(...list.map(d=>d[3]))+1)/5)*5,pc=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+ const ticks=[];for(let v=lo+5;v<hi;v+=5)ticks.push(v);
+ $('dmap').innerHTML=`<div class="scale">${ticks.map(v=>`<span style="left:${pc(v)}%">${v}</span>`).join('')}</div>`+list.map(([n,z,a,b,al])=>`<div class="drow ${L>=a&&L<=b-2&&!al?'in':''} ${al?'al':''}"><div class="n">${esc(n)}<small>${esc(z)} · ${a}–${b}</small></div><div class="track"><i style="left:${pc(a)}%;width:${pc(b+lo-a)}%"></i>${''}</div></div>`).join('')+`<div class="now" style="left:calc(var(--lab) + (100% - var(--lab)) * ${pc(L)/100})"><b>tu, ${L}</b></div>`;
+}
+
+function talenti(){
+ const L=D.profilo.livello,from=showAll?1:Math.max(1,L);
+ const rows=[];for(let l=from;l<=60;l++){const t=talAt(l),tr=TRAINER[l];if(!t&&!tr)continue;
+  rows.push(`<div class="lvc ${l===L?'cur':l<L?'past':''}" ${l===L?'id="lv-cur"':''}><div class="big">${l}</div><div>${t?`<p><span class="k">Talento</span><span class="tal ${t.t==='D'?'demo':t.t==='X'?'dest':''}">${esc(t.n)} ${t.r}</span> <span class="note">${t.t==='D'?'Demonology':t.t==='X'?'Destruction':'Affliction'}</span></p>`:''}${tr&&tr[0]?`<p><span class="k">Nuove</span>${itList(tr[0])}</p>`:''}${tr&&tr[1]?`<p><span class="k">Gradi</span>${itList(tr[1])}</p>`:''}${HINT[l]?`<p class="note">${esc(HINT[l])}</p>`:''}</div></div>`);}
+ $('lvls').innerHTML=rows.join('');
+ drawTC();
+}
+
+function professioni(){
+ const P=Object.fromEntries(D.professioni.map(p=>[p.professione,p]));
+ const al=P.Alchemy||{punti:0,massimo:75},he=P.Herbalism||{punti:0,massimo:75};
+ const track=(v,max,marks)=>`<div class="ptrack"><i style="width:${Math.min(100,v/225*100)}%"></i>${marks.map(([m,t])=>`<span class="mk" style="left:${m/225*100}%">${esc(t)}</span>`).join('')}</div>`;
+ const steps=ALC.filter(s=>s[1]>al.punti&&s[0]<al.massimo);
+ $('alc').innerHTML=`<div class="pnum"><h3>Alchemy</h3><div class="big">${al.punti}<small>/${al.massimo}</small></div></div>${track(al.punti,al.massimo,[[75,'75'],[125,'Expert'],[150,'150']])}
+ <p class="note">A 125 punti vai da Doctor Herbert Halsey a Undercity per Expert (serve il livello 20, ce l'hai): sblocca fino a 225.</p>
+ <div class="scroll"><table><thead><tr><th>Punti</th><th>Ricetta</th><th style="text-align:right">Craft</th></tr></thead><tbody>${steps.map(([a,b,n])=>{const s=Math.max(a,al.punti),c=Math.ceil((b-s)*(b<=150?1.15:1.2));return `<tr class="${al.punti>=a&&al.punti<b?'cur-row':''}"><td class="n" style="text-align:left">${s}–${b}</td><td>${esc(n)}</td><td class="n">~${c}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="note">Craft stimati: quando una ricetta diventa verde rende meno, passa alla successiva.</p>`;
+ const can=HERBS.filter(h=>h[1]<=he.punti),nx=HERBS.filter(h=>h[1]>he.punti).slice(0,3);
+ $('herb').innerHTML=`<div class="pnum"><h3>Herbalism</h3><div class="big">${he.punti}<small>/${he.massimo}</small></div></div>${track(he.punti,he.massimo,[[75,'75'],[125,'Expert'],[150,'150']])}
+ <p class="note">A 125 punti allena Expert da un trainer di Herbalism (Thunder Bluff o Undercity). Stonetalon e Hillsbrad, dove stai andando, sono perfette per salire fino a 170.</p>
+ <h3 style="margin-top:14px;font-size:16px;color:var(--sh)">Raccogli adesso (rendono punti)</h3>
+ <ul class="list">${can.filter(h=>h[1]>=he.punti-45).map(h=>`<li><div class="row"><span>${esc(h[0])}</span><span class="tag ${h[1]>=he.punti-25?'ok':''}">da ${h[1]}</span></div><div class="note">${esc(h[2])}</div></li>`).join('')}</ul>
+ <h3 style="margin-top:14px;font-size:16px;color:var(--sh)">Prossime erbe</h3>
+ <ul class="list">${nx.map(h=>`<li><div class="row"><span>${esc(h[0])}</span><span class="tag hi">a ${h[1]}</span></div><div class="note">${esc(h[2])} · ti mancano ${h[1]-he.punti} punti</div></li>`).join('')}</ul>`;
+ const need={};for(const[a,b,,mat]of ALC){if(b<=al.punti||a>=150)continue;const c=Math.ceil((Math.min(b,150)-Math.max(a,al.punti))*1.15);for(const[k,q]of Object.entries(mat))need[k]=(need[k]||0)+c*q;}
+ const where=k=>VEND[k]||(HERBS.find(h=>h[0]===k)||[,,''])[2];
+ $('shop').innerHTML=Object.entries(need).sort((a,b)=>b[1]-a[1]).map(([k,q])=>`<tr><td>${esc(k)}</td><td class="n">${q}</td><td>${esc(where(k))}</td></tr>`).join('');
+ $('sec').innerHTML=['First Aid','Cooking'].filter(k=>P[k]).map(k=>{const p=P[k];const tip=k==='First Aid'?(p.punti>=50?'A 50 punti allena il grado successivo per superare 75: le bende salvano i pull difficili.':'Fai bende con la stoffa che raccogli.'):'Cucina la carne che trovi: il cibo con Spirito ti fa recuperare mana più in fretta.';return `<li><div class="row"><span>${esc(k)}</span><span class="r">${p.punti}/${p.massimo}</span></div><div class="bar"><i style="width:${p.punti/p.massimo*100}%"></i></div><div class="note">${esc(tip)}</div></li>`}).join('');
+}
+
+const VIEWS=['personaggio','cosa-fare','missioni','talenti','grimorio','professioni'];
+function route(){
+ const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'personaggio';
+ for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);
+ for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v),a.getAttribute('href')==='#'+v&&a.setAttribute('aria-current','page');
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+const initSample=n=>{if(window.claude&&window.claude.use){window.claude.use('sample').then(x=>{SAMPLE=x||null;if(SAMPLE&&qSel&&!QIT[qSel])scheda(qSel)}).catch(()=>{})}else if(n<20)setTimeout(()=>initSample(n+1),500)};initSample(0);
+
+$('f-next').addEventListener('click',()=>{showAll=false;$('f-next').setAttribute('aria-pressed','true');$('f-all').setAttribute('aria-pressed','false');talenti();});
+$('f-all').addEventListener('click',()=>{showAll=true;$('f-all').setAttribute('aria-pressed','true');$('f-next').setAttribute('aria-pressed','false');talenti();document.getElementById('lv-cur')?.scrollIntoView({block:'center'});});
+
+$('tc-trees').addEventListener('click',e=>{const b=e.target.closest('.tal-b');if(!b)return;const id=b.dataset.id;if(sel===id||matchMedia('(hover:hover)').matches)add(id);sel=id;drawTC()});
+$('tc-trees').addEventListener('contextmenu',e=>{const b=e.target.closest('.tal-b');if(!b)return;e.preventDefault();sel=b.dataset.id;rem(sel);drawTC()});
+$('tc-info').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;a.dataset.act==='add'?add(sel):rem(sel)});
+$('tc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=+b.dataset.tab;drawTC()});
+$('tc-level').addEventListener('change',e=>{let v=Math.round(+e.target.value)||10;v=Math.min(60,Math.max(10,v));TC.level=v;TC.order=TC.order.slice(0,v-9);saveTC();talenti()});
+$('tc-iv').addEventListener('click',()=>{TC.order=IV.slice(0,Math.max(0,TC.level-9));saveTC();$('tc-msg').textContent=`Caricata la build leveling di Icy Veins fino al livello ${TC.level}.`;talenti()});
+$('tc-game').addEventListener('click',()=>{const o=[];const g=(D.talenti||[]).map(x=>[BYEN[x.nome],x.grado]).filter(x=>x[0]).sort((a,b)=>a[0].row-b[0].row);for(const[t,n]of g)for(let i=0;i<n;i++)o.push(t.id);TC.order=o;saveTC();$('tc-msg').textContent='Caricati i talenti che hai in gioco (l\'ordine è per riga, non quello reale).';talenti()});
+$('tc-undo').addEventListener('click',()=>{TC.order.pop();saveTC();talenti()});
+$('tc-reset').addEventListener('click',()=>{TC.order=[];saveTC();talenti()});
+$('tc-copy').addEventListener('click',()=>{const r=ranksOf(TC.order);const txt=`Jonny Maledetto, livello ${TC.level} (${[0,1,2].map(i=>treePts(r,i)).join('/')}):\n`+TREES.map((x,i)=>x[1]+': '+T.filter(t=>t.tree===i&&r[t.id]).map(t=>`${t.en} ${r[t.id]}/${t.max}`).join(', ')).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('tc-msg').textContent='Build copiata.'},()=>{$('tc-msg').textContent=txt})});
+
+$('g-filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)bkF=b.dataset.f;if(b.dataset.s)bkS=b.dataset.s;grimorio()});
+$('g-q').addEventListener('input',e=>{bkQ=e.target.value.trim().toLowerCase();grimorio()});
+
+$('q-in').addEventListener('input',cerca);
+$('q-res').addEventListener('click',e=>{const b=e.target.closest('.qr');if(b)scheda(+b.dataset.id)});
+$('q-det').addEventListener('click',e=>{if(e.target.id==='q-ai')chiediAI()});
+
+$('nem').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k.toLowerCase();const v=nemLoc[k]||(nemLoc[k]={nome:b.dataset.k,extra:0});v.extra=(v.extra||0)+1;v.data=new Date().toISOString().slice(0,10);saveNem();nemici()});
+$('nform').addEventListener('submit',e=>{e.preventDefault();const n=$('n-nome').value.trim();if(!n)return;const k=n.toLowerCase();const v=nemLoc[k]||(nemLoc[k]={nome:n,extra:0});v.extra=(v.extra||0)+1;v.zona=$('n-zona').value.trim()||v.zona;v.data=new Date().toISOString().slice(0,10);saveNem();$('n-nome').value='';$('n-zona').value='';nemici()});
+
+function render(){
+ const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
+ const dt=new Date(D.aggiornato);
+ $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
+ if(!localStorage.getItem('jonny-talenti')){TC.level=p.livello;TC.order=IV.slice(0,Math.max(0,p.livello-9))}
+ $('tc-game').hidden=!(D.talenti&&D.talenti.length);
+ personaggio();zone();trainer();dungeons();talenti();grimorio();professioni();
+}
+route();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,q,ix,nm])=>{D=j;QIT=q;NEM=nm;if(ix)parseIdx(ix);render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
+}
+</script>
+</body>
+</html>
