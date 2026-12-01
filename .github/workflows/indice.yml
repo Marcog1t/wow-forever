@@ -20,7 +20,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Scarica le liste delle missioni per zona
+      - name: Completa l'archivio con le API di Blizzard
+        env:
+          PYTHONUNBUFFERED: '1'
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python scripts/indice.py
       - name: Salva se ci sono novità
         run: |
