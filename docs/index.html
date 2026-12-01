@@ -557,7 +557,7 @@ function drawScene(){
  const runes=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<path d="M${(930+Math.cos(a)*190).toFixed(0)} ${(318+Math.sin(a)*30).toFixed(0)}m-5 0h10m-5-5v10" stroke="#9cff6b" stroke-width="2" opacity=".8"/>`}).join('');
  $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0812"/><stop offset=".7" stop-color="#22163a"/><stop offset="1" stop-color="#3a1f3a"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7bd75a" stop-opacity=".55"/><stop offset="1" stop-color="#7bd75a" stop-opacity="0"/></radialGradient><radialGradient id="moon" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#d8ffc4"/><stop offset="1" stop-color="#7bd75a"/></radialGradient></defs>
  <rect width="1200" height="360" fill="url(#sky)"/>${st}
- <circle cx="640" cy="70" r="30" fill="url(#moon)" opacity=".8"/><circle cx="653" cy="61" r="27" fill="#150e22"/>
+ <circle cx="1120" cy="58" r="26" fill="url(#moon)" opacity=".8"/><circle cx="1131" cy="50" r="23" fill="#150e22"/>
  <path d="M0 250 L90 200 L150 220 L210 170 L300 215 L380 190 L470 230 L560 180 L640 210 L720 170 L820 215 L900 185 L1000 220 L1100 175 L1200 205 V360 H0Z" fill="#241830"/>
  <path d="M0 290 L60 250 h60 l20 -40 h50 l15 45 L300 260 L360 228 h70 l18 50 L560 270 L620 240 h80 l20 44 L860 285 L960 250 h60 l25 40 L1200 280 V360 H0Z" fill="#3a1c25"/>
  <path d="M0 300 L60 250 h60 l20 -40 h50 l15 45 L300 260" fill="none" stroke="#6b2f35" stroke-width="2" opacity=".6"/>
