@@ -1,0 +1,361 @@
+{
+ "scaricato": "2026-12-01",
+ "magie": {
+  "Shadow Bolt": {
+   "gradi": [
+    {
+     "id": 686,
+     "errore": true
+    },
+    {
+     "id": 695,
+     "errore": true
+    },
+    {
+     "id": 705,
+     "errore": true
+    },
+    {
+     "id": 1088,
+     "errore": true
+    },
+    {
+     "id": 1106,
+     "errore": true
+    },
+    {
+     "id": 7641,
+     "errore": true
+    },
+    {
+     "id": 11659,
+     "errore": true
+    },
+    {
+     "id": 11660,
+     "errore": true
+    },
+    {
+     "id": 11661,
+     "errore": true
+    },
+    {
+     "id": 25307,
+     "errore": true
+    }
+   ],
+   "ricerca": []
+  },
+  "Immolate": {
+   "gradi": [
+    {
+     "id": 348,
+     "errore": true
+    },
+    {
+     "id": 707,
+     "errore": true
+    },
+    {
+     "id": 1094,
+     "errore": true
+    },
+    {
+     "id": 2941,
+     "errore": true
+    },
+    {
+     "id": 11665,
+     "errore": true
+    },
+    {
+     "id": 11667,
+     "errore": true
+    },
+    {
+     "id": 11668,
+     "errore": true
+    },
+    {
+     "id": 25309,
+     "errore": true
+    }
+   ],
+   "ricerca": []
+  },
+  "Corruption": {
+   "gradi": [
+    {
+     "id": 172,
+     "errore": true
+    },
+    {
+     "id": 6222,
+     "errore": true
+    },
+    {
+     "id": 6223,
+     "errore": true
+    },
+    {
+     "id": 7648,
+     "errore": true
+    },
+    {
+     "id": 11671,
+     "errore": true
+    },
+    {
+     "id": 11672,
+     "errore": true
+    },
+    {
+     "id": 25311,
+     "errore": true
+    }
+   ],
+   "ricerca": [
+    {
+     "id": 28829,
+     "nome": "Corruption",
+     "testo": "Increases damage caused by your Corruption by 12%."
+    }
+   ]
+  },
+  "Bane of Agony": {
+   "gradi": [
+    {
+     "id": 980,
+     "errore": true
+    },
+    {
+     "id": 1014,
+     "errore": true
+    },
+    {
+     "id": 6217,
+     "errore": true
+    },
+    {
+     "id": 11711,
+     "errore": true
+    },
+    {
+     "id": 11712,
+     "errore": true
+    },
+    {
+     "id": 11713,
+     "errore": true
+    }
+   ],
+   "ricerca": []
+  },
+  "Searing Pain": {
+   "gradi": [
+    {
+     "id": 5676,
+     "errore": true
+    },
+    {
+     "id": 17919,
+     "errore": true
+    },
+    {
+     "id": 17920,
+     "errore": true
+    },
+    {
+     "id": 17921,
+     "errore": true
+    },
+    {
+     "id": 17922,
+     "errore": true
+    },
+    {
+     "id": 17923,
+     "errore": true
+    }
+   ],
+   "ricerca": []
+  },
+  "Siphon Life": {
+   "gradi": [
+    {
+     "id": 18265,
+     "ns": "static-forever-eu",
+     "nome": "Siphon Life",
+     "testo": "Transfers 27 health from the target to the caster every 3 sec.  Lasts 30 sec."
+    },
+    {
+     "id": 18879,
+     "errore": true
+    },
+    {
+     "id": 18880,
+     "errore": true
+    },
+    {
+     "id": 18881,
+     "errore": true
+    }
+   ],
+   "ricerca": [
+    {
+     "id": 18265,
+     "nome": "Siphon Life",
+     "testo": "Transfers 27 health from the target to the caster every 3 sec.  Lasts 30 sec."
+    }
+   ]
+  },
+  "Shadowburn": {
+   "gradi": [
+    {
+     "id": 17877,
+     "ns": "static-forever-eu",
+     "nome": "Shadowburn",
+     "testo": "Instantly blasts the target for 195 to 218 Shadow damage.  If a non-trivial target dies within 8 sec of being hit with Shadowburn, the caster gains a Soul Shard."
+    },
+    {
+     "id": 18867,
+     "errore": true
+    },
+    {
+     "id": 18868,
+     "errore": true
+    },
+    {
+     "id": 18869,
+     "errore": true
+    },
+    {
+     "id": 18870,
+     "errore": true
+    },
+    {
+     "id": 18871,
+     "errore": true
+    }
+   ],
+   "ricerca": [
+    {
+     "id": 17877,
+     "nome": "Shadowburn",
+     "testo": "Instantly blasts the target for 195 to 218 Shadow damage.  If a non-trivial target dies within 8 sec of being hit with Shadowburn, the caster gains a Soul Shard."
+    }
+   ]
+  },
+  "Conflagrate": {
+   "gradi": [
+    {
+     "id": 17962,
+     "errore": true
+    },
+    {
+     "id": 18930,
+     "errore": true
+    },
+    {
+     "id": 18931,
+     "errore": true
+    },
+    {
+     "id": 18932,
+     "errore": true
+    }
+   ],
+   "ricerca": [
+    {
+     "id": 1293817,
+     "nome": "Conflagrate",
+     "testo": "Ignites a target that is already afflicted by your Immolate spell, dealing 239 to 235 Fire damage and consuming your Immolate effect."
+    }
+   ]
+  },
+  "Drain Life": {
+   "gradi": [
+    {
+     "id": 689,
+     "errore": true
+    },
+    {
+     "id": 699,
+     "errore": true
+    },
+    {
+     "id": 709,
+     "errore": true
+    },
+    {
+     "id": 7651,
+     "errore": true
+    },
+    {
+     "id": 11699,
+     "errore": true
+    },
+    {
+     "id": 11700,
+     "errore": true
+    }
+   ],
+   "ricerca": []
+  },
+  "Life Tap": {
+   "gradi": [
+    {
+     "id": 1454,
+     "errore": true
+    },
+    {
+     "id": 1455,
+     "errore": true
+    },
+    {
+     "id": 1456,
+     "errore": true
+    },
+    {
+     "id": 11687,
+     "errore": true
+    },
+    {
+     "id": 11688,
+     "errore": true
+    },
+    {
+     "id": 11689,
+     "errore": true
+    }
+   ],
+   "ricerca": [
+    {
+     "id": 28830,
+     "nome": "Life Tap",
+     "testo": "Reduces health cost of your Life Tap by 12%."
+    }
+   ]
+  },
+  "Incinerate": {
+   "gradi": [],
+   "ricerca": [
+    {
+     "id": 412758,
+     "nome": "Incinerate",
+     "testo": "Deals 312 to 351 Fire damage to your target and an additional 25% damage if the target is afflicted by Immolate."
+    }
+   ]
+  },
+  "Wrack": {
+   "gradi": [],
+   "ricerca": [
+    {
+     "id": 1316697,
+     "nome": "Wrack",
+     "testo": "Tears the target apart from within for 6 sec, inflicting 124 Shadow damage every 1 sec. While channeling, your Siphon Life, Corruption, and Bane of Agony effects on the target deal their periodic damage 100% faster."
+    }
+   ]
+  }
+ }
+}
