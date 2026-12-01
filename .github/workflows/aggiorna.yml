@@ -25,11 +25,17 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python scripts/aggiorna.py
+      - name: Immagini ufficiali di Blizzard
+        continue-on-error: true
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: python scripts/icone.py
       - name: Salva se ci sono novità
         run: |
           git config user.name "jonny-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/dati-jonny.json dati/
+          git add docs/dati-jonny.json docs/icone.json dati/ 2>/dev/null || git add docs/dati-jonny.json dati/
           if git diff --cached --quiet; then
             echo "Niente di nuovo."
           else
