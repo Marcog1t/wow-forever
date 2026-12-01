@@ -39,6 +39,21 @@ for classe, (mod, it) in CLASSI.items():
         r[idt] = r.get(idt, 0) + 1
         assert r[idt] <= a[6], (classe, 'gradi', a[1])
     dati = {'classe': classe, 'nome': it, 'alberi': m.ALBERI, 'td': td, 'build': build,
-            'trainer': trainer(m.TRAINER), 'magie': m.MAGIE, 'talmagie': m.TAL_MAGIE}
+            'trainer': trainer(m.TRAINER), 'magie': m.MAGIE, 'talmagie': m.TAL_MAGIE, 'hint': {str(k): v for k, v in getattr(m, 'HINT', {}).items()}}
     json.dump(dati, open(os.path.join(OUT, classe + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(classe, len(td), 'talenti', len(dati['trainer']), 'livelli', len(m.MAGIE), 'magie')
+
+# Professioni: percorsi di metabot.gg (calcolati sui dati di WoW Forever)
+PRO = os.path.join(QUI, '..', 'professioni')
+prof = {}
+for f in sorted(os.listdir(PRO)):
+    if f.endswith('.txt'):
+        righe = []
+        for r in open(os.path.join(PRO, f), encoding='utf-8').read().strip().splitlines():
+            a, b, nome, n, imp, mat = r.split('|')
+            livello, _, fonte = imp.partition('~')
+            righe.append([int(a), int(b), nome, int(n), livello.rstrip('*'), 'trainer' if fonte.startswith('Trainer') else 'ricetta' if 'Recipe' in fonte else 'automatica',
+                          [[x.rsplit('×', 1)[0], int(x.rsplit('×', 1)[1])] for x in mat.split(',')]])
+        prof[f[:-4]] = righe
+json.dump(prof, open(os.path.join(OUT, 'professioni.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('Professioni:', ', '.join(f'{k} {len(v)} passi' for k, v in prof.items()))

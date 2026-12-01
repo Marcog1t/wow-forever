@@ -1,0 +1,27 @@
+1|45|Rough Sharpening Stone|68|1~Learned automatically|Rough Stone×1
+45|84|Rough Grinding Stone|132|45*~Trainer|Rough Stone×2
+84|88|Copper Chain Belt|7|70*~Trainer|Copper Bar×6
+88|100|Runed Copper Belt|16|80~Trainer|Copper Bar×10
+100|113|Heavy Weightstone|28|100*~Trainer|Heavy Stone×1
+113|120|Rough Bronze Leggings|7|95~Trainer|Bronze Bar×6
+120|125|Patterned Bronze Bracers|5|120~Trainer|Bronze Bar×5,Coarse Grinding Stone×2
+125|127|Iron Buckle|3|125*~Trainer|Iron Bar×1
+127|137|Patterned Bronze Bracers|13|120~Trainer|Bronze Bar×5,Coarse Grinding Stone×2
+137|145|Silvered Bronze Boots|10|135*~Trainer|Bronze Bar×6,Silver Bar×1,Coarse Grinding Stone×2
+145|155|Silvered Bronze Gauntlets|15|140*~Trainer|Bronze Bar×8,Silver Bar×1,Coarse Grinding Stone×2
+155|165|Bronze Warhammer|12|155*~Trainer|Bronze Bar×8,Strong Flux×1,Medium Leather×1
+165|175|Green Iron Bracers|13|165*~Trainer|Iron Bar×6,Green Dye×1
+175|185|Solid Sharpening Stone|30|175*~Trainer|Solid Stone×1
+185|201|Golden Scale Bracers|25|185*~Trainer|Steel Bar×5,Heavy Grinding Stone×2
+201|210|Steel Breastplate|12|200*~Trainer|Steel Bar×16,Heavy Grinding Stone×3
+210|227|Steel Plate Helm|36|210*~Trainer|Steel Bar×14,Solid Grinding Stone×1
+227|229|Mithril Coif|3|225*~Trainer|Mithril Bar×10,Mageweave Cloth×6
+229|230|Mithril Spurs|1|210~Recipe item|Mithril Bar×4,Solid Grinding Stone×3
+230|235|Dense Weightstone|12|230*~Trainer|Dense Stone×1
+235|244|Mithril Spurs|18|210~Recipe item|Mithril Bar×4,Solid Grinding Stone×3
+244|245|Radiant Belt|1|235~Recipe item|Thorium Bar×10,Heart of Fire×2
+245|250|Dark Iron Mail|5|245~Recipe item|Dark Iron Bar×10,Heart of Fire×2
+250|256|Arcanite Skeleton Key|9|250*~Trainer|Arcanite Bar×1,Dense Grinding Stone×1
+256|288|Dark Iron Shoulders|40|255~Recipe item|Dark Iron Bar×6,Heart of Fire×1
+288|295|Dark Iron Bracers|8|270~Recipe item|Dark Iron Bar×4,Fiery Core×2,Lava Core×2
+295|300|Radiant Leggings|5|280~Recipe item|Thorium Bar×20,Heart of Fire×4

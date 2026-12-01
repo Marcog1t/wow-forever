@@ -106,3 +106,17 @@ MAGIE = {
 "Whirlwind":[1,"Colpisci tutti i nemici intorno a te."],"Pummel":[1,"Interrompe un incantesimo."],"Recklessness":[1,"Tutti i colpi diventano critici per qualche secondo, ma subisci più danni."],
 }
 TAL_MAGIE = ["Mortal Strike","Bloodthirst","Shield Slam","Sweeping Strikes","Death Wish","Last Stand","Concussion Blow","Piercing Howl","Spearing Strike","Reckless Swings"]
+HINT = {
+4: "Charge e Rend: apri sempre con Charge per partire con la Rage.",
+6: "Thunder Clap per i gruppi di nemici.",
+8: "Hamstring: indispensabile contro chi scappa e in PvP.",
+10: "Fai la missione di Defensive Stance: ti servirà nei dungeon e quando le cose vanno male.",
+12: "Overpower: usalo ogni volta che il nemico schiva.",
+20: "Livello importante: Cleave, Slam e Victory Rush, che ti cura dopo ogni uccisione.",
+24: "Execute: il colpo finale contro i nemici sotto il 20% di salute.",
+30: "Berserker Stance e Intercept: più danno e più mobilità.",
+36: "Whirlwind: colpisce tutti i nemici intorno, ottimo per livellare a gruppi.",
+38: "Pummel interrompe gli incantesimi anche in Berserker Stance.",
+40: "Mortal Strike (se Arms) e cavalcatura: metti da parte l'oro.",
+50: "Recklessness: cooldown forte per i combattimenti difficili.",
+}

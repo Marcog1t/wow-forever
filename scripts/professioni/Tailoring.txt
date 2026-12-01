@@ -1,0 +1,30 @@
+1|34|Bolt of Linen Cloth|35|1~Learned automatically|Linen Cloth×2
+34|36|Linen Cloak|2|1~Learned automatically|Bolt of Linen Cloth×1,Coarse Thread×1
+36|45|Simple Linen Pants|10|1~Learned automatically|Bolt of Linen Cloth×1,Coarse Thread×1
+45|50|Brown Linen Vest|6|45*~Trainer|Bolt of Linen Cloth×1,Coarse Thread×1
+50|76|Linen Belt|47|50*~Trainer|Bolt of Linen Cloth×1,Coarse Thread×1
+76|80|Reinforced Linen Cape|9|60*~Trainer|Bolt of Linen Cloth×2,Coarse Thread×3
+80|110|Woolen Cape|66|80*~Trainer|Bolt of Woolen Cloth×1,Fine Thread×1
+110|125|Double-Stitched Woolen Shoulders|20|110*~Trainer|Bolt of Woolen Cloth×3,Fine Thread×2
+125|145|Gloves of Meditation|32|125*~Trainer|Bolt of Woolen Cloth×4,Fine Thread×3,Elixir of Wisdom×1
+145|148|Bolt of Mageweave|4|145*~Trainer|Mageweave Cloth×5
+148|150|Small Silk Pack|3|145*~Trainer|Bolt of Silk Cloth×3,Heavy Leather×2,Fine Thread×3
+150|154|Red Swashbuckler's Shirt|5|150*~Trainer|Bolt of Silk Cloth×3,Red Dye×2,Silken Thread×1
+154|155|Small Silk Pack|2|145*~Trainer|Bolt of Silk Cloth×3,Heavy Leather×2,Fine Thread×3
+155|160|Earthen Vest|6|155*~Trainer|Bolt of Silk Cloth×3,Elemental Earth×1,Fine Thread×2
+160|168|Crimson Silk Belt|10|160*~Trainer|Bolt of Silk Cloth×4,Iron Buckle×1,Red Dye×2,Silken Thread×1
+168|170|Green Silken Shoulders|3|165*~Trainer|Bolt of Silk Cloth×5,Silken Thread×2
+170|174|Crimson Silk Vest|5|170*~Trainer|Bolt of Silk Cloth×4,Red Dye×2,Fine Thread×2
+174|180|Long Silken Cloak|8|170*~Trainer|Bolt of Silk Cloth×4,Mana Potion×1,Silken Thread×1
+180|185|Crimson Silk Pantaloons|6|180*~Trainer|Bolt of Silk Cloth×4,Red Dye×2,Silken Thread×2
+185|189|Orange Mageweave Shirt|5|185*~Trainer|Bolt of Mageweave×1,Orange Dye×1,Heavy Silken Thread×1
+189|190|Black Mageweave Vest|2|185*~Trainer|Bolt of Mageweave×2,Silken Thread×3
+190|195|Earthen Vest|6|190*~Trainer|Bolt of Silk Cloth×3,Elemental Earth×1,Fine Thread×2
+195|205|Crimson Silk Belt|12|195*~Trainer|Bolt of Silk Cloth×4,Iron Buckle×1,Red Dye×2,Silken Thread×1
+205|210|Long Silken Cloak|6|205*~Trainer|Bolt of Silk Cloth×4,Mana Potion×1,Silken Thread×1
+210|213|Bolt of Runecloth|4|210*~Trainer|Runecloth×5
+213|220|Long Silken Cloak|12|205*~Trainer|Bolt of Silk Cloth×4,Mana Potion×1,Silken Thread×1
+220|243|Black Mageweave Vest|43|220*~Trainer|Bolt of Mageweave×2,Silken Thread×3
+243|285|Mooncloth|48|230~Recipe item|Felcloth×2
+285|294|Gordok Ogre Suit|20|285*~Trainer|Bolt of Runecloth×2,Rugged Leather×4,Ogre Tannin×1,Rune Thread×1
+294|300|Mooncloth Boots|10|285*~Trainer|Bolt of Runecloth×6,Mooncloth×4,Black Pearl×2,Rune Thread×1

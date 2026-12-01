@@ -109,3 +109,17 @@ MAGIE = {
 "Portal: Thunder Bluff":[0,"Apre un portale per Thunder Bluff per il gruppo."],
 }
 TAL_MAGIE = ["Arcane Blast","Arcane Wrath","Pyroblast","Blast Wave","Ice Lance","Ice Barrier","Ice Block","Cold Snap","Presence of Mind","Arcane Power","Combustion"]
+HINT = {
+4: "Frostbolt diventa la tua magia principale: rallenta e fa danni.",
+6: "Conjure Food e Conjure Water: non comprare più acqua.",
+8: "Polymorph: neutralizza un secondo nemico mentre uccidi il primo.",
+10: "Frost Nova: blocca i nemici e allontanati per continuare a lanciare.",
+20: "Livello chiave: Blink, Evocation, Mana Shield e Blizzard. Teletrasporti per le città.",
+22: "Scorch è veloce da lanciare: utile per finire i nemici.",
+24: "Counterspell interrompe i caster nemici, fondamentale in PvP.",
+26: "Cone of Cold: dopo Frost Nova finisci i gruppi di nemici.",
+28: "Conjure Mana Agate: una gemma di mana gratis per i combattimenti lunghi.",
+30: "Ice Armor e nuovi gradi di Fireball e Frostbolt.",
+40: "Frostfire Bolt e i portali: la cavalcatura costa, metti da parte l'oro.",
+50: "Teleport: Dalaran e nuovi gradi di tutte le magie principali.",
+}

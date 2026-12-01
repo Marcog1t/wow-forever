@@ -1,0 +1,22 @@
+1|12|Minor Arcane Elixir|12|1~Learned automatically|Peacebloom×1,Empty Vial×1
+12|70|Elixir of Minor Defense|62|1~Learned automatically|Silverleaf×1,Peacebloom×1,Empty Vial×1
+70|80|Minor Mana Potion|14|65*~Trainer|Mageroyal×1,Peacebloom×1,Empty Vial×1
+80|96|Blackmouth Oil|31|80*~Trainer|Oily Blackmouth×2,Empty Vial×1
+96|104|Lesser Discolored Healing Potion|13|85*~Trainer|Empty Vial×1,Briarthorn×1,Murloc Eye×1
+104|120|Elixir of Giant Growth|16|90~Recipe item|Deviate Fish×1,Earthroot×1,Empty Vial×1
+120|130|Elixir of Wisdom|12|120*~Trainer|Mageroyal×1,Briarthorn×2,Empty Vial×1
+130|150|Swim Speed Potion|28|130*~Trainer|Swiftthistle×1,Blackmouth Oil×1,Empty Vial×1
+150|168|Fire Oil|42|150*~Trainer|Firefin Snapper×2,Empty Vial×1
+168|175|Elixir of Fire Power|9|165*~Trainer|Fire Oil×2,Kingsblood×1,Leaded Vial×1
+175|200|Greater Discolored Healing Potion|39|175*~Trainer|Leaded Vial×1,Kingsblood×1,Murloc Eye×1
+200|212|Insulating Gniodine|18|200~Recipe item|Leaded Vial×1,Crate of Tainted Gniodine Solution×5
+212|215|Elixir of Agility|4|205*~Trainer|Stranglekelp×1,Goldthorn×1,Leaded Vial×1
+215|239|Elixir of Defense|36|215*~Trainer|Wild Steelbloom×1,Goldthorn×1,Leaded Vial×1
+239|250|Gold Bar|13|225~Recipe item|Iron Bar×1
+250|260|Stonescale Oil|30|250*~Trainer|Stonescale Eel×1,Leaded Vial×1
+260|267|Elixir of Greater Agility|9|255*~Trainer|Sungrass×1,Goldthorn×1,Crystal Vial×1
+267|275|Draught of Detect Demon|10|265*~Trainer|Gromsblood×2,Crystal Vial×1
+275|280|Essence of Fire|6|275~Recipe item|Essence of Air×1
+280|289|Draught of Detect Demon|18|265*~Trainer|Gromsblood×2,Crystal Vial×1
+289|290|Major Discolored Healing Potion|1|250~Recipe item|Crystal Vial×1,Plaguebloom×1,Murloc Eye×1
+290|300|Greater Arcane Protection Potion|10|290~Recipe item|Dream Dust×1,Dreamfoil×1,Crystal Vial×1

@@ -1,0 +1,31 @@
+1|52|Light Armor Kit|68|1~Learned automatically|Light Leather×1
+52|55|Handstitched Leather Boots|6|1~Learned automatically|Light Leather×2,Coarse Thread×1
+55|70|Small Leather Ammo Pouch|21|55*~Trainer|Light Leather×3,Coarse Thread×4
+70|85|Embossed Leather Gloves|21|70*~Trainer|Light Leather×3,Coarse Thread×2
+85|108|Fine Leather Belt|43|85*~Trainer|Light Leather×6,Coarse Thread×2
+108|120|Light Leather Pants|23|100*~Trainer|Light Leather×10,Cured Light Hide×1,Fine Thread×1
+120|125|Nimble Leather Gloves|6|120*~Trainer|Elixir of Minor Agility×1,Medium Leather×6,Fine Thread×1
+125|130|Heavy Leather|7|125*~Trainer|Medium Leather×5
+130|135|Hillman's Shoulders|6|130*~Trainer|Cured Medium Hide×1,Medium Leather×4,Fine Thread×1
+135|143|Cured Heavy Hide|15|135*~Trainer|Heavy Hide×1,Salt×3
+143|145|Hillman's Shoulders|5|130*~Trainer|Cured Medium Hide×1,Medium Leather×4,Fine Thread×1
+145|148|Heavy Armor Kit|4|145*~Trainer|Heavy Leather×5,Fine Thread×1
+148|155|Hillman's Leather Gloves|10|145*~Trainer|Medium Leather×14,Fine Thread×4
+155|170|Green Leather Belt|27|155*~Trainer|Cured Heavy Hide×1,Heavy Leather×5,Fine Thread×1,Green Dye×1,Iron Buckle×1
+170|175|Barbaric Shoulders|6|170*~Trainer|Heavy Leather×8,Cured Heavy Hide×1,Fine Thread×2
+175|178|Thick Leather|4|175*~Trainer|Heavy Leather×6
+178|185|Green Leather Bracers|11|175*~Trainer|Cured Heavy Hide×2,Heavy Leather×6,Green Dye×1,Fine Thread×1
+185|195|Guardian Gloves|14|185*~Trainer|Heavy Leather×4,Cured Heavy Hide×1,Silken Thread×1
+195|200|Thick Armor Kit|6|195*~Trainer|Thick Leather×5,Silken Thread×1
+200|214|Faintly Glowing Leather|23|200~Recipe item|Cured Thick Hide×1,Irradiated Leather Scraps×5
+214|220|Guardian Leather Bracers|7|195~Recipe item|Heavy Leather×6,Cured Heavy Hide×2,Silken Thread×1
+220|225|Thick Leather Ammo Pouch|6|220*~Trainer|Thick Leather×10,Cured Thick Hide×1,Elixir of Defense×1,Silken Thread×6
+225|231|Cured Rugged Hide|9|225*~Trainer|Rugged Hide×1,Refined Deeprock Salt×1
+231|233|Rugged Armor Kit|3|225*~Trainer|Rugged Leather×5
+233|246|Turtle Scale Breastplate|28|230*~Trainer|Thick Leather×6,Turtle Scale×12,Heavy Silken Thread×1
+246|250|Volcanic Leggings|4|245~Recipe item|Rugged Leather×6,Essence of Fire×1,Core of Earth×1,Rune Thread×1
+250|270|Scarlet Infiltrator's Bracers|22|250~Recipe item|Rugged Leather×8
+270|285|Masterwork Volcanic Leggings|15|270~Recipe item|Rugged Leather×6,Essence of Fire×1,Core of Earth×1,Rune Thread×1
+285|291|Gordok Ogre Suit|9|285*~Trainer|Rugged Leather×4,Bolt of Runecloth×2,Ogre Tannin×1,Rune Thread×1
+291|294|Masterwork Volcanic Leggings|4|270~Recipe item|Rugged Leather×6,Essence of Fire×1,Core of Earth×1,Rune Thread×1
+294|300|Masterwork Volcanic Breastplate|6|285~Recipe item|Rugged Leather×8,Essence of Fire×1,Essence of Earth×1,Rune Thread×1

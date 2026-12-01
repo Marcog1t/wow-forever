@@ -108,3 +108,17 @@ MAGIE = {
 "Totemic Call":[2,"Ritira i totem."],
 }
 TAL_MAGIE = ["Stormstrike","Mana Tide Totem","Riptide","Water Shield","Nature's Swiftness","Lightning Mastery","Rage of the Farseer","Elemental Focus"]
+HINT = {
+4: "Earth Shock interrompe gli incantesimi: usalo sui caster.",
+8: "Lightning Shield e i primi totem di Terra.",
+10: "Fai la missione del Totem di Fuoco per Searing Totem; Flametongue Weapon per più danni.",
+12: "Purge toglie i buff ai nemici, Ancestral Spirit resuscita.",
+18: "Tremor Totem: liberi il gruppo da paura e sonno, ottimo contro Warlock e Priest.",
+20: "Livello chiave: Ghost Wolf per muoverti più in fretta, Frost Shock e la missione del Totem d'Acqua.",
+26: "Mana Spring Totem e Magma Totem.",
+28: "Flametongue Totem e Water Walking.",
+30: "Windfury Weapon: il grande salto di danno per Enhancement. Reincarnation e Astral Recall.",
+32: "Chain Lightning e Windfury Totem per il gruppo.",
+40: "Chain Heal e cavalcatura: metti da parte l'oro.",
+42: "Grace of Air Totem per i compagni in mischia.",
+}

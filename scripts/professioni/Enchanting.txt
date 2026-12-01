@@ -1,0 +1,21 @@
+1|25|Enchant Bracer - Inferior Stamina|31|1~Learned automatically|Mote of Magic×1
+25|70|Enchant Bracer - Minor Deflect|45|1~Learned automatically|Lesser Magic Essence×1
+70|71|Enchant Chest - Inferior Stamina|1|70*~Trainer|Strange Dust×1
+71|90|Enchant Bracer - Minor Deflect|21|1~Learned automatically|Lesser Magic Essence×1
+90|110|Enchant Chest - Minor Absorption|28|90*~Trainer|Lesser Magic Essence×1
+110|120|Enchant Cloak - Minor Agility|10|110~Recipe item|Lesser Astral Essence×1
+120|146|Enchant Bracer - Lesser Spirit|26|120~Recipe item|Lesser Astral Essence×1
+146|155|Enchant Bracer - Lesser Strength|9|140~Recipe item|Soul Dust×1
+155|170|Enchant Bracer - Lesser Stamina|19|155*~Trainer|Soul Dust×1
+170|175|Enchant Chest - Intellect|6|170*~Trainer|Greater Astral Essence×1
+175|180|Enchant Bracer - Lesser Intellect|6|175*~Trainer|Greater Astral Essence×1
+180|185|Enchant Boots - Lesser Agility|6|180*~Trainer|Soul Dust×1
+185|200|Enchant Bracer - Spirit|19|185*~Trainer|Lesser Mystic Essence×1
+200|205|Enchant Bracer - Strength|6|200*~Trainer|Vision Dust×1
+205|225|Enchant Chest - Greater Intellect|28|205*~Trainer|Lesser Mystic Essence×1
+225|230|Enchant Cloak - Greater Defense|6|225*~Trainer|Vision Dust×1
+230|250|Enchant Gloves - Agility|28|230*~Trainer|Vision Dust×1
+250|255|Enchant Chest - Superior Intellect|6|250*~Trainer|Greater Nether Essence×1
+255|286|Enchant Boots - Agility|58|255*~Trainer|Greater Nether Essence×1
+286|290|Enchant Weapon - Greater Striking|10|265*~Trainer|Large Radiant Shard×1,Greater Nether Essence×1
+290|300|Enchanted Sigil: Flowing Waters|10|290~Recipe item|Illusion Dust×1

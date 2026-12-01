@@ -101,3 +101,16 @@ MAGIE = {
 }
 TAL_MAGIE = ["Insect Swarm","Lacerate","Primal Bite","Wild Growth","Feral Charge","Swiftmend","Nature's Swiftness","Moonkin Form"]
 BUILD = "Furor*5,Feral Swiftness*2,Feral Instinct*3,Feral Charge,Sharpened Claws*2,Shredding Attacks*2,Predatory Discipline,Predatory Strikes*3,Blood Frenzy,Leader of the Pack,Natural Instinct*2,Blood Frenzy,Shredding Attacks,Rend and Tear*5,Shifting Power,Heart of the Wild*5,Naturalist*5,Genesis*5,Nature's Majesty*2,Savage Fury*2,Ferocity"
+HINT = {
+4: "Moonfire e Rejuvenation: tira Moonfire da lontano e curati tra un nemico e l'altro.",
+10: "Fai subito la missione dell'orso: Bear Form ti rende molto più resistente per livellare.",
+14: "Bash interrompe e stordisce: usalo sui caster che curano.",
+16: "La missione di Aquatic Form ti fa risparmiare tempo nelle zone con acqua.",
+20: "Livello chiave: la missione di Cat Form (con Shred e Rip) cambia il modo di livellare. Prendi anche Rebirth.",
+24: "Ferocious Bite e Rake: con Cat Form uccidi molto più in fretta.",
+26: "Dash ti salva quando scappi.",
+30: "Travel Form: più veloce a piedi fino alla cavalcatura. Insect Swarm ti dà un altro danno nel tempo.",
+36: "Frenzied Regeneration e Pounce: più sopravvivenza in orso, apertura forte in gatto.",
+40: "Dire Bear Form, Feline Grace e Innervate: livello da non saltare. Metti da parte l'oro per la cavalcatura.",
+50: "Gift of the Wild per il gruppo e nuovi gradi dei colpi principali.",
+}
