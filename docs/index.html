@@ -334,6 +334,19 @@ dialog input{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px
 .fig.ses{min-height:200px;margin:8px 0 10px}
 .fig{position:relative}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.amici li.cl{cursor:pointer;border-radius:10px}
+.amici li.cl:hover{background:#ffffff08}
+.amici li.cl .an::after{content:" ›";color:var(--dim)}
+dialog.det{max-width:min(760px,94vw);max-height:90vh;overflow:auto}
+.dh{display:flex;gap:12px;align-items:center}
+.dh img{width:56px;height:56px;border-radius:50%;border:2px solid var(--fel)}
+.dh h3{margin:0;font-size:22px}
+.dg{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;margin-top:10px}
+.dg:not(:has(.dfig)){grid-template-columns:minmax(0,1fr)}
+.dfig{background:radial-gradient(circle at 50% 70%,#2a1f3a,#120f18);border-radius:12px;overflow:hidden;display:grid;place-items:end center;min-height:260px}
+.dfig img{width:180%;max-width:none;margin-bottom:-6%}
+dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-size:16px}
+@media(max-width:560px){.dg{grid-template-columns:minmax(0,1fr)}.dfig{min-height:220px}}
 </style>
 </head>
 <body>
@@ -449,6 +462,7 @@ dialog input{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px
   </div>
  </section>
 </main>
+<dialog id="am-det" class="det"><div id="am-det-c"></div><div class="btns"><button type="button" id="am-det-x">Chiudi</button></div></dialog>
 <dialog id="am-dlg"><form method="dialog" id="am-form"><h3>Aggiungi un amico</h3><p class="note">Scrivi nome e cognome del personaggio come nel gioco. Si aprirà GitHub con la richiesta già scritta: premi <b>Create</b> (o <b>Submit new issue</b>) e in circa un minuto l'amico comparirà qui. Il personaggio deve essere almeno di livello 10.</p><input id="am-nome" placeholder="Nome Cognome" autocomplete="off" aria-label="Nome del personaggio"><div class="btns"><button value="cancel" type="button" id="am-chiudi">Annulla</button><a class="btnlink" id="am-go" target="_blank" rel="noopener" href="#">Apri GitHub</a></div></form></dialog>
 <footer class="wrap" id="foot"></footer>
 
@@ -884,7 +898,7 @@ function amici(){
  const io={nome:D.profilo.nome,livello:D.profilo.livello,esperienza:D.profilo.esperienza,classe:'Warlock',avatar:okUrl(ICO.personaggio&&ICO.personaggio.avatar),io:true};
  const tutti=[io,...AMICI.filter(a=>!a.errore)].map(a=>({...a,tot:cumXP(a.livello)+(a.esperienza||0)})).sort((a,b)=>b.tot-a.tot),T=cumXP(60);
  const err=AMICI.filter(a=>a.errore);
- $('amici').innerHTML=tutti.map((a,i)=>`<li class="${a.io?'io':''}"><b class="pos">${i+1}</b>${okUrl(a.avatar)?`<img src="${esc(a.avatar)}" alt="">`:'<span class="pi"></span>'}<div><span class="an">${esc(a.nome)}</span><small class="note"> ${esc(a.classe||'')} · livello ${a.livello}</small><div class="bar"><i style="width:${(a.tot/T*100).toFixed(1)}%"></i></div></div>${a.io?'':`<a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener" aria-label="Rimuovi ${esc(a.nome)}">×</a>`}</li>`).join('')+err.map(a=>`<li><b class="pos">–</b><span class="pi"></span><div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.errore)}</small></div><a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener">×</a></li>`).join('')+(AMICI.length?'':'<li class="note">Aggiungi i tuoi amici per confrontare i livelli. La barra mostra la strada fatta verso il 60.</li>');
+ $('amici').innerHTML=tutti.map((a,i)=>`<li class="${a.io?'io':'cl'}" ${a.io?'':`data-am="${esc(a.nome)}" tabindex="0" role="button"`}><b class="pos">${i+1}</b>${okUrl(a.avatar)?`<img src="${esc(a.avatar)}" alt="">`:'<span class="pi"></span>'}<div><span class="an">${esc(a.nome)}</span><small class="note"> ${esc(a.classe||'')} · livello ${a.livello}</small><div class="bar"><i style="width:${(a.tot/T*100).toFixed(1)}%"></i></div></div>${a.io?'':`<a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener" aria-label="Rimuovi ${esc(a.nome)}">×</a>`}</li>`).join('')+err.map(a=>`<li><b class="pos">–</b><span class="pi"></span><div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.errore)}</small></div><a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener">×</a></li>`).join('')+(AMICI.length?'':'<li class="note">Aggiungi i tuoi amici per confrontare i livelli. La barra mostra la strada fatta verso il 60.</li>');
 }
 function sessioni(){
  const R=(D.registro||[]).map(r=>({...r,t:new Date(r.aggiornato),tot:cumXP(r.livello)+r.esperienza})).filter(r=>!isNaN(r.t)).sort((a,b)=>a.t-b.t);
@@ -908,6 +922,23 @@ $('am-add').addEventListener('click',()=>{$('am-nome').value='';$('am-go').href=
 $('am-chiudi').addEventListener('click',()=>$('am-dlg').close());
 $('am-nome').addEventListener('input',e=>{const n=e.target.value.trim().replace(/\s+/g,' ');$('am-go').href=n?issue('Amico: '+n):'#'});
 $('am-go').addEventListener('click',e=>{if($('am-go').getAttribute('href')==='#'){e.preventDefault();$('am-nome').focus()}else setTimeout(()=>$('am-dlg').close(),300)});
+
+const SLOT_IT={Head:'Testa',Neck:'Collo',Shoulders:'Spalle',Back:'Mantello',Chest:'Torso',Shirt:'Camicia',Tabard:'Tabarda',Wrist:'Polsi',Hands:'Mani',Waist:'Cintura',Legs:'Gambe',Feet:'Piedi','Ring 1':'Anello','Ring 2':'Anello','Trinket 1':'Monile','Trinket 2':'Monile','Main Hand':'Arma','Off Hand':'Mano sinistra',Ranged:'A distanza'};
+function dettaglioAmico(nome){const a=AMICI.find(x=>x.nome===nome);if(!a||a.errore)return;
+ const st=a.statistiche||{},need=a.xp_livello||XP[a.livello]||1,pc=Math.min(100,(a.esperienza||0)/need*100);
+ const fig=okUrl(a.figura),av=okUrl(a.avatar);
+ $('am-det-c').innerHTML=`<div class="dh">${av?`<img src="${esc(av)}" alt="">`:''}<div><h3>${esc(a.nome)}</h3><p class="note">${esc(a.razza||'')} ${esc(a.classe||'')} · livello ${a.livello}</p></div></div>
+ <div class="lvb"><div class="lvb-t"><i style="width:${pc.toFixed(1)}%"></i></div><p class="lvb-l"><b>${nf(a.esperienza||0)}</b> / ${nf(need)} XP · <span>${pc.toFixed(1).replace('.',',')}%</span></p></div>
+ <div class="dg">${fig?`<div class="dfig"><img src="${esc(fig)}" alt="Il personaggio di ${esc(a.nome)}"></div>`:''}<div>
+ <h4>Statistiche</h4><div class="stats">${[['Salute',st.salute],['Mana',st.mana],['Forza',st.forza],['Agilità',st.agilita],['Intelletto',st.intelletto],['Stamina',st.stamina],['Spirito',st.spirito],['Armatura',st.armatura]].filter(x=>x[1]!=null).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+ ${(a.professioni||[]).length?`<h4>Professioni</h4><ul class="list">${a.professioni.map(p=>`<li><div class="row"><span>${esc(p.professione)}</span><span class="r">${p.punti}/${p.massimo}</span></div><div class="bar"><i style="width:${(p.punti/p.massimo*100).toFixed(0)}%"></i></div></li>`).join('')}</ul>`:''}
+ </div></div>
+ ${(a.equip||[]).length?`<h4>Equipaggiamento</h4><ul class="premi">${a.equip.map(e=>{const u=okUrl(ICO.oggetti&&ICO.oggetti[e.id]);return `<li>${u?`<img src="${esc(u)}" alt="">`:'<span class="pi"></span>'}<div><span style="color:${QCOL[e.qualita]||'#ece6d6'}">${esc(e.oggetto)}</span><small class="note" style="display:block">${esc(SLOT_IT[e.slot]||e.slot)}${e.statistiche?' · '+esc(e.statistiche):''}</small></div><span></span></li>`}).join('')}</ul>`:''}
+ ${(a.talenti||[]).length?`<h4>Talenti</h4><p class="note">${a.talenti.map(t=>`${esc(t.nome)} ${t.grado}`).join(' · ')}</p>`:''}`;
+ $('am-det').showModal()}
+$('amici').addEventListener('click',e=>{if(e.target.closest('.rm'))return;const li=e.target.closest('[data-am]');if(li)dettaglioAmico(li.dataset.am)});
+$('amici').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('[data-am]');if(li)dettaglioAmico(li.dataset.am)}});
+$('am-det-x').addEventListener('click',()=>$('am-det').close());
 
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;

@@ -91,20 +91,60 @@ def slug(nome):
 
 def amici(tok):
     nomi = carica('amici.json', [])
+    ico = carica('icone.json', {})
+    ico.setdefault('oggetti', {})
     out = []
     for nome in nomi:
         q = f'?namespace={A.NAMESPACE}&locale={A.LOCALE}'
-        p = get(f'{API}/profile/wow/character/{slug(nome)}{q}', tok)
+        base = f'{API}/profile/wow/character/{slug(nome)}'
+        p = get(base + q, tok)
         if '_errore' in p:
-            out.append({'nome': nome, 'errore': 'Non trovato: serve almeno il livello 10 e un logout dopo l\'ultima sessione.'})
+            out.append({'nome': nome, 'errore': "Non trovato: serve almeno il livello 10 e un logout dopo l'ultima sessione."})
             continue
-        m = get(f'{API}/profile/wow/character/{slug(nome)}/character-media{q}', tok)
-        av = next((a['value'] for a in m.get('assets', []) if a.get('key') == 'avatar'), None)
+        m = get(base + '/character-media' + q, tok)
+        img = {a['key']: a['value'] for a in m.get('assets', [])}
         lv, xp = p.get('level'), p.get('experience', 0)
+        st = get(base + '/statistics' + q, tok)
+        eff = lambda k: (st.get(k) or {}).get('effective') if isinstance(st.get(k), dict) else st.get(k)
+        eq = get(base + '/equipment' + q, tok)
+        equip = []
+        for it in eq.get('equipped_items', []):
+            iid = str(it['item']['id'])
+            if iid not in ico['oggetti']:
+                href = (it.get('media') or {}).get('key', {}).get('href')
+                url = icona(get(href + f'&locale={A.LOCALE}', tok)) if href else None
+                if url:
+                    ico['oggetti'][iid] = url
+            equip.append({'id': it['item']['id'], 'slot': it['slot']['name'], 'oggetto': it['name'],
+                          'qualita': it['quality']['name'],
+                          'statistiche': ', '.join(s['display']['display_string'] for s in it.get('stats', []))})
+        pr = get(base + '/professions' + q, tok)
+        profs = [{'professione': x['profession']['name'], 'punti': t['skill_points'], 'massimo': t['max_skill_points']}
+                 for g in ('primaries', 'secondaries') for x in pr.get(g, []) for t in x.get('tiers', [])]
+        tal = []
+        def walk(o, attivo=True):
+            if isinstance(o, dict):
+                if 'is_active' in o:
+                    attivo = bool(o['is_active'])
+                if 'talent_rank' in o and attivo:
+                    n = ((o.get('spell_tooltip') or {}).get('spell') or {}).get('name') or (o.get('talent') or {}).get('name')
+                    if n:
+                        tal.append({'nome': n, 'grado': o['talent_rank']})
+                for v in o.values():
+                    walk(v, attivo)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v, attivo)
+        walk(get(base + '/specializations' + q, tok))
         out.append({'nome': f"{p.get('name', nome)} {p.get('surname', '')}".strip(), 'livello': lv, 'esperienza': xp,
                     'xp_livello': A.XP.get(lv), 'classe': (p.get('character_class') or {}).get('name'),
-                    'razza': (p.get('race') or {}).get('name'), 'avatar': av})
+                    'razza': (p.get('race') or {}).get('name'), 'avatar': img.get('avatar'), 'figura': img.get('main-raw'),
+                    'statistiche': {'salute': st.get('health'), 'mana': st.get('power'), 'forza': eff('strength'),
+                                    'agilita': eff('agility'), 'intelletto': eff('intellect'), 'stamina': eff('stamina'),
+                                    'spirito': eff('spirit'), 'armatura': eff('armor')},
+                    'equip': equip, 'professioni': profs, 'talenti': tal})
     salva('amici-dati.json', out)
+    salva('icone.json', ico)
     print(f'Amici: {len(out)}')
 
 
