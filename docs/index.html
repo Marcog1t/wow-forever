@@ -661,7 +661,7 @@ function grimorio(){
 
 let QIT={};
 function diario(){
- const L=D.profilo.livello,di=(D.diario||[]).map(q=>({...q,...(QIT[q.id]||{}),nome:q.nome}));
+ const L=D.profilo.livello,di=(D.diario||[]).map(q=>{const ix=IDX.find(m=>m.id===q.id);return {...q,livello:q.livello||(ix&&ix.l),xp:q.xp||(ix&&ix.x),...(QIT[q.id]||{}),nome:q.nome}});
  const dt=new Date(D.aggiornato);
  $('d-title').textContent=`Il tuo diario: ${di.length} missioni`;
  $('d-note').textContent=`Missioni lette dalle API di Blizzard il ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Testi riassunti in italiano da Wowhead. Tocca una missione per i dettagli.`;
@@ -671,7 +671,7 @@ function diario(){
  $('diario').innerHTML=order.map(k=>`<h4 class="dzh">${esc(k)}</h4>`+g[k].sort((a,b)=>(a.livello||0)-(b.livello||0)).map(q=>{
   const lv=q.livello,cls=!lv?'':lv>L+2?'hi':lv<=L?'ok':'sh';
   const tags=[lv?`<span class="tag ${cls}">liv. ${esc(lv)}</span>`:'',q.gruppo?'<span class="tag hi">gruppo</span>':'',q.pvp?'<span class="tag sh">PvP</span>':''].join('');
-  if(!q.cosa)return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}</span></summary><p class="note">Dettagli non ancora disponibili: chiedimi di aggiornare l'app.</p></details>`;
+  if(!q.cosa)return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}${q.xp?`<span class="xp">${nf(q.xp)} XP</span>`:''}</span></summary><p class="note">Missione nuova nel diario: chiedi a Claude di aggiungerne i dettagli in italiano.</p></details>`;
   const c=q.consegna||[];const rew=[q.xp?`<b>${nf(q.xp)} XP</b>`:'',...(q.rep||[]).map(r=>`${esc(r.replace(/^(\d+) /,'+$1 reputazione con '))}`)].filter(Boolean).join(' · ');
   return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}${q.xp?`<span class="xp">${nf(q.xp)} XP</span>`:''}</span></summary>
   <dl><dt>Cosa fare</dt><dd>${esc(q.cosa)}</dd><dt>Dove</dt><dd>${esc(q.dove)}</dd><dt>Consegna</dt><dd>${esc(c[0]||'')}${c[1]?`, ${esc(c[1])}`:''}${c[2]?` <span class="co">${esc(c[2][0])}, ${esc(c[2][1])}</span>`:''}</dd>
