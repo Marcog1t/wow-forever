@@ -171,6 +171,8 @@ button[aria-pressed=true]{border-color:var(--fel);color:var(--fel)}
 .dpart{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
 .dpart .bar{margin:0}.dpart b{text-align:right}
 .dpsf{height:170px}.dpsf svg{width:100%;height:100%}
+.guida{margin:6px 0 0;padding-left:22px}.guida li{margin:7px 0;line-height:1.5}
+#wl-guida h4,#wl-demoni h4{font-family:Cinzel,serif;color:var(--gold);margin:16px 0 4px;font-size:16px}
 .costo{font-size:13px;color:var(--gold);margin-left:auto;white-space:nowrap}
 #prof-extra>.card{margin-top:22px}
 .ptrack{position:relative;height:18px;border-radius:9px;background:var(--pan2);margin:22px 0 6px}
@@ -408,7 +410,9 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
    </div>
   </div>
   <div class="card ptal" id="prox-tal" hidden></div>
-  <div class="card journey"><h3 id="lv-title">Livello attuale</h3><div class="lvb"><div class="lvb-t"><i id="lvb-i"></i></div><p class="lvb-l" id="lvb-l"></p></div><h3 id="j-title" style="margin-top:18px">Verso il 60</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
+  <div class="card journey"><h3 id="lv-title">Livello attuale</h3><div class="lvb"><div class="lvb-t"><i id="lvb-i"></i></div><p class="lvb-l" id="lvb-l"></p><p class="note" id="lvb-obj" style="margin:6px 0 0"></p></div><h3 id="j-title" style="margin-top:18px">Verso il 60</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
+  <div class="card" id="wl-guida" style="margin-top:22px" hidden></div>
+  <div class="card" id="wl-demoni" style="margin-top:22px" hidden></div>
   <div class="card dps" id="dps-card" style="margin-top:22px" hidden>
    <h3>Danni stimati</h3>
    <div class="dps-top"><div><div class="big" id="dps-n">–</div><small>danni al secondo (DPS) su un nemico del tuo livello</small></div>
@@ -685,6 +689,10 @@ function prossimoTalento(){const L=D.profilo.livello,el=$('prox-tal'),bi=buildSc
  const t=TB[id],n=(g[id]||0)+1,fuori=gioco.some(x=>!b[1].includes(BYEN[x.nome].id));
  dove=liberi>0?`Hai ${liberi} ${liberi===1?'punto':'punti'} da spendere adesso: mettine uno in`:`Al livello ${L+1} metti il punto in`;
  el.hidden=false;el.innerHTML=`<span class="ti">${icon(t)}</span><div><small class="note">Prossimo talento · build ${esc(b[0])}</small><h3 style="color:${TREES[t.tree][2]}">${esc(t.en)} ${n}/${t.max}</h3><p>${dove} <b>${esc(t.en)}</b> (${esc(TREES[t.tree][1])}).</p><p class="note">${fmt(t.d,n,t.max)}</p>${fuori?'<p class="note">I tuoi talenti in gioco sono diversi da questa build: il consiglio segue la build. Puoi cambiarla in Talenti.</p>':''}<p><a href="#talenti">Apri il calcolatore</a></p></div>`}
+const xpMostro=L=>45+5*L;
+function xpMissioneTipica(L){const v=(typeof IDX!=='undefined'?IDX:[]).filter(m=>!m.dub&&m.x>0&&m.l>=L-1&&m.l<=L+2).map(m=>m.x).sort((a,b)=>a-b);return v.length>=8?v[Math.floor(v.length/2)]:xpMissione(L)}
+function obiettivoLivello(L,manca){if(manca<=0)return '';const q=xpMissioneTipica(L),m=xpMostro(L);
+ return `Per il ${L+1}: circa <b>${Math.ceil(manca/q)} missioni</b> (≈${nf(q)} XP l'una al tuo livello) oppure circa <b>${Math.ceil(manca/m)} nemici</b> del tuo livello (≈${nf(m)} XP l'uno). <span style="color:var(--dim);font-weight:400">Stima: il riposo (rested) raddoppia l'XP dei nemici, quelli di livello più basso ne danno meno.</span>`}
 function personaggio(){
  const p=D.profilo,L=p.livello;
  drawScene();ring(p.percentuale);
@@ -694,6 +702,7 @@ function personaggio(){
  $('p-title').textContent=L<60?`${nf(manca)} XP al livello 60`:`Livello ${L}`;
  $('p-lead').textContent=L<60?`Hai fatto il ${String(pc.toFixed(1)).replace('.',',')}% della strada verso il 60. Il livello ${L+1} arriva tra ${nf((XP[L]||0)-p.esperienza)} XP.`:'';
  $('lv-title').textContent=L<60?`Livello ${L} → ${L+1}`:`Livello ${L}`;$('lvb-i').style.width=(L<60?Math.min(100,p.esperienza/(XP[L]||1)*100):100).toFixed(1)+'%';$('lvb-l').innerHTML=L<60?`<b>${nf(p.esperienza)}</b> / ${nf(XP[L]||0)} XP · <span>${String(p.percentuale).replace('.',',')}%</span> · mancano <b>${nf((XP[L]||0)-p.esperienza)}</b> XP al ${L+1}`:'Hai raggiunto il livello massimo.';
+ $('lvb-obj').innerHTML=L<60?obiettivoLivello(L,(XP[L]||0)-p.esperienza):'';
  const MS=MSC[CLASSE]||MSC._;
  $('path').innerHTML=`<div class="jt"><i style="width:${pc.toFixed(2)}%"></i>${MS.map(([l,n])=>`<span class="jm ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"></span>`).join('')}<b class="jy" style="left:${pc.toFixed(2)}%">${L}</b></div>`;
  $('pathl').innerHTML=MS.filter(([l])=>l>L).map(([l,n])=>`<span class="jl ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"><b>${l}</b>${n}</span>`).join('');
@@ -1213,6 +1222,49 @@ function dannoWarlock(){const el=$('dps-card');if(CLASSE!=='Warlock'){el.hidden=
  $('dps-nota').textContent=`Stima teorica su un bersaglio fermo del tuo livello: prima i DoT (Corruption, Bane of Agony${tNow.sl?', Siphon Life':''}), poi Immolate e poi Shadow Bolt fino alla fine. Non conta il demone, il movimento, le resistenze e il mana che finisce. Danni delle magie di WoW Forever (metabot.gg); il peso dello spell power e alcuni talenti sono approssimati. Il grafico usa la build scelta e il tuo equipaggiamento di oggi. Per il numero vero usa un damage meter in gioco.`}
 $('dps-t').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;DPS_T=+b.dataset.s;try{localStorage.setItem('jonny-dps-t',DPS_T)}catch(x){}dannoWarlock()});
 $('dps-tal').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;DPS_B=b.dataset.b==='1';try{localStorage.setItem('jonny-dps-b',DPS_B?'1':'0')}catch(x){}dannoWarlock()});
+
+// ---------- Guida di combattimento e demoni (solo Warlock) ----------
+const conosce=(nome,L)=>{for(let l=1;l<=L;l++){const x=TRAINER[l];if(x&&(x[0]+', '+x[1]).split(', ').some(z=>z.replace(/ \(.*\)$/,'').replace(/ \d+$/,'')===nome))return true}return false};
+const prossimoLv=(nome,L)=>{for(let l=L+1;l<=60;l++){const x=TRAINER[l];if(x&&(x[0]+', '+x[1]).split(', ').some(z=>z.replace(/ \(.*\)$/,'').replace(/ \d+$/,'')===nome))return l}return null};
+function guidaWarlock(){const el=$('wl-guida');if(CLASSE!=='Warlock'){el.hidden=true;return}el.hidden=false;
+ const L=D.profilo.livello,g=talentiGioco(),k=n=>conosce(n,L),pet=L>=10?'Voidwalker':'Imp';
+ const passi=[];
+ passi.push(L>=10?`Manda avanti il <b>Voidwalker</b> e aspetta che usi Torment un paio di volte: così il nemico attacca lui e non te.`:`Fai partire l'<b>Imp</b> e attacca da lontano: al livello 10 arriva il Voidwalker (missione), che ti cambia il modo di giocare.`);
+ if(k('Corruption'))passi.push(`<b>Corruption</b>${(g.ico||0)>=5?' (istantanea grazie a Improved Corruption)':(g.ico?` (${(2-.4*g.ico).toFixed(1).replace('.',',')} s di lancio)`:'')}: sempre per prima, è il DoT che rende di più.`);
+ if(k('Bane of Agony'))passi.push(`<b>Bane of Agony</b>: istantanea, all'inizio fa pochi danni e alla fine tanti. Mettila sui nemici che durano più di 15 secondi.`);
+ if(g.sl)passi.push(`<b>Siphon Life</b>: danni e cure nel tempo, ti fa recuperare salute mentre combatti.`);
+ if(k('Immolate'))passi.push(`<b>Immolate</b>: ${Object.entries(g).filter(([id])=>TB[id]&&TB[id].tree===0).reduce((x,[,v])=>x+v,0)>=10?'in Affliction usala solo sui nemici più resistenti, sugli altri non ripaga il mana':'buon danno subito più fuoco nel tempo'}.`);
+ passi.push(`<b>Shadow Bolt</b> finché il nemico non muore${g.nf?'. Quando si accende <b>Shadow Trance</b> (Nightfall) il prossimo Shadow Bolt è istantaneo: usalo subito':''}.`);
+ const eq=(D.equip||[]).find(e=>e.slot==='Ranged');if(eq)passi.push(`Per l'ultimo colpo usa la <b>bacchetta</b> (${esc(eq.oggetto||'')}, ${Math.round(eq.dps||0)} DPS): non costa mana.`);
+ const extra=[];
+ if(k('Life Tap'))extra.push(`<b>Life Tap</b>: trasforma salute in mana. Usalo quando hai più del 60-70% di salute, anche tra un nemico e l'altro, e recupera la salute mangiando: costa meno che bere.`);
+ if(k('Drain Life'))extra.push(`<b>Drain Life</b>: se la salute scende sotto il 40%, ti cura mentre fa danni.`);
+ if(k('Health Funnel'))extra.push(`<b>Health Funnel</b>: cura il demone usando la tua salute, utile se il Voidwalker sta per morire.`);
+ if(k('Drain Soul'))extra.push(`<b>Drain Soul</b> sugli ultimi colpi quando ti servono Soul Shard (ne servono per evocare i demoni e per le pietre).`);
+ if(k('Fear'))extra.push(`<b>Fear</b> per togliere di mezzo un secondo nemico${k('Banish')?'; <b>Banish</b> funziona sui demoni e sugli elementali':''}.`);
+ if(k('Howl of Terror'))extra.push(`<b>Howl of Terror</b>: fa scappare tutti i nemici vicini quando ne arrivano troppi.`);
+ if(k('Death Coil'))extra.push(`<b>Death Coil</b>: emergenza, spaventa e ti cura subito.`);
+ if(k('Curse of Tongues'))extra.push(`Contro i caster usa <b>Curse of Tongues</b> al posto di Bane of Agony: lanciano più lenti.`);
+ const prep=[];if(k('Create Healthstone'))prep.push('Healthstone');if(k('Create Soulstone'))prep.push('Soulstone (mettila su di te prima delle missioni rischiose)');if(k('Demon Armor'))prep.push('Demon Armor sempre attiva');else if(k('Demon Skin'))prep.push('Demon Skin sempre attiva');
+ const nuove=[];for(let l=L+1;l<=Math.min(60,L+8);l++){const x=TRAINER[l];if(x&&x[0])nuove.push(`<li><b>Livello ${l}:</b> ${esc(x[0].replace(/\(quest\)/g,'(missione)'))}</li>`)}
+ el.innerHTML=`<h3>Come combattere al livello ${L}</h3><p class="note">Un nemico alla volta, da solo. Si aggiorna con il livello e con i talenti che hai in gioco.</p>
+  <ol class="guida">${passi.map(x=>`<li>${x}</li>`).join('')}</ol>
+  ${extra.length?`<h4>Quando servono</h4><ul class="guida">${extra.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${prep.length?`<h4>Prima di partire</h4><p>${prep.join(' · ')}.</p>`:''}
+  ${nuove.length?`<h4>Novità in arrivo</h4><ul class="guida">${nuove.join('')}</ul>`:''}`}
+const DEMONI=[
+ ['Imp',1,'Da lontano fa danni di fuoco e dà Stamina al gruppo con Blood Pact. Comodo nei dungeon, debole da solo.',[['Firebolt',[1,8,18,28,38,48,58]],['Blood Pact',[4,14,26,38,50]],['Phase Shift',[12]],['Fire Shield',[14,24,34,44,54]]]],
+ ['Voidwalker',10,'Il tank per livellare da solo: attira i nemici con Torment mentre tu li colpisci da lontano.',[['Torment',[10,20,30,40,50,60]],['Sacrifice',[16,24,32,40,48,56]],['Consume Shadows',[18,26,34,42,50,58]],['Suffering',[24,36,48,60]]]],
+ ['Succubus / Incubus',20,'Più danni del Voidwalker ma molta meno resistenza. Seduction tiene fermo un umanoide. Buona se i nemici muoiono in fretta.',[['Lash of Pain',[20,28,36,44,52,60]],['Soothing Kiss',[22,34,46,58]],['Seduction',[26]],['Lesser Invisibility',[32]]]],
+ ['Felhunter',30,'Contro i caster e in PvP: toglie magie con Devour Magic e interrompe con Spell Lock.',[['Devour Magic',[30,38,46,54]],['Tainted Blood',[32,40,48,56]],['Spell Lock',[36,52]],['Paranoia',[42]]]],
+ ['Infernal',50,'Con Inferno: meteora che stordisce. Solo all\'aperto, dura 5 minuti e poi va sottomesso.',[]],
+ ['Doomguard',60,'Con Ritual of Doom: serve un gruppo di cinque e uno viene sacrificato.',[]]];
+function demoniWarlock(){const el=$('wl-demoni');if(CLASSE!=='Warlock'){el.hidden=true;return}el.hidden=false;const L=D.profilo.livello;
+ const consigliato=L>=30?'Voidwalker per livellare, Felhunter contro i caster':L>=20?'Voidwalker per livellare, Succubus se i nemici muoiono in fretta':L>=10?'Voidwalker':'Imp';
+ el.innerHTML=`<h3>I tuoi demoni</h3><p>Al livello ${L}: <b>${consigliato}</b>.</p><ul class="list">${DEMONI.map(([n,lv,d,ab])=>{const ok=L>=lv;
+  const abl=ab.map(([a,r])=>{const pres=r.filter(x=>x<=L).length,next=r.find(x=>x>L);return pres?`${esc(a)} ${r.length>1?pres:''}${next?` <small class="note">(grado ${pres+1} al ${next})</small>`:''}`:`<span class="note">${esc(a)} al ${r[0]}</span>`}).join(' · ');
+  return `<li><div class="row"><span><b>${esc(n)}</b></span><span class="tag ${ok?'ok':''}">${ok?'disponibile':'al livello '+lv}</span></div><div class="note" style="color:var(--ink)">${d}</div>${abl?`<div class="note">${abl}</div>`:''}</li>`}).join('')}</ul>
+  <p class="note">Voidwalker, Succubus e Felhunter si ottengono con le missioni della classe ai livelli 10, 20 e 30. Le abilità dei demoni si imparano dal trainer dei demoni vicino al trainer del Warlock: il prezzo lo vedi in gioco. Evocare costa il 100% del mana base.</p>`}
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
  const sub=`${p.razza||'Troll'} ${CLASSE}`;$('sub').textContent=sub+' · WoW Forever EU';$('h-sub').textContent=`${sub} · ${p.fazione==='Alliance'?'Alleanza':'Orda'} · WoW Forever EU`;
@@ -1222,7 +1274,7 @@ function render(){
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- immagini();personaggio();prossimoTalento();dannoWarlock();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
+ immagini();personaggio();prossimoTalento();guidaWarlock();demoniWarlock();dannoWarlock();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
