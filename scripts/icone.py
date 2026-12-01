@@ -56,7 +56,7 @@ def icona(media):
 def nomi_magie():
     html = open(os.path.join(ROOT, 'docs', 'index.html'), encoding='utf-8').read()
     nomi = set(re.findall(r'^\["\w+","([^"]+)","[^"]+",\d,\d,\d,\d,', html, re.M))       # talenti
-    blocco = html[html.index('const SPD={'):html.index('const RAC=')]
+    blocco = html[re.search(r'(?:const|let) SPD=\{', html).start():re.search(r'(?:const|let) RAC=', html).start()]
     nomi |= set(re.findall(r'"([^"]+)":\["[AXD]"', blocco))                               # magie
     nomi |= set(re.findall(r'\["(Berserking|Rapid Regeneration|Regeneration|Beast Slaying)"', html))
     # le altre classi del gruppo (docs/classi/*.json)
