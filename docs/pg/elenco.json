@@ -4,8 +4,8 @@
 "nome": "Jonny Maledetto",
 "classe": "Warlock",
 "razza": "Troll",
-"livello": 27,
-"esperienza": 10870,
+"livello": 28,
+"esperienza": 17,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/248/131923192-avatar.jpg",
 "file": "dati-jonny.json"
 },
@@ -14,8 +14,8 @@
 "nome": "Nocciolone Troncostorto",
 "classe": "Shaman",
 "razza": "Tauren",
-"livello": 46,
-"esperienza": 84441,
+"livello": 47,
+"esperienza": 60941,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
 },
