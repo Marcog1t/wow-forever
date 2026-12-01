@@ -56,6 +56,12 @@ if os.path.exists(cat_path):
         if len(lst) > 1:
             catene.append({'q': lst, 'premio': premio})
 parti = {q: m['ch'] for q, m in mb.items() if m['ch']}
-json.dump({'catene': catene, 'parti': parti}, open(os.path.join(DOCS, 'catene.json'), 'w', encoding='utf-8'),
+tipi = {}
+tp = os.path.join(QUI, 'tipi.txt')  # missioni non da soli: D dungeon, G gruppo, P PvP, R raid
+if os.path.exists(tp):
+    for r in open(tp, encoding='utf-8').read().strip().splitlines():
+        k, v = r.split(':', 1)
+        tipi[k] = [int(x, 36) for x in v.split(',') if x]
+json.dump({'catene': catene, 'parti': parti, 'tipi': tipi}, open(os.path.join(DOCS, 'catene.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 print(f'Livelli corretti: {corretti}, missioni nuove: {nuovi}, catene: {len(catene)}, missioni in catena: {len(parti)}')
