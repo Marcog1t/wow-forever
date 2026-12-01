@@ -762,7 +762,7 @@ function scheda(id){
  if(det){const k=det.consegna||[];corpo=`<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(det.cosa)}</dd><dt>Dove</dt><dd>${esc(det.dove)}</dd><dt>Consegna</dt><dd>${esc(k[0]||'')}${k[1]?`, ${esc(k[1])}`:''}${k[2]?` <span class="co">${k[2][0]}, ${k[2][1]}</span>`:''}</dd>${det.oggetti&&det.oggetti.length?`<dt>Oggetti</dt><dd>${det.scelta?'A scelta: ':''}${det.oggetti.map(esc).join(', ')}</dd>`:''}${det.storia?`<dt>Storia</dt><dd class="note">${esc(det.storia)}</dd>`:''}</dl><p class="note">Dettagli verificati su Wowhead.</p>`}
  else if(c){corpo=renderAI(c)}
  else if(m.id>=10000){corpo=`<p class="note">È una missione nuova di WoW Forever: non ne conosco ancora obiettivi e posizioni. Se la prendi, chiedimi di aggiornare l'app e la aggiungo con i dettagli verificati.</p>`}
- else corpo=SAMPLE?`<button id="q-ai">Spiegamela in italiano</button><p class="note">La spiegazione la scrive Claude a memoria: per le missioni classiche è di solito giusta, ma può sbagliare un dettaglio.</p>`:`<p class="note">Dettagli non disponibili su questo dispositivo.</p>`;
+ else corpo=SAMPLE?`<button id="q-ai">Spiegamela in italiano</button><p class="note">La spiegazione la scrive Claude a memoria: per le missioni classiche è di solito giusta, ma può sbagliare un dettaglio.</p>`:`<p class="note">La spiegazione in italiano per questa missione non c\'è ancora: scrivi a Claude il nome della missione e la aggiunge.</p>`;
  $('q-det').innerHTML=`<h3>${esc(m.n)}</h3><p><span class="tag ${cls}">${cls==='hi'?'troppo alta per ora':cls==='sh'?'giusta per te':'facile'}</span></p>${fatti}<div id="q-body">${corpo}</div>`;
  cerca();
  if(matchMedia('(max-width:860px)').matches)$('q-det').scrollIntoView({behavior:'smooth',block:'start'});
