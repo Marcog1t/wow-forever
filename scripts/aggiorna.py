@@ -31,6 +31,20 @@ CONSIGLI = {
 }
 
 
+def punteggio(stats, spells=None, dps=None, inv=''):
+    """Valore di un oggetto per un Warlock: Intelletto e Stamina pieni, Spirito a metà, Spell Power di più."""
+    peso = {'INTELLECT': 1.0, 'STAMINA': 1.0, 'SPIRIT': 0.5, 'SPELL_POWER': 1.2}
+    p = sum(peso.get((st.get('type') or {}).get('type'), 0) * st.get('value', 0) for st in stats or [])
+    import re as _re
+    for sp in spells or []:
+        m = _re.search(r'magical spells(?: and effects)? by up to (\d+)', sp.get('description', ''))
+        if m:
+            p += 1.2 * int(m.group(1))
+    if inv in ('RANGED', 'RANGEDRIGHT') and dps:
+        p += dps  # per la bacchetta conta anche il DPS
+    return round(p, 1)
+
+
 def token():
     cid, sec = os.environ.get('BLIZZARD_CLIENT_ID'), os.environ.get('BLIZZARD_CLIENT_SECRET')
     if not cid or not sec:
@@ -84,7 +98,7 @@ def main():
         'critico_magie': round((stats.get('spell_crit') or {}).get('value', 0), 1), 'armatura': eff('armor'),
     }
 
-    equip = [{'id': it['item']['id'], 'slot': it['slot']['name'], 'oggetto': it['name'], 'qualita': it['quality']['name'],
+    equip = [{'id': it['item']['id'], 'slot': it['slot']['name'], 'tipo': it['slot']['type'], 'punteggio': punteggio(it.get('stats'), it.get('spells'), it.get('weapon', {}).get('dps', {}).get('value'), it.get('inventory_type', {}).get('type', '')), 'oggetto': it['name'], 'qualita': it['quality']['name'],
               'statistiche': ', '.join(s['display']['display_string'] for s in it.get('stats', [])),
               'dps': it.get('weapon', {}).get('dps', {}).get('value'), 'consiglio': CONSIGLI.get(it['slot']['name'], '')}
              for it in (r['equip'] or {}).get('equipped_items', [])]

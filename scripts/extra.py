@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Dati in più per l'app, dalle API di Blizzard:
+
+- docs/oggetti.json: gli oggetti in ricompensa delle missioni nel diario, con il loro valore per un Warlock;
+- docs/amici-dati.json: livello e ritratto degli amici elencati in docs/amici.json;
+- docs/asta.json: prezzi all'asta di erbe e pozioni, se l'API delle aste risponde per WoW Forever.
+
+Ogni parte è indipendente: se una non funziona, le altre vanno avanti.
+"""
+import json, os, statistics, sys, time, unicodedata, urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import aggiorna as A
+from icone import get, icona, API, STATICI
+
+DOCS = os.path.join(A.ROOT, 'docs')
+USABILI = {'Cloth', 'Miscellaneous', 'Staff', 'Dagger', 'Sword', 'Wand'}
+SLOT = {'HEAD': ['HEAD'], 'NECK': ['NECK'], 'SHOULDER': ['SHOULDER'], 'CLOAK': ['BACK'], 'CHEST': ['CHEST'],
+        'ROBE': ['CHEST'], 'WRIST': ['WRIST'], 'HAND': ['HANDS'], 'WAIST': ['WAIST'], 'LEGS': ['LEGS'],
+        'FEET': ['FEET'], 'FINGER': ['FINGER_1', 'FINGER_2'], 'TRINKET': ['TRINKET_1', 'TRINKET_2'],
+        'WEAPON': ['MAIN_HAND'], 'TWOHWEAPON': ['MAIN_HAND'], 'WEAPONMAINHAND': ['MAIN_HAND'],
+        'HOLDABLE': ['OFF_HAND'], 'WEAPONOFFHAND': ['OFF_HAND'], 'SHIELD': ['OFF_HAND'],
+        'RANGED': ['RANGED'], 'RANGEDRIGHT': ['RANGED']}
+ERBE_POZIONI = {2447: 'Peacebloom', 765: 'Silverleaf', 2449: 'Earthroot', 785: 'Mageroyal', 2450: 'Briarthorn',
+                3820: 'Stranglekelp', 2453: 'Bruiseweed', 3355: 'Wild Steelbloom', 3356: 'Kingsblood',
+                3357: 'Liferoot', 3369: 'Grave Moss', 3818: 'Fadeleaf', 3821: 'Goldthorn', 3358: "Khadgar's Whisker",
+                2458: 'Elixir of Minor Fortitude', 3383: 'Elixir of Wisdom', 3385: 'Lesser Mana Potion',
+                3827: 'Mana Potion', 858: 'Lesser Healing Potion', 929: 'Healing Potion'}
+
+
+def carica(nome, vuoto):
+    p = os.path.join(DOCS, nome)
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else vuoto
+
+
+def salva(nome, dati):
+    json.dump(dati, open(os.path.join(DOCS, nome), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+
+
+def oggetti(tok):
+    app = carica('dati-jonny.json', {})
+    righe = open(os.path.join(DOCS, 'indice-missioni.txt'), encoding='utf-8').read().splitlines()
+    premi = {}
+    for r in righe:
+        p = r.split('|')
+        if len(p) >= 10:
+            premi[int(p[0])] = [int(x) for x in (p[8] + ',' + p[9]).split(',') if x]
+    cache = carica('oggetti.json', {})
+    servono = {i for q in app.get('diario', []) for i in premi.get(q.get('id'), [])}
+    nuovi = 0
+    for iid in sorted(servono):
+        if str(iid) in cache:
+            continue
+        d = None
+        for ns in STATICI:
+            d = get(f'{API}/data/wow/item/{iid}?namespace={ns}&locale={A.LOCALE}', tok)
+            if '_errore' not in d:
+                break
+        if not d or '_errore' in d:
+            continue
+        pi = d.get('preview_item', {})
+        inv = (d.get('inventory_type') or {}).get('type', '')
+        sub = (d.get('item_subclass') or {}).get('name', '')
+        med = get(f"{API}/data/wow/media/item/{iid}?namespace={ns}", tok)
+        cache[str(iid)] = {'nome': d.get('name'), 'qualita': (d.get('quality') or {}).get('name'), 'tipo': inv,
+                           'sottoclasse': sub, 'usabile': sub in USABILI or inv in ('NECK', 'FINGER', 'TRINKET', 'CLOAK'),
+                           'slot': SLOT.get(inv, []), 'icona': icona(med),
+                           'statistiche': ', '.join(s.get('display', {}).get('display_string', '') for s in pi.get('stats', [])),
+                           'punteggio': A.punteggio(pi.get('stats'), pi.get('spells'), (pi.get('weapon') or {}).get('dps', {}).get('value'), inv)}
+        nuovi += 1
+    salva('oggetti.json', cache)
+    print(f'Oggetti in ricompensa: {nuovi} nuovi, {len(cache)} in archivio')
+
+
+def slug(nome):
+    s = unicodedata.normalize('NFC', nome.strip().lower()).replace(' ', '-')
+    return urllib.parse.quote(s)
+
+
+def amici(tok):
+    nomi = carica('amici.json', [])
+    out = []
+    for nome in nomi:
+        q = f'?namespace={A.NAMESPACE}&locale={A.LOCALE}'
+        p = get(f'{API}/profile/wow/character/{slug(nome)}{q}', tok)
+        if '_errore' in p:
+            out.append({'nome': nome, 'errore': 'Non trovato: serve almeno il livello 10 e un logout dopo l\'ultima sessione.'})
+            continue
+        m = get(f'{API}/profile/wow/character/{slug(nome)}/character-media{q}', tok)
+        av = next((a['value'] for a in m.get('assets', []) if a.get('key') == 'avatar'), None)
+        lv, xp = p.get('level'), p.get('experience', 0)
+        out.append({'nome': f"{p.get('name', nome)} {p.get('surname', '')}".strip(), 'livello': lv, 'esperienza': xp,
+                    'xp_livello': A.XP.get(lv), 'classe': (p.get('character_class') or {}).get('name'),
+                    'razza': (p.get('race') or {}).get('name'), 'avatar': av})
+    salva('amici-dati.json', out)
+    print(f'Amici: {len(out)}')
+
+
+def asta(tok):
+    idx = None
+    for ns in ('dynamic-forever-eu', 'dynamic-classic1x-eu'):
+        idx = get(f'{API}/data/wow/connected-realm/index?namespace={ns}', tok)
+        print(f'Indice reami ({ns}):', 'ok' if '_errore' not in idx else idx['_errore'])
+        if '_errore' not in idx:
+            break
+    if not idx or '_errore' in idx or not idx.get('connected_realms'):
+        return
+    href = idx['connected_realms'][0]['href']
+    base = href.split('?')[0]
+    ah = get(f'{base}/auctions/index?namespace={ns}', tok)
+    if '_errore' in ah:
+        print('Case d\'asta:', ah['_errore']); return
+    prezzi = {}
+    for casa in ah.get('auctions', [])[:3]:
+        d = get(casa['key']['href'], tok)
+        for a in d.get('auctions', []):
+            iid = (a.get('item') or {}).get('id')
+            if iid in ERBE_POZIONI and a.get('buyout'):
+                prezzi.setdefault(iid, []).append(a['buyout'] / max(1, a.get('quantity', 1)))
+        print(f"Casa {casa.get('name')}: {len(d.get('auctions', []))} aste")
+    out = {ERBE_POZIONI[i]: {'id': i, 'minimo': round(min(v)), 'mediana': round(statistics.median(v)), 'offerte': len(v)}
+           for i, v in prezzi.items()}
+    if out:
+        salva('asta.json', {'aggiornato': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'prezzi': out})
+    print(f'Prezzi trovati: {len(out)}')
+
+
+def main():
+    tok = A.token()
+    for parte in (oggetti, amici, asta):
+        try:
+            parte(tok)
+        except Exception as e:
+            print(f'{parte.__name__}: errore {e}')
+
+
+if __name__ == '__main__':
+    main()

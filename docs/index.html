@@ -213,7 +213,7 @@ nav a[aria-current=page]{color:var(--fel);text-shadow:0 0 14px #7bd75a66}
 .slot.empty .nm{color:var(--dim);font-weight:400;font-style:italic}
 .bar{height:7px;background:#251e30}
 .zc{padding:0;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(180deg,#1e1828,#16121e)}
-.zc .zs{height:96px;display:block;border-bottom:1px solid #3a3048}
+.zc .zs{height:130px;display:block;border-bottom:1px solid #3a3048}
 .zc .zs svg{width:100%;height:100%;display:block}
 .zc .zt{padding:14px 16px 16px}
 .drow.in .track i{background:linear-gradient(90deg,#4fa83a,#9cff6b);box-shadow:0 0 10px #7bd75a55}
@@ -317,6 +317,23 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .card.tc-info,.card.qdet{position:sticky;top:64px}
 @media(max-width:1100px){.card.tc-info{position:relative;top:auto}}
 @media(max-width:860px){.card.qdet{position:relative;top:auto}}
+.premi{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.premi li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center}
+.premi img,.premi .pi{width:32px;height:32px;border-radius:5px;border:1px solid #3a3048;background:#0d0b12}
+.amici li{display:grid;grid-template-columns:28px 40px minmax(0,1fr) auto;gap:10px;align-items:center}
+.amici li.io .an{color:var(--fel)}
+.amici .pos{font-family:Cinzel,serif;font-size:18px;color:var(--dim);text-align:center}
+.amici img,.amici .pi{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #3a3048;background:#0d0b12}
+.amici .an{font-weight:700}
+.amici .bar i{background:linear-gradient(90deg,#4fa83a,#9cff6b)}
+.rm{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);color:var(--dim);text-decoration:none;font-size:20px}
+dialog{background:#1a1622;color:var(--ink);border:1px solid #5a4a6a;border-radius:14px;padding:22px;max-width:min(440px,92vw);width:100%}
+dialog::backdrop{background:#000a}
+dialog input{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #5a4a6a;background:#120f18;color:var(--ink);margin-top:8px}
+.btnlink{display:inline-grid;place-items:center;min-height:44px;padding:8px 16px;border-radius:9px;background:var(--fel);color:#120f18;font-weight:700;text-decoration:none}
+.fig.ses{min-height:200px;margin:8px 0 10px}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -354,9 +371,11 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
    </div>
   </div>
   <div class="card journey"><h3 id="lv-title">Livello attuale</h3><div class="lvb"><div class="lvb-t"><i id="lvb-i"></i></div><p class="lvb-l" id="lvb-l"></p></div><h3 id="j-title" style="margin-top:18px">Verso il 60</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
+  <div class="card" style="margin-top:22px"><h3 id="ses-t">Le tue sessioni</h3><p class="lead" id="ses-l"></p><div class="fig ses" id="ses-fig"><svg id="ses-svg" aria-hidden="true"></svg></div><ul class="list" id="ses-list"></ul></div>
   <div class="grid2">
    <div class="card"><h3>Equipaggiamento</h3><p class="note" id="eq-note"></p><div class="doll" id="equip"></div></div>
    <div>
+    <div class="card"><h3>Classifica con gli amici</h3><ul class="list amici" id="amici"></ul><div class="btns"><button id="am-add">Aggiungi un amico</button></div></div>
     <div class="card"><h3>Statistiche</h3><div class="stats" id="stats"></div></div>
     <div class="card"><h3>Nemici</h3><p class="note">Chi ti ha ucciso in PvP. Tocca +1 ogni volta che ti uccide di nuovo.</p><ul class="list" id="nem"></ul>
      <form class="nform" id="nform"><input id="n-nome" placeholder="Nome del giocatore" aria-label="Nome del nemico" autocomplete="off"><input id="n-zona" placeholder="Zona" aria-label="Zona"><button type="submit">Aggiungi</button></form></div>
@@ -424,11 +443,13 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
    </div>
    <div>
     <div class="card"><h3>Lista della spesa fino a 150</h3><p class="note">Erbe per finire Alchemy dal punteggio attuale. Le fiale si comprano dai venditori.</p><div class="scroll"><table><thead><tr><th>Materiale</th><th style="text-align:right">Quantità</th><th>Dove (Orda)</th></tr></thead><tbody id="shop"></tbody></table></div></div>
+    <div class="card"><h3>Prezzi all'asta</h3><div id="asta"></div></div>
     <div class="card"><h3>Secondarie</h3><ul class="list" id="sec"></ul></div>
    </div>
   </div>
  </section>
 </main>
+<dialog id="am-dlg"><form method="dialog" id="am-form"><h3>Aggiungi un amico</h3><p class="note">Scrivi nome e cognome del personaggio come nel gioco. Si aprirà GitHub con la richiesta già scritta: premi <b>Create</b> (o <b>Submit new issue</b>) e in circa un minuto l'amico comparirà qui. Il personaggio deve essere almeno di livello 10.</p><input id="am-nome" placeholder="Nome Cognome" autocomplete="off" aria-label="Nome del personaggio"><div class="btns"><button value="cancel" type="button" id="am-chiudi">Annulla</button><a class="btnlink" id="am-go" target="_blank" rel="noopener" href="#">Apri GitHub</a></div></form></dialog>
 <footer class="wrap" id="foot"></footer>
 
 <script>
@@ -606,14 +627,17 @@ function personaggio(){
 
 }
 const QC={Poor:'#9d9d9d',Common:'#ece6d6',Uncommon:'#5fd35f',Rare:'#4d9bff',Epic:'#b46cf2',Legendary:'#ff9b3d'};
-const ZTYPE={"The Barrens":["plains","#3a2a14","#7a5a28","#b8903d"],"Stonetalon Mountains":["peaks","#22202a","#4a4148","#7d6e6a"],"Ashenvale":["forest","#0f1a24","#1f3a40","#5a4a8a"],"Hillsbrad Foothills":["hills","#16241a","#2f5a32","#6a9a4a"],"Thousand Needles":["needles","#2a1810","#7a3e1e","#d07a3a"],"Desolace":["plains","#1d1a1e","#4a4048","#8a8078"],"Arathi Highlands":["hills","#1a2014","#3e4a26","#8a8a48"],"Alterac Mountains":["peaks","#1a2030","#4a5468","#c8d4e0"],"Stranglethorn Vale":["forest","#0c1a10","#1c4a24","#3c8a3a"],"Silverpine Forest":["forest","#10161a","#25333a","#4a5a5a"]};
-function zscene(n){const [t,a,b,c]=ZTYPE[n]||["peaks","#1a1624","#3a2f48","#6a5a7a"];seed=n.length*97;
- let mid='';if(t==='needles'){for(let i=0;i<15;i++){const x=rnd()*400,h=30+rnd()*58,w=8+rnd()*10;mid+=`<path d="M${x} 100 L${x+w*.3} ${100-h} L${x+w*.7} ${100-h+4} L${x+w} 100Z" fill="${b}"/>`}}
- else if(t==='forest'){for(let i=0;i<22;i++){const x=rnd()*410,h=26+rnd()*30;mid+=`<path d="M${x} 100 L${x+9} ${100-h} L${x+18} 100Z" fill="${i%3?b:c}" opacity="${i%3?1:.8}"/>`}}
- else if(t==='plains'){mid=`<path d="M0 78 Q100 66 200 76 T400 72 V100 H0Z" fill="${b}"/>`;for(let i=0;i<4;i++){const x=40+rnd()*330;mid+=`<path d="M${x} 74 v-16 m-14 4 q14 -12 28 0 q-14 -6 -28 0" stroke="${a}" stroke-width="3" fill="${a}"/>`}}
- else if(t==='hills'){mid=`<path d="M0 70 Q60 40 130 66 T260 58 T400 62 V100 H0Z" fill="${b}"/><path d="M0 84 Q90 62 190 80 T400 78 V100 H0Z" fill="${c}" opacity=".7"/>`}
- else{mid=`<path d="M0 90 L60 40 L100 66 L160 22 L230 70 L290 36 L360 72 L400 50 V100 H0Z" fill="${b}"/><path d="M160 22 L176 36 L168 40 L160 32 L150 38Z" fill="${c}"/>`}
- return `<svg viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="100" fill="${a}"/><circle cx="330" cy="26" r="12" fill="${c}" opacity=".35"/>${mid}</svg>`}
+const ZTYPE={"The Barrens":["plains","#f3b45a","#7a4a2a","#9a6a32","#c99a4a"],"Stonetalon Mountains":["peaks","#8aa0b8","#3e3a44","#5c5560","#8a7f7a"],"Ashenvale":["forest","#2a2350","#1a2a40","#22424a","#5b4a9a"],"Hillsbrad Foothills":["hills","#9fc4e0","#3f6a3a","#5d8f45","#8cbf5c"],"Thousand Needles":["needles","#f0a85a","#6a3220","#9a4a26","#d0773a"],"Desolace":["plains","#a8a0a8","#4a4048","#6a5f66","#8a8078"],"Arathi Highlands":["hills","#c8c8a0","#4a5a2a","#6a7a3a","#9aa060"],"Alterac Mountains":["peaks","#b8c8e0","#4a5468","#6a7488","#e8eef8"],"Stranglethorn Vale":["jungle","#7ac0a0","#0f3a1c","#1c5a2a","#3c8a3a"],"Silverpine Forest":["forest","#5a6a7a","#1a2226","#25333a","#4a5a5a"],"Dustwallow Marsh":["swamp","#7a8a7a","#1e2a22","#2e3e30","#5a6a4a"],"Swamp of Sorrows":["swamp","#6a7a8a","#16241e","#24382c","#4a6a5a"],"Badlands":["needles","#e0a070","#5a2a1a","#8a3e22","#b85a32"],"Tanaris":["desert","#f8d890","#b88a40","#d8a850","#f0c870"],"Feralas":["jungle","#6aa0a0","#0f2a24","#1a4a3a","#2f7a5a"],"Riverglades":["hills","#90c8d8","#2a5a4a","#3a7a5a","#6ab08a"],"The Hinterlands":["hills","#a0c8a0","#2a4a2a","#3a6a3a","#6a9a5a"]};
+function zscene(n){const [t,sky,a,b,c]=ZTYPE[n]||["peaks","#7a6a9a","#2a2438","#3a2f48","#6a5a7a"];seed=n.length*97+7;
+ const W=400,H=130;let far='',mid='',front='';
+ const ridge=(y,amp,col,k)=>{let d=`M0 ${H}`;for(let x=0;x<=W;x+=20){d+=` L${x} ${(y+Math.sin(x/37+k)*amp+Math.sin(x/13+k*2)*amp*.35).toFixed(1)}`}return `<path d="${d} L${W} ${H}Z" fill="${col}"/>`};
+ if(t==='needles'){far=ridge(92,6,a,1);for(let i=0;i<7;i++){const x=20+i*58+rnd()*20,w=22+rnd()*18,h=60+rnd()*40;mid+=`<path d="M${x} ${H} L${x+3} ${H-h} h${w} L${x+w+3} ${H}Z" fill="${b}"/><rect x="${x+2}" y="${H-h}" width="${w+2}" height="5" fill="${c}"/>`;if(i===2)mid+=`<path d="M${x+w} ${H-h+10} Q${x+w+30} ${H-h+24} ${x+w+58} ${H-h+6}" fill="none" stroke="#2a1810" stroke-width="2"/><path d="M${x+6} ${H-h} l8 -12 l8 12Z" fill="#3a2418"/>`}}
+ else if(t==='forest'||t==='jungle'){far=ridge(70,8,a,2);for(let i=0;i<26;i++){const x=rnd()*W,h=40+rnd()*50,w=14+rnd()*14,col=i%3?b:c;mid+=t==='forest'?`<path d="M${x} ${H} L${x+w/2} ${H-h} L${x+w} ${H}Z" fill="${col}"/>`:`<rect x="${x+w/2-1.5}" y="${H-h}" width="3" height="${h}" fill="${a}"/><ellipse cx="${x+w/2}" cy="${H-h}" rx="${w}" ry="${w*.6}" fill="${col}"/>`}front=ridge(122,3,a,4)}
+ else if(t==='hills'){far=ridge(70,10,a,1);mid=ridge(88,9,b,3);front=ridge(108,7,c,5)+`<rect x="300" y="78" width="16" height="22" fill="#3a2a22"/><path d="M296 78 l12 -10 l12 10Z" fill="#5a2a22"/><g stroke="#3a2a22" stroke-width="3"><line x1="308" y1="70" x2="290" y2="56"/><line x1="308" y1="70" x2="326" y2="56"/><line x1="308" y1="70" x2="290" y2="84"/><line x1="308" y1="70" x2="326" y2="84"/></g>`}
+ else if(t==='plains'||t==='desert'){far=`<path d="M40 ${H-40} h70 l6 -8 h40 l6 8 h20 V${H}H40Z" fill="${a}" opacity=".7"/>`+ridge(98,4,b,2);front=ridge(112,3,c,3);if(t==='plains')for(let i=0;i<4;i++){const x=60+i*90+rnd()*30,y=100+rnd()*6;mid+=`<rect x="${x-1.5}" y="${y-22}" width="3" height="22" fill="${a}"/><ellipse cx="${x}" cy="${y-24}" rx="18" ry="6" fill="${a}"/>`}}
+ else if(t==='swamp'){far=ridge(80,5,a,2);mid=`<rect y="100" width="${W}" height="30" fill="${b}"/>`;for(let i=0;i<6;i++){const x=30+i*65+rnd()*20;mid+=`<path d="M${x} 104 v-${30+rnd()*30} m0 12 l-10 -10 m10 4 l9 -12" stroke="${a}" stroke-width="3" fill="none"/>`;front+=`<ellipse cx="${x+20}" cy="112" rx="22" ry="2" fill="${c}" opacity=".35"/>`}}
+ else{far=`<path d="M0 ${H} L60 55 L100 80 L160 30 L220 78 L280 45 L350 80 L400 58 V${H}Z" fill="${a}"/><path d="M160 30 L176 46 L166 50 L160 42 L150 50Z M280 45 L292 58 L282 60Z" fill="${c}"/>`;mid=ridge(96,8,b,3)}
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="zs${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}" stop-opacity=".9"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#zs${seed})"/><circle cx="240" cy="28" r="12" fill="#fff" opacity=".35"/>${far}${mid}${front}</svg>`}
 
 const ZONE=[["Durotar",1,10,"H","Razor Hill"],["Mulgore",1,10,"H","Bloodhoof Village"],["Tirisfal Glades",1,10,"H","Brill"],["Zephras Isle",1,12,"C",""],["The Barrens",10,25,"H","The Crossroads, Camp Taurajo"],["Silverpine Forest",10,20,"H","The Sepulcher"],["Darkshore",10,20,"A",""],["Westfall",10,20,"A",""],["Loch Modan",10,20,"A",""],["Stonetalon Mountains",15,25,"C","Sun Rock Retreat"],["Redridge Mountains",15,25,"A",""],["Ashenvale",18,30,"C","Splintertree Post, Zoram'gar"],["Duskwood",18,30,"A",""],["Hillsbrad Foothills",20,30,"C","Tarren Mill"],["Wetlands",20,30,"A",""],["Thousand Needles",25,35,"C","Freewind Post"],["Alterac Mountains",30,40,"C","missioni da Tarren Mill"],["Arathi Highlands",30,40,"C","Hammerfall"],["Desolace",30,40,"C","Shadowprey Village"],["Stranglethorn Vale",30,45,"C","Grom'gol"],["Badlands",35,45,"C","Kargath"],["Swamp of Sorrows",35,45,"C","Stonard"],["Riverglades",35,45,"C","zona nuova"],["Dustwallow Marsh",35,45,"C","Brackenwall Village"],["The Hinterlands",40,50,"C","Revantusk Village"],["Feralas",40,50,"C","Camp Mojache"],["Tanaris",40,50,"C","Gadgetzan"],["Searing Gorge",45,50,"C",""],["Azshara",45,55,"C","Valormok"],["Blasted Lands",45,55,"C",""],["Felwood",48,55,"C","Bloodvenom Post"],["Un'Goro Crater",48,55,"C","Marshal's Refuge"],["Burning Steppes",50,58,"C","Flame Crest"],["Deadwind Pass",50,60,"C",""],["Western Plaguelands",51,58,"C",""],["Eastern Plaguelands",53,60,"C","Light's Hope Chapel"],["Silithus",55,60,"C","Cenarion Hold"],["Winterspring",55,60,"C","Everlook"],["Mount Hyjal",60,60,"C",""]];
 const ZNOTE={"The Barrens":"Ti resta qualche missione arancione: buona solo se sei di passaggio.","Stonetalon Mountains":"Sei alla fine della zona: chiudi le ultime missioni e vai avanti.","Ashenvale":"Tante missioni per l'Orda, ma su un server PvP gira molta Alleanza.","Hillsbrad Foothills":"Tarren Mill ha moltissime missioni e porta fino al 30.","Thousand Needles":"Da Freewind Post, perfetta dal 25 al 30 e oltre.","Desolace":"Zona tranquilla con tante missioni, dal 30.","Arathi Highlands":"Dal 30, da Hammerfall.","Alterac Mountains":"Dal 30, missioni da Tarren Mill.","Stranglethorn Vale":"Enorme e piena di missioni, ma molto PvP."};
@@ -699,13 +723,23 @@ function diario(){
  $('d-sum').innerHTML=order.filter(k=>k!=='Battleground'&&k!=='sconosciuta').map(k=>{const xp=g[k].reduce((s,q)=>s+(q.xp||0),0);return `<div class="dz"><b>${esc(k)}</b><span>${g[k].length} ${g[k].length===1?'missione':'missioni'}${xp?` · almeno ${nf(xp)} XP`:''}</span></div>`}).join('');
  $('diario').innerHTML=order.map(k=>`<h4 class="dzh">${esc(k)}</h4>`+g[k].sort((a,b)=>(a.livello||0)-(b.livello||0)).map(q=>{
   const lv=q.livello,cls=!lv?'':diff(lv,L);
-  const tags=[lv?`<span class="tag ${cls}">liv. ${esc(lv)}</span>`:'',q.gruppo?'<span class="tag hi">gruppo</span>':'',q.pvp?'<span class="tag sh">PvP</span>':''].join('');
-  if(!q.cosa)return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}${q.xp?`<span class="xp">${nf(q.xp)} XP</span>`:''}</span></summary><p class="note">Missione nuova nel diario: chiedi a Claude di aggiungerne i dettagli in italiano.</p></details>`;
+  const tags=[lv?`<span class="tag ${cls}">liv. ${esc(lv)}</span>`:'',q.gruppo?'<span class="tag hi">gruppo</span>':'',q.pvp?'<span class="tag sh">PvP</span>':'',haUpgrade(q.id)?'<span class="tag ok">upgrade</span>':''].join('');
+  if(!q.cosa)return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}${q.xp?`<span class="xp">${nf(q.xp)} XP</span>`:''}</span></summary><p class="note">Missione nuova nel diario: chiedi a Claude di aggiungerne i dettagli in italiano.</p>${premiHtml(q.id)}</details>`;
   const c=q.consegna||[];const rew=[q.xp?`<b>${nf(q.xp)} XP</b>`:'',...(q.rep||[]).map(r=>`${esc(r.replace(/^(\d+) /,'+$1 reputazione con '))}`)].filter(Boolean).join(' · ');
   return `<details class="qd"><summary><span class="qn">${esc(q.nome)}</span><span class="qt">${tags}${q.xp?`<span class="xp">${nf(q.xp)} XP</span>`:''}</span></summary>
   <dl><dt>Cosa fare</dt><dd>${esc(q.cosa)}</dd><dt>Dove</dt><dd>${esc(q.dove)}</dd><dt>Consegna</dt><dd>${esc(c[0]||'')}${c[1]?`, ${esc(c[1])}`:''}${c[2]?` <span class="co">${esc(c[2][0])}, ${esc(c[2][1])}</span>`:''}</dd>
-  <dt>Ricompensa</dt><dd>${rew||'non indicata'}${q.oggetti&&q.oggetti.length?`<br>${q.scelta?'A scelta: ':'Oggetti: '}${q.oggetti.map(esc).join(', ')}`:''}</dd>${q.storia?`<dt>Storia</dt><dd class="note">${esc(q.storia)}</dd>`:''}</dl></details>`}).join('')).join('')||'<p class="note">Nessuna missione nel diario.</p>';
+  <dt>Ricompensa</dt><dd>${rew||'non indicata'}${premiHtml(q.id)||(q.oggetti&&q.oggetti.length?`<br>${q.scelta?'A scelta: ':'Oggetti: '}${q.oggetti.map(esc).join(', ')}`:'')}</dd>${q.storia?`<dt>Storia</dt><dd class="note">${esc(q.storia)}</dd>`:''}</dl></details>`}).join('')).join('')||'<p class="note">Nessuna missione nel diario.</p>';
 }
+
+let OGG={},AMICI=[],ASTA=null;
+const QCOL={Poor:'#9d9d9d',Common:'#ece6d6',Uncommon:'#1eff00',Rare:'#3b8cff',Epic:'#b46cf2',Legendary:'#ff8000'};
+function premi(id){const ix=IDX.find(m=>m.id===id);if(!ix)return [];const eq=(D&&D.equip)||[];
+ return [...ix.sc.map(i=>[i,true]),...ix.fi.map(i=>[i,false])].map(([i,sc])=>{const o=OGG[i];if(!o)return null;
+  const cur=eq.filter(e=>(o.slot||[]).includes(e.tipo));const base=(o.slot||[]).length?Math.min(...(o.slot||[]).map(sl=>{const e=eq.find(x=>x.tipo===sl);return e&&e.punteggio!=null?e.punteggio:0})):null;
+  const delta=o.usabile&&base!=null&&o.punteggio!=null?Math.round((o.punteggio-base)*10)/10:null;return {...o,id:i,scelta:sc,delta}}).filter(Boolean)}
+function premiHtml(id){const ps=premi(id);if(!ps.length)return '';
+ return `<ul class="premi">${ps.map(o=>`<li>${okUrl(o.icona)?`<img src="${esc(o.icona)}" alt="">`:'<span class="pi"></span>'}<div><span style="color:${QCOL[o.qualita]||'#ece6d6'}">${esc(o.nome)}</span>${o.scelta?' <small class="note">a scelta</small>':''}<small class="note" style="display:block">${esc(o.statistiche||'')}</small></div>${!o.usabile?'<span class="tag">non per te</span>':o.delta>0?`<span class="tag ok">upgrade +${String(o.delta).replace('.',',')}</span>`:o.delta!=null?'<span class="tag">non migliora</span>':''}</li>`).join('')}</ul>`}
+const haUpgrade=id=>premi(id).some(o=>o.usabile&&o.delta>0);
 
 const ZC={15:"Dustwallow Marsh",331:"Ashenvale",40:"Westfall",33:"Stranglethorn Vale",1497:"Undercity",1637:"Orgrimmar",130:"Silverpine Forest",267:"Hillsbrad Foothills",36:"Alterac Mountains",45:"Arathi Highlands",3:"Badlands",8:"Swamp of Sorrows",1638:"Thunder Bluff",17:"The Barrens",406:"Stonetalon Mountains",400:"Thousand Needles",405:"Desolace",440:"Tanaris",47:"The Hinterlands",357:"Feralas",10:"Duskwood",215:"Mulgore",14:"Durotar",16591:"Riverglades",16651:"Desolace (nuova area)"};
 const FAC={81:"Thunder Bluff",76:"Orgrimmar",68:"Undercity",530:"Darkspear Trolls",470:"Ratchet",21:"Booty Bay",87:"Bloodsail Buccaneers",369:"Gadgetzan",67:"Orda",92:"Gelkis Clan",93:"Magram Clan",529:"Argent Dawn",889:"Warsong Outriders"};
@@ -722,7 +756,7 @@ function scheda(id){
  qSel=id;const m=IDX.find(x=>x.id===id),L=D.profilo.livello,det=QIT[id],c=qCache[id];if(!m)return;
  const cls=diff(m.l,L);
  const fatti=`<div class="qf"><div><small>Livello</small><b>${m.l}</b></div><div><small>Richiesto</small><b>${m.r}</b></div><div><small>Esperienza</small><b>${m.x?nf(m.x):'–'}</b></div><div><small>Zona</small><b>${esc(m.z)}</b></div></div>
- ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:''}`;
+ ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}`;
  let corpo='';
  if(det){const k=det.consegna||[];corpo=`<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(det.cosa)}</dd><dt>Dove</dt><dd>${esc(det.dove)}</dd><dt>Consegna</dt><dd>${esc(k[0]||'')}${k[1]?`, ${esc(k[1])}`:''}${k[2]?` <span class="co">${k[2][0]}, ${k[2][1]}</span>`:''}</dd>${det.oggetti&&det.oggetti.length?`<dt>Oggetti</dt><dd>${det.scelta?'A scelta: ':''}${det.oggetti.map(esc).join(', ')}</dd>`:''}${det.storia?`<dt>Storia</dt><dd class="note">${esc(det.storia)}</dd>`:''}</dl><p class="note">Dettagli verificati su Wowhead.</p>`}
  else if(c){corpo=renderAI(c)}
@@ -842,17 +876,49 @@ function immagini(){
 }
 
 $('tr-f').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;TRN=+b.dataset.n;try{localStorage.setItem('jonny-trn',TRN)}catch(x){}trainer()});
+const REPO='https://github.com/Marcog1t/wow-forever/issues/new';
+const issue=t=>`${REPO}?title=${encodeURIComponent(t)}&body=${encodeURIComponent('Richiesta inviata da Jonny Companion.')}`;
+const cumXP=l=>{let t=0;for(let i=1;i<l;i++)t+=XP[i]||0;return t};
+function amici(){
+ const io={nome:D.profilo.nome,livello:D.profilo.livello,esperienza:D.profilo.esperienza,classe:'Warlock',avatar:okUrl(ICO.personaggio&&ICO.personaggio.avatar),io:true};
+ const tutti=[io,...AMICI.filter(a=>!a.errore)].map(a=>({...a,tot:cumXP(a.livello)+(a.esperienza||0)})).sort((a,b)=>b.tot-a.tot),T=cumXP(60);
+ const err=AMICI.filter(a=>a.errore);
+ $('amici').innerHTML=tutti.map((a,i)=>`<li class="${a.io?'io':''}"><b class="pos">${i+1}</b>${okUrl(a.avatar)?`<img src="${esc(a.avatar)}" alt="">`:'<span class="pi"></span>'}<div><span class="an">${esc(a.nome)}</span><small class="note"> ${esc(a.classe||'')} · livello ${a.livello}</small><div class="bar"><i style="width:${(a.tot/T*100).toFixed(1)}%"></i></div></div>${a.io?'':`<a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener" aria-label="Rimuovi ${esc(a.nome)}">×</a>`}</li>`).join('')+err.map(a=>`<li><b class="pos">–</b><span class="pi"></span><div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.errore)}</small></div><a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener">×</a></li>`).join('')+(AMICI.length?'':'<li class="note">Aggiungi i tuoi amici per confrontare i livelli. La barra mostra la strada fatta verso il 60.</li>');
+}
+function sessioni(){
+ const R=(D.registro||[]).map(r=>({...r,t:new Date(r.aggiornato),tot:cumXP(r.livello)+r.esperienza})).filter(r=>!isNaN(r.t)).sort((a,b)=>a.t-b.t);
+ const s=[];for(let i=1;i<R.length;i++){const g=R[i].tot-R[i-1].tot;if(g>0)s.push({...R[i],guad:g,lv:R[i].livello_decimale-R[i-1].livello_decimale})}
+ const T=cumXP(60),last=R[R.length-1];
+ let stima='';if(R.length>1){const giorni=(last.t-R[0].t)/864e5;const perG=(last.tot-R[0].tot)/Math.max(giorni,1);if(perG>0){const g=Math.ceil((T-last.tot)/perG);const d=new Date(Date.now()+g*864e5);stima=` Al ritmo di ${nf(Math.round(perG))} XP al giorno arriveresti al 60 verso ${d.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}.`}}
+ $('ses-l').textContent=s.length?`${s.length} ${s.length===1?'sessione registrata':'sessioni registrate'} dal ${R[0].t.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}.${stima}`:'Le sessioni compaiono qui dopo i prossimi aggiornamenti: ogni volta che esci dal gioco ne viene registrata una.';
+ $('ses-list').innerHTML=s.slice(-6).reverse().map(x=>`<li><div class="row"><span>${x.t.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})} · ${x.t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}</span><span class="r">+${nf(x.guad)} XP · livello ${String(x.livello_decimale.toFixed(1)).replace('.',',')}</span></div></li>`).join('');
+ const svg=$('ses-svg');const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||R.length<2){svg.innerHTML='';$('ses-fig').style.display=R.length<2?'none':'';return}
+  const x0=R[0].t,x1=last.t,ml=34,mr=12,mt=12,mb=26,lo=Math.floor(R[0].livello_decimale),hi=Math.ceil(last.livello_decimale+.01);
+  const X=t=>ml+(t-x0)/Math.max(1,x1-x0)*(W-ml-mr),Y=v=>mt+(1-(v-lo)/Math.max(1,hi-lo))*(H-mt-mb);
+  const pts=R.map(r=>`${X(r.t).toFixed(1)},${Y(r.livello_decimale).toFixed(1)}`).join(' ');
+  let g='';for(let v=lo;v<=hi;v++)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c2438"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#a69db3">${v}</text>`;
+  svg.innerHTML=g+`<polygon points="${ml},${H-mb} ${pts} ${X(last.t)},${H-mb}" fill="#7bd75a22"/><polyline points="${pts}" fill="none" stroke="#7bd75a" stroke-width="2.5"/>`+R.map(r=>`<circle cx="${X(r.t)}" cy="${Y(r.livello_decimale)}" r="3.5" fill="#7bd75a"/>`).join('')};
+ draw();if(!window.__ro){window.__ro=new ResizeObserver(draw);window.__ro.observe(svg)}
+}
+function asta(){const el=$('asta');if(!el)return;if(!ASTA||!ASTA.prezzi){el.innerHTML='<p class="note">I prezzi dell\'asta non sono disponibili: Blizzard non li fornisce per WoW Forever, oppure non sono ancora stati scaricati.</p>';return}
+ const m=c=>{c=Math.round(c);const g=Math.floor(c/1e4),a=Math.floor(c%1e4/100),r=c%100;return [g?g+'o':'',a?a+'a':'',(!g&&!a)||r?r+'r':''].filter(Boolean).join(' ')};
+ el.innerHTML=`<table><thead><tr><th>Oggetto</th><th style="text-align:right">Minimo</th><th style="text-align:right">Mediana</th></tr></thead><tbody>${Object.entries(ASTA.prezzi).sort((a,b)=>b[1].mediana-a[1].mediana).map(([n,v])=>`<tr><td>${esc(n)}</td><td class="n">${m(v.minimo)}</td><td class="n">${m(v.mediana)}</td></tr>`).join('')}</tbody></table><p class="note">Prezzo per unità. o = oro, a = argento, r = rame.</p>`}
+$('am-add').addEventListener('click',()=>{$('am-nome').value='';$('am-go').href='#';$('am-dlg').showModal()});
+$('am-chiudi').addEventListener('click',()=>$('am-dlg').close());
+$('am-nome').addEventListener('input',e=>{const n=e.target.value.trim().replace(/\s+/g,' ');$('am-go').href=n?issue('Amico: '+n):'#'});
+$('am-go').addEventListener('click',e=>{if($('am-go').getAttribute('href')==='#'){e.preventDefault();$('am-nome').focus()}else setTimeout(()=>$('am-dlg').close(),300)});
+
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  if(!localStorage.getItem('jonny-talenti')){TC.level=p.livello;TC.order=IV.slice(0,Math.max(0,p.livello-9))}
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- immagini();personaggio();zone();trainer();dungeons();talenti();grimorio();professioni();
+ immagini();personaggio();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('icone.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,q,ix,nm,ic])=>{D=j;QIT=q;NEM=nm;ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix)parseIdx(ix);render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
+Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('icone.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('oggetti.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('amici-dati.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('asta.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,q,ix,nm,ic,og,am,as])=>{OGG=og||{};AMICI=Array.isArray(am)?am:[];ASTA=as;D=j;QIT=q;NEM=nm;ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix)parseIdx(ix);render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
 }
 </script>
 </body>
