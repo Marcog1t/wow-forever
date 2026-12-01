@@ -38,6 +38,7 @@ def salva(nome, dati):
 
 
 MAX_OGGETTI = 400  # oggetti nuovi per giro
+MAX_MISSIONI = 300  # missioni di cui chiedere le ricompense per giro
 
 
 def xp_missione(L):
@@ -97,6 +98,24 @@ def oggetti(tok):
         it = (m.get('rewards') or {}).get('items') or {}
         mappa[qid] = {'scelta': [(i.get('item') or {}).get('id') for i in it.get('choice_of', [])],
                       'fissi': [(i.get('item') or {}).get('id') for i in it.get('items', [])]}
+    # ricompense delle missioni vicine al livello di ogni personaggio che l'indice non ha
+    vicine = []
+    for r in righe:
+        p = r.split('|')
+        e = stima_livello(p, zone)
+        if e is not None and any(L - 2 <= e <= L + 5 for L in livelli):
+            q = int(p[0])
+            if q not in premi and str(q) not in mappa:
+                vicine.append(q)
+    for q in vicine[:MAX_MISSIONI]:
+        m = get(f'{API}/data/wow/quest/{q}?namespace=static-forever-eu&locale={A.LOCALE}', tok)
+        if '_errore' in m:
+            mappa[str(q)] = {'scelta': [], 'fissi': []}
+            continue
+        it = (m.get('rewards') or {}).get('items') or {}
+        mappa[str(q)] = {'scelta': [(i.get('item') or {}).get('id') for i in it.get('choice_of', [])],
+                         'fissi': [(i.get('item') or {}).get('id') for i in it.get('items', [])]}
+    print(f'Ricompense chieste a Blizzard per {min(len(vicine), MAX_MISSIONI)} missioni vicine al livello.')
     for qid, v in mappa.items():
         premi[int(qid)] = [i for i in v['scelta'] + v['fissi'] if i]
     servono = {i for q in app.get('diario', []) for i in premi.get(q.get('id'), [])}
