@@ -286,13 +286,36 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .nem-k button{min-width:44px;padding:4px 10px}
 .nform{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .nform input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);flex:1 1 9em}
+.path{display:block;margin:30px 0 6px}
+.jt{position:relative;height:16px;border-radius:8px;background:#251e30}
+.jt>i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#4fa83a,#9cff6b);box-shadow:0 0 12px #7bd75a66}
+.jm{position:absolute;top:-4px;width:2px;height:24px;margin-left:-1px;background:#5a4a6a}
+.jm.ok{background:var(--fel)}
+.jy{position:absolute;bottom:22px;transform:translateX(-50%);font-family:Cinzel,serif;font-size:13px;color:#120f18;background:var(--fel);border-radius:6px;padding:0 6px;white-space:nowrap}
+.segl{position:relative;display:block;height:40px;margin-bottom:4px}
+.jl{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--dim);text-align:center;white-space:nowrap;line-height:1.2}
+.jl b{display:block;font-family:Cinzel,serif;font-size:14px;color:var(--ink)}
+.jl.ok b{color:var(--fel)}
+.jl:last-child{transform:translateX(-100%);text-align:right}
+@media(max-width:520px){.jl{font-size:0}.jl b{font-size:13px}}
+.av{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--fel);object-fit:cover;box-shadow:0 0 14px #7bd75a55}
+.tal-b img,.spell .si img{width:100%;height:100%;display:block;border-radius:7px;object-fit:cover}
+.tal-b.lock img{filter:grayscale(1) brightness(.45)}
+.spell.fut .si img{filter:grayscale(.7)}
+.slot .ic img{width:40px;height:40px;border-radius:6px;display:block}
+.hero-pg{position:absolute;left:77.5%;bottom:-2%;height:118%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 0 24px #7bd75a55)}
+@media(prefers-reduced-motion:no-preference){.hero-pg{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translate(-50%,-6px)}}}
+.hero.con-pg .sigil{position:absolute;right:auto;left:clamp(18px,4vw,40px);top:auto;bottom:18px;width:118px;margin:0}
+.hero.con-pg .sigil-n b{font-size:40px}.hero.con-pg .sigil-n small{font-size:12px}
+.hero.con-pg .hero-in{grid-template-columns:minmax(0,58%);padding-bottom:150px}
+@media(max-width:640px){.hero-pg{left:auto;right:-14%;transform:none;height:100%;opacity:.55}@keyframes float{50%{transform:translateY(-6px)}}.hero.con-pg .hero-in{grid-template-columns:minmax(0,1fr);padding-bottom:140px}.hero.con-pg .hero-name,.hero.con-pg .hero-sub{padding-right:0}.hero.con-pg .sigil{width:100px;bottom:16px}}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap top">
   <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1a1622" stroke="#7bd75a" stroke-width="2"/><path d="M24 7 34 37 8 18h32L14 37Z" fill="none" stroke="#7bd75a" stroke-width="1.8" stroke-linejoin="round"/></svg>
-  <div><h1 id="nome">Jonny Maledetto</h1><small id="sub">Troll Warlock · WoW Forever EU</small></div>
+  <img class="av" id="av" alt="" hidden><div><h1 id="nome">Jonny Maledetto</h1><small id="sub">Troll Warlock · WoW Forever EU</small></div>
   <div class="lv"><b id="lvl">–</b><small>livello</small></div>
  </div>
 </header>
@@ -310,6 +333,7 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
  <section class="view" id="v-personaggio">
   <div class="hero">
    <svg class="scene" id="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+   <img class="hero-pg" id="hero-pg" alt="" hidden>
    <div class="hero-in">
     <div class="hero-txt">
      <h2 class="hero-name" id="h-name">Jonny Maledetto</h2>
@@ -321,7 +345,7 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
     <div class="sigil"><svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg><div class="sigil-n"><b id="h-lv">26</b><small id="h-pc"></small></div></div>
    </div>
   </div>
-  <div class="card journey"><h3 id="j-title">Verso il 30</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
+  <div class="card journey"><h3 id="j-title">Verso il 60</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
   <div class="grid2">
    <div class="card"><h3>Equipaggiamento</h3><p class="note" id="eq-note"></p><div class="doll" id="equip"></div></div>
    <div>
@@ -469,7 +493,10 @@ const TD=[
 const T=TD.map(a=>({id:a[0],en:a[1],it:a[2],tree:a[3],row:a[4],col:a[5],max:a[6],pre:a[7],g:a[8],d:a[9]}));
 const TB=Object.fromEntries(T.map(t=>[t.id,t])),BYEN=Object.fromEntries(T.map(t=>[t.en,t]));
 const GL={drop:'<path d="M24 9c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20Z"/>',eye:'<path d="M8 24c5-8 11-11 16-11s11 3 16 11c-5 8-11 11-16 11S13 32 8 24Z"/><circle cx="24" cy="24" r="5" fill="#0d0b12"/>',skull:'<path d="M24 9c-8 0-13 6-13 13 0 5 3 8 5 9v6h16v-6c2-1 5-4 5-9 0-7-5-13-13-13Z"/><circle cx="19" cy="23" r="3.5" fill="#0d0b12"/><circle cx="29" cy="23" r="3.5" fill="#0d0b12"/>',hand:'<path d="M16 38V20a3 3 0 0 1 6 0v-6a3 3 0 0 1 6 0v6a3 3 0 0 1 6 0v10c0 5-4 8-9 8Z"/>',gem:'<path d="M24 8 36 20 24 40 12 20Z"/><path d="M12 20h24M24 8v32" stroke="#0d0b12" stroke-width="1.5" fill="none"/>',spiral:'<path d="M24 24m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0a15 15 0 0 1-15 15" fill="none" stroke-width="3.2"/>',rune:'<path d="M24 7 37 37H11Z" fill="none" stroke-width="3.2"/><circle cx="24" cy="27" r="4"/>',bolt:'<path d="M27 6 13 27h10l-3 15 15-22H25Z"/>',moon:'<path d="M30 9a15 15 0 1 0 9 22A13 13 0 0 1 30 9Z"/>',shield:'<path d="M24 7 37 12v10c0 9-6 15-13 19-7-4-13-10-13-19V12Z"/>',horn:'<path d="M10 12c4 2 7 6 8 12 2-3 4-4 6-4s4 1 6 4c1-6 4-10 8-12-1 8-3 16-9 21h-10C13 28 11 20 10 12Z"/>',flame:'<path d="M24 6c2 7 11 11 11 21a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6-2-7 0-12 2-17Z"/>',star:'<path d="m24 6 4 13h13l-11 8 4 14-10-8-10 8 4-14-11-8h13Z"/>',chain:'<rect x="9" y="17" width="18" height="12" rx="6" fill="none" stroke-width="3.2"/><rect x="21" y="19" width="18" height="12" rx="6" fill="none" stroke-width="3.2"/>'};
-const icon=t=>{const c=TREES[t.tree][2];return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${t.id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="#0d0b12"/></radialGradient></defs><rect width="48" height="48" fill="url(#g${t.id})"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[t.g]}</g></svg>`};
+let ICO={personaggio:{},oggetti:{},magie:{}};
+const okUrl=u=>typeof u==='string'&&/^https:\/\/render\.worldofwarcraft\.com\//.test(u)?u:null;
+const ico=n=>okUrl(ICO.magie&&ICO.magie[n]);
+const icon=t=>{const u=ico(t.en);if(u)return `<img src="${esc(u)}" alt="" loading="lazy">`;const c=TREES[t.tree][2];return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${t.id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="#0d0b12"/></radialGradient></defs><rect width="48" height="48" fill="url(#g${t.id})"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[t.g]}</g></svg>`};
 const fmt=(d,r,max)=>d.replace(/\{([\d.]+)\}/g,(m,v)=>{const x=parseFloat(v)*r/max;return `<b>${String(Math.round(x*10)/10).replace('.',',')}</b>`});
 const IV=[[4,"sup"],[5,"ico"],[1,"grr"],[2,"iba"],[1,"grr"],[2,"ilt"],[2,"nf"],[3,"pan"],[1,"sl"],[5,"de"],[2,"dag"],[3,"fv"],[1,"ds"],[4,"mal"],[5,"sm"],[1,"wr"],[1,"mal"],[3,"ss"],[3,"idr"],[2,"fc"]].flatMap(([n,id])=>Array(n).fill(id));
 
@@ -557,21 +584,18 @@ function personaggio(){
  const p=D.profilo,L=p.livello;
  drawScene();ring(p.percentuale);
  $('h-name').textContent=p.nome;$('h-lv').textContent=L;$('h-pc').textContent=String(p.percentuale).replace('.',',')+'%';
- const T=L>=60?60:Math.floor(L/10)*10+10;const segs=[];for(let l=L;l<T;l++){const need=XP[l]||1;const has=l===L?p.esperienza:0;segs.push([l,has/need]);}
- const tot=segs.reduce((s,[l])=>s+(XP[l]||0),0),fatto=p.esperienza,manca=tot-fatto;
- $('j-title').textContent=L<60?`Verso il ${T}`:'Livello massimo';
- $('p-title').textContent=L<60?`${nf(manca)} XP al livello ${T}`:`Livello ${L}`;
- $('p-lead').textContent=L<60?`Dal ${L} al ${T} hai fatto il ${Math.round(fatto/tot*100)}% della strada.`:'';
- $('chips').innerHTML=[["Salute",p.salute,"#e0564b"],["Mana",p.mana,"#4d8fe8"],["Missioni",p.missioni_completate,"#c9a45a"]].map(([k,v,c])=>`<span class="chip"><i style="background:${c}"></i>${k} <b>${nf(v)}</b></span>`).join('');
- $('path').style.gridTemplateColumns=`repeat(${Math.max(segs.length,1)},minmax(0,1fr))`;
- $('pathl').style.gridTemplateColumns=$('path').style.gridTemplateColumns;
- $('path').innerHTML=segs.map(([l,f])=>`<div class="seg" title="Livello ${l}"><i style="width:${(f*100).toFixed(1)}%"></i></div>`).join('');
- $('pathl').innerHTML=segs.map(([l],i)=>`<span>${l}${i===segs.length-1?' → '+T:''}</span>`).join('');
- $('figs').innerHTML=[[nf(p.esperienza),`XP su ${nf(p.xp_livello)}`],[nf(XP[L]-p.esperienza||0),`XP al ${L+1}`],[p.missioni_completate,'missioni completate'],[p.missioni_in_corso,'missioni nel diario']].map(([v,l])=>`<div class="fg"><div class="big">${esc(v)}</div><small>${esc(l)}</small></div>`).join('');
+ const cum=l=>{let t=0;for(let i=1;i<l;i++)t+=XP[i]||0;return t};const TOT=cum(60),fatto=Math.min(TOT,cum(L)+p.esperienza),manca=TOT-fatto,pc=fatto/TOT*100;
+ $('j-title').textContent=L<60?'Verso il 60':'Livello massimo raggiunto';
+ $('p-title').textContent=L<60?`${nf(manca)} XP al livello 60`:`Livello ${L}`;
+ $('p-lead').textContent=L<60?`Hai fatto il ${String(pc.toFixed(1)).replace('.',',')}% della strada verso il 60. Il livello ${L+1} arriva tra ${nf((XP[L]||0)-p.esperienza)} XP.`:'';
+ const MS=[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Felsteed'],[50,'Inferno'],[60,'Dreadsteed']];
+ $('path').innerHTML=`<div class="jt"><i style="width:${pc.toFixed(2)}%"></i>${MS.map(([l,n])=>`<span class="jm ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"></span>`).join('')}<b class="jy" style="left:${pc.toFixed(2)}%">${L}</b></div>`;
+ $('pathl').innerHTML=MS.map(([l,n])=>`<span class="jl ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"><b>${l}</b>${n}</span>`).join('');
+ $('figs').innerHTML=[[nf(p.esperienza),`XP su ${nf(p.xp_livello)} del livello ${L}`],[nf(manca),'XP al 60'],[p.missioni_completate,'missioni completate'],[p.missioni_in_corso,'missioni nel diario']].map(([v,l])=>`<div class="fg"><div class="big">${esc(v)}</div><small>${esc(l)}</small></div>`).join('');
  const by=Object.fromEntries(D.equip.map(e=>[e.slot,e]));const vuoti=SLOTS.filter(([k])=>!by[k]&&k!=='Off Hand').length;
  $('eq-note').textContent=vuoti?`${vuoti} slot vuoti: qualunque pezzo con Intelletto o Stamina è già un miglioramento.`:'Tutti gli slot sono occupati.';
  $('equip').innerHTML=SLOTS.map(([k,lab])=>{const e=by[k];if(!e)return `<div class="slot empty"><span class="ic">${slotIcon(k)}</span><div><span class="sl">${lab}</span><span class="nm">vuoto</span></div></div>`;
-  const q=QC[e.qualita]||'#9d9d9d';return `<div class="slot ${e.consiglio&&/debole|inutil|servono poco/i.test(e.consiglio)?'weak':''}" style="--q:${q}"><span class="ic">${slotIcon(k)}</span><div><span class="sl">${lab}${e.dps?` · ${esc(Number(e.dps).toFixed(1).replace('.',','))} DPS`:''}</span><span class="nm" style="color:${q}">${esc(e.oggetto)}</span><span class="st">${esc(e.statistiche)}</span>${e.consiglio?`<span class="adv">${esc(e.consiglio)}</span>`:''}</div></div>`}).join('');
+  const q=QC[e.qualita]||'#9d9d9d';return `<div class="slot ${e.consiglio&&/debole|inutil|servono poco/i.test(e.consiglio)?'weak':''}" style="--q:${q}"><span class="ic">${okUrl(ICO.oggetti[e.id])?`<img src="${esc(ICO.oggetti[e.id])}" alt="">`:slotIcon(k)}</span><div><span class="sl">${lab}${e.dps?` · ${esc(Number(e.dps).toFixed(1).replace('.',','))} DPS`:''}</span><span class="nm" style="color:${q}">${esc(e.oggetto)}</span><span class="st">${esc(e.statistiche)}</span>${e.consiglio?`<span class="adv">${esc(e.consiglio)}</span>`:''}</div></div>`}).join('');
  $('stats').innerHTML=[["Salute",p.salute],["Mana",p.mana],["Intelletto",p.intelletto],["Stamina",p.stamina],["Spirito",p.spirito],["Spell power",p.spell_power],["Critico",String(p.critico_magie).replace('.',',')+'%'],["Armatura",p.armatura]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
  const ord={Exalted:0,Revered:1,Honored:2,Friendly:3,Neutral:4};
  $('reps').innerHTML=[...D.reputazioni].sort((a,b)=>(ord[a.stato]??9)-(ord[b.stato]??9)||b.valore/b.massimo-a.valore/a.massimo).map(r=>{const s=STAND[r.stato]||[r.stato,'#888'];return `<li><div class="row"><span>${esc(r.fazione)}</span><span class="r"><b style="color:${s[1]}">${esc(s[0])}</b> · ${nf(r.valore)}/${nf(r.massimo)}</span></div><div class="bar"><i style="width:${Math.min(100,r.valore/r.massimo*100).toFixed(1)}%;background:${s[1]}"></i></div></li>`}).join('');
@@ -644,7 +668,7 @@ function buildBook(){const m={};
  for(const[n,d]of RAC)out.push({n,s:'R',d,r:[[1,1]]});
  return out}
 const glyphFor=n=>/Bolt/.test(n)?'bolt':/Fire|Immolate|Searing|Incinerate|Conflagrate|Inferno|burn/.test(n)?'flame':/Curse|Bane/.test(n)?'rune':/Drain|Tap|Siphon|Funnel|Regeneration/.test(n)?'drop':/Fear|Howl|Coil|Corruption|Wrack/.test(n)?'skull':/Summon|Ritual|Portal|Subjugate|Banish|Sacrifice|Domination/.test(n)?'star':/Create/.test(n)?'gem':/Skin|Armor|Ward/.test(n)?'shield':/Eye|Detect|Sense/.test(n)?'eye':/Link/.test(n)?'chain':/Berserk|Beast/.test(n)?'horn':'spiral';
-const sicon=(n,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0d0b12"/><rect width="48" height="48" fill="${c}" opacity=".18"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[glyphFor(n)]}</g></svg>`;
+const sicon=(n,c)=>ico(n)?`<img src="${esc(ico(n))}" alt="" loading="lazy">`:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0d0b12"/><rect width="48" height="48" fill="${c}" opacity=".18"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[glyphFor(n)]}</g></svg>`;
 let BOOK=null,bkF='tutte',bkS='tutte',bkQ='';
 function grimorio(){
  if(!BOOK)BOOK=buildBook();const L=D.profilo.livello,r=ranksOf(TC.order);
@@ -802,17 +826,23 @@ $('q-det').addEventListener('click',e=>{if(e.target.id==='q-ai')chiediAI()});
 $('nem').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k.toLowerCase();const v=nemLoc[k]||(nemLoc[k]={nome:b.dataset.k,extra:0});v.extra=(v.extra||0)+1;v.data=new Date().toISOString().slice(0,10);saveNem();nemici()});
 $('nform').addEventListener('submit',e=>{e.preventDefault();const n=$('n-nome').value.trim();if(!n)return;const k=n.toLowerCase();const v=nemLoc[k]||(nemLoc[k]={nome:n,extra:0});v.extra=(v.extra||0)+1;v.zona=$('n-zona').value.trim()||v.zona;v.data=new Date().toISOString().slice(0,10);saveNem();$('n-nome').value='';$('n-zona').value='';nemici()});
 
+function immagini(){
+ const pg=okUrl(ICO.personaggio&&ICO.personaggio['main-raw']),av=okUrl(ICO.personaggio&&ICO.personaggio.avatar);
+ if(pg){const i=$('hero-pg');i.src=pg;i.hidden=false;document.querySelector('.hero').classList.add('con-pg')}
+ if(av){const a=$('av');a.src=av;a.hidden=false;document.querySelector('.top>svg').style.display='none'}
+}
+
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  if(!localStorage.getItem('jonny-talenti')){TC.level=p.livello;TC.order=IV.slice(0,Math.max(0,p.livello-9))}
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- personaggio();zone();trainer();dungeons();talenti();grimorio();professioni();
+ immagini();personaggio();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,q,ix,nm])=>{D=j;QIT=q;NEM=nm;if(ix)parseIdx(ix);render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
+Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('icone.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,q,ix,nm,ic])=>{D=j;QIT=q;NEM=nm;ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix)parseIdx(ix);render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
 }
 </script>
 </body>

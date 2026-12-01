@@ -84,7 +84,7 @@ def main():
         'critico_magie': round((stats.get('spell_crit') or {}).get('value', 0), 1), 'armatura': eff('armor'),
     }
 
-    equip = [{'slot': it['slot']['name'], 'oggetto': it['name'], 'qualita': it['quality']['name'],
+    equip = [{'id': it['item']['id'], 'slot': it['slot']['name'], 'oggetto': it['name'], 'qualita': it['quality']['name'],
               'statistiche': ', '.join(s['display']['display_string'] for s in it.get('stats', [])),
               'dps': it.get('weapon', {}).get('dps', {}).get('value'), 'consiglio': CONSIGLI.get(it['slot']['name'], '')}
              for it in (r['equip'] or {}).get('equipped_items', [])]

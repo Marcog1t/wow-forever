@@ -76,13 +76,17 @@ def main():
     trovate, errori = 0, set()
     for nome in mancanti:
         for ns in STATICI:
-            s = get(f'{API}/data/wow/search/spell?' + urllib.parse.urlencode(
-                {'namespace': ns, 'name.en_GB': nome, 'orderby': 'id', '_pageSize': 20}), tok)
-            if '_errore' in s:
-                errori.add(f'{ns}: {s["_errore"]}')
-                continue
-            ris = [r['data'] for r in s.get('results', [])
-                   if (r['data'].get('name') or {}).get('en_GB', '').lower() == nome.lower()]
+            ris = []
+            for loc in ('en_GB', 'en_US'):
+                s = get(f'{API}/data/wow/search/spell?' + urllib.parse.urlencode(
+                    {'namespace': ns, f'name.{loc}': nome, 'orderby': 'id', '_pageSize': 50}), tok)
+                if '_errore' in s:
+                    errori.add(f'{ns}: {s["_errore"]}')
+                    continue
+                ris = [r['data'] for r in s.get('results', [])
+                       if any((v or '').lower() == nome.lower() for v in (r['data'].get('name') or {}).values())]
+                if ris:
+                    break
             url = None
             for d in ris:
                 url = icona(get(f'{API}/data/wow/media/spell/{d["id"]}?namespace={ns}', tok))
