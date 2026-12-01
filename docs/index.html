@@ -158,6 +158,10 @@ button[aria-pressed=true]{border-color:var(--fel);color:var(--fel)}
 .prof{display:grid;gap:14px}
 .tc-bs select{font:inherit;font-size:15px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #5a4a6a;background:#120f18;color:var(--ink);max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ptal{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:22px}
+.ptal .ti{width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid var(--gold)}.ptal .ti img,.ptal .ti svg{width:100%;height:100%;display:block}
+.ptal h3{margin:0}.ptal p{margin:4px 0 0}
+.qr .up{color:var(--fel);font-weight:700}
 .costo{font-size:13px;color:var(--gold);margin-left:auto;white-space:nowrap}
 #prof-extra>.card{margin-top:22px}
 .ptrack{position:relative;height:18px;border-radius:9px;background:var(--pan2);margin:22px 0 6px}
@@ -394,6 +398,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
     <div class="sigil"><svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg><div class="sigil-n"><b id="h-lv">26</b><small id="h-pc"></small></div></div>
    </div>
   </div>
+  <div class="card ptal" id="prox-tal" hidden></div>
   <div class="card journey"><h3 id="lv-title">Livello attuale</h3><div class="lvb"><div class="lvb-t"><i id="lvb-i"></i></div><p class="lvb-l" id="lvb-l"></p></div><h3 id="j-title" style="margin-top:18px">Verso il 60</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
   <div class="card" style="margin-top:22px"><h3 id="ses-t">Le tue sessioni</h3><p class="lead" id="ses-l"></p><div class="fig ses" id="ses-fig"><svg id="ses-svg" aria-hidden="true"></svg></div><ul class="list" id="ses-list"></ul></div>
   <div class="grid2">
@@ -411,6 +416,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
   <h2 id="c-title">Dove andare</h2>
   <p class="lead">Le zone adatte al tuo livello, scelte tra quelle con missioni per l'Orda, il trainer e i dungeon.</p>
   <div class="zcards" id="zcards"></div>
+  <div class="card" style="margin-top:22px"><h3>Missioni che rendono di più</h3><p class="note" id="z-xp-n"></p><div class="qrs" id="z-xp"></div></div>
   <div class="card" style="margin-top:22px"><h3>Tutte le zone per livello</h3><p class="note">In verde quelle giuste adesso; sbiadite quelle dell'Alleanza, senza missioni per te.</p><div class="dmap" id="zmap"></div></div>
   <div class="grid2">
    <div class="card"><h3 id="tr-title">Dal trainer</h3><div class="btns" id="tr-f" style="margin-top:0"></div><p class="note" id="tr-costo"></p><div id="trainer"></div></div>
@@ -433,6 +439,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
    <div><input id="q-in" type="search" placeholder="Per esempio: Sacred Flame, Arnak, Hillsbrad" aria-label="Nome della missione" autocomplete="off"><p class="note" id="q-hint" style="margin-top:6px"></p><div class="qrs" id="q-res"></div></div>
    <div class="card qdet" id="q-det"><h3>Scegli una missione</h3><p class="note">Tocca un risultato per vedere livello, esperienza, zona, ricompense e cosa devi fare.</p></div>
   </div>
+  <div class="card" style="margin-top:26px"><h3>Missioni con un upgrade per te</h3><p class="note" id="q-up-n"></p><div class="qrs" id="q-up"></div></div>
   <div class="card" style="margin-top:26px"><h3 id="d-title">Il tuo diario</h3><p class="note" id="d-note"></p><div class="dsum" id="d-sum"></div><div id="diario"></div></div>
  </section>
 
@@ -575,7 +582,7 @@ function rem(id){const i=TC.order.lastIndexOf(id);if(i<0)return;const o=TC.order
  if(!valid(o)){$('tc-msg').textContent=`Non puoi togliere ${TB[id].en}: altri talenti dipendono da questi punti.`;return}
  TC.order=o;$('tc-msg').textContent='';saveTC();drawTC()}
 function drawTC(){
- const bs=$('tc-bsel');if(bs.dataset.cl!==CLASSE+BUILDS.length){bs.innerHTML=BUILDS.map((b,i)=>`<option value="${i}">${esc(b[0])}</option>`).join('');bs.dataset.cl=CLASSE+BUILDS.length}
+ const bs=$('tc-bsel');if(bs.dataset.cl!==PG){bs.innerHTML=BUILDS.map((b,i)=>`<option value="${i}">${esc(b[0])}</option>`).join('');bs.value=buildScelta();bs.dataset.cl=PG}
  const r=ranksOf(TC.order),free=Math.max(0,TC.level-9)-TC.order.length;
  $('tc-level').value=TC.level;$('tc-left').textContent=free;$('tc-split').textContent=[0,1,2].map(i=>treePts(r,i)).join('/');$('tc-split-l').textContent=TREES.map(x=>x[1].slice(0,5)+'.').join('/');
  $('tc-tabs').innerHTML=TREES.map((x,i)=>`<button role="tab" aria-pressed="${i===tab}" data-tab="${i}">${x[1]} ${treePts(r,i)}</button>`).join('');
@@ -647,6 +654,16 @@ function consiglioEq(e,L){
  if(e.slot==='Main Hand'&&e.dps&&!INCANT.includes(CLASSE)){const atteso=.6*L+2;if(e.dps<atteso*.7)return `Arma debole per il livello ${L}: con missioni o asta trovi di meglio (cerca almeno ${Math.round(atteso)} DPS).`}
  if(e.slot==='Main Hand'&&INCANT.includes(CLASSE)&&!tot&&!/Spell Power|Healing/.test(e.statistiche||''))return `Arma senza statistiche utili: prendi un bastone o un'arma con ${STATN[CLASSE]}.`;
  return ''}
+const buildScelta=()=>{let i=0;try{i=+localStorage.getItem(chiave('build'))||0}catch(e){}return BUILDS[i]?i:0};
+function prossimoTalento(){const L=D.profilo.livello,el=$('prox-tal'),bi=buildScelta(),b=BUILDS[bi];
+ const gioco=(D.talenti||[]).filter(x=>BYEN[x.nome]),g={};let spesi=0;for(const x of gioco){g[BYEN[x.nome].id]=x.grado;spesi+=x.grado}
+ const tot=Math.max(0,L-9);let id=null,dove='';
+ if(gioco.length||L<10){const c={};for(const x of b[1]){c[x]=(c[x]||0)+1;if(c[x]>(g[x]||0)){id=x;break}}}else{id=TC.order[tot]||null}
+ const liberi=gioco.length?tot-spesi:0;
+ if(!id||(L>=60&&liberi<=0)){el.hidden=true;return}
+ const t=TB[id],n=(g[id]||0)+1,fuori=gioco.some(x=>!b[1].includes(BYEN[x.nome].id));
+ dove=liberi>0?`Hai ${liberi} ${liberi===1?'punto':'punti'} da spendere adesso: mettine uno in`:`Al livello ${L+1} metti il punto in`;
+ el.hidden=false;el.innerHTML=`<span class="ti">${icon(t)}</span><div><small class="note">Prossimo talento · build ${esc(b[0])}</small><h3 style="color:${TREES[t.tree][2]}">${esc(t.en)} ${n}/${t.max}</h3><p>${dove} <b>${esc(t.en)}</b> (${esc(TREES[t.tree][1])}).</p><p class="note">${fmt(t.d,n,t.max)}</p>${fuori?'<p class="note">I tuoi talenti in gioco sono diversi da questa build: il consiglio segue la build. Puoi cambiarla in Talenti.</p>':''}<p><a href="#talenti">Apri il calcolatore</a></p></div>`}
 function personaggio(){
  const p=D.profilo,L=p.livello;
  drawScene();ring(p.percentuale);
@@ -799,7 +816,7 @@ function usabileOgg(o){if(!o.stat)return CLASSE==='Warlock'?o.usabile:null;
 function premi(id){const ix=IDX.find(m=>m.id===id)||{sc:[],fi:[]};const pm=(OGG._premi||{})[id]||{};const sc=ix.sc.length?ix.sc:(pm.scelta||[]),fi=ix.fi.length?ix.fi:(pm.fissi||[]);const eq=(D&&D.equip)||[];
  return [...sc.map(i=>[i,true]),...fi.map(i=>[i,false])].map(([i,sc])=>{const o=OGG[i];if(!o)return null;
   const cur=eq.filter(e=>(o.slot||[]).includes(e.tipo));const base=(o.slot||[]).length?Math.min(...(o.slot||[]).map(sl=>{const e=eq.find(x=>x.tipo===sl);return e&&e.punteggio!=null?e.punteggio:0})):null;
-  const us=usabileOgg(o),val=valoreOgg(o);const delta=us&&base!=null&&val!=null?Math.round((val-base)*10)/10:null;return {...o,usabile:us,punteggio:val,id:i,scelta:sc,delta}}).filter(Boolean)}
+  const dueMani=eq.some(e=>e.tipo==='MAIN_HAND'&&e.inv==='TWOHWEAPON');const us=usabileOgg(o)&&!(dueMani&&(o.slot||[]).includes('OFF_HAND')),val=valoreOgg(o);const delta=us&&base!=null&&val!=null?Math.round((val-base)*10)/10:null;return {...o,usabile:us,punteggio:val,id:i,scelta:sc,delta}}).filter(Boolean)}
 function premiHtml(id){const ps=premi(id);if(!ps.length)return '';
  return `<ul class="premi">${ps.map(o=>`<li>${okUrl(o.icona)?`<img src="${esc(o.icona)}" alt="">`:'<span class="pi"></span>'}<div><span style="color:${QCOL[o.qualita]||'#ece6d6'}">${esc(o.nome)}</span>${o.scelta?' <small class="note">a scelta</small>':''}<small class="note" style="display:block">${esc(o.statistiche||'')}</small></div>${!o.usabile?'<span class="tag">non per te</span>':o.delta>0?`<span class="tag ok">upgrade +${String(o.delta).replace('.',',')}</span>`:o.delta!=null?'<span class="tag">non migliora</span>':''}</li>`).join('')}</ul>`}
 const haUpgrade=id=>premi(id).some(o=>o.usabile&&o.delta>0);
@@ -809,10 +826,13 @@ const FAC={81:"Thunder Bluff",76:"Orgrimmar",68:"Undercity",530:"Darkspear Troll
 let IDX=[],qSel=null,SAMPLE=null;
 const qCache=(()=>{try{return JSON.parse(localStorage.getItem('jonny-q-it')||'{}')}catch(e){return {}}})();
 function parseIdx(t){IDX=t.trim().split('\n').map(l=>{const p=l.split('|');return {id:+p[0],n:p[1],l:+p[2],r:+p[3],x:+p[4],z:ZC[p[5]]||(isNaN(p[5])?p[5]:'Altro'),ic:+p[6],sc:(p[8]||'').split(',').filter(Boolean).map(Number),fi:(p[9]||'').split(',').filter(Boolean).map(Number),rp:(p[7]||'').split(',').filter(Boolean).map(s=>s.split(':')).filter(a=>FAC[a[0]]&&+a[1]>0).map(a=>`+${a[1]} ${FAC[a[0]]}`)}})}
-function stimaLivelli(){IDX=IDX.filter(m=>{if(m.l>0)return true;const z=ZONE.find(x=>x[0]===m.z);if(z&&z[3]==='A')return false;if(z){m.l=Math.round((z[1]+z[2])/2);m.est=true}return true})}
+const xpMissione=L=>L<=30?Math.max(80,100*L-450):L<40?2450+(L-30)*65:3150+(L-40)*150;
+function stimaLivelli(){IDX=IDX.filter(m=>{if(m.l>0)return true;const z=ZONE.find(x=>x[0]===m.z);if(z&&z[3]==='A')return false;
+ let l=0;if(m.x){let b=1e9;for(let L=1;L<=62;L++){const d=Math.abs(xpMissione(L)-m.x);if(d<b){b=d;l=L}}}
+ if(z)l=l?Math.min(Math.max(l,z[1]),z[2]):Math.round((z[1]+z[2])/2);if(l){m.l=l;m.est=true}return true})}
 function cerca(){
  const q=$('q-in').value.trim().toLowerCase(),L=D.profilo.livello;
- let res;if(!q){res=IDX.filter(m=>!m.est&&m.l>=L-1&&m.l<=L+3&&m.r<=L).sort((a,b)=>b.x-a.x).slice(0,12);$('q-hint').textContent=`Nessuna ricerca: ecco alcune missioni adatte al livello ${L} che rendono bene.`}
+ const F=new Set(D.completate||[]);let res;if(!q){res=IDX.filter(m=>!F.has(m.id)&&m.l>=L-1&&m.l<=L+3&&m.r<=L).sort((a,b)=>b.x-a.x).slice(0,12);$('q-hint').textContent=`Nessuna ricerca: ecco alcune missioni adatte al livello ${L} che rendono bene.`}
  else{res=IDX.filter(m=>m.n.toLowerCase().includes(q)).sort((a,b)=>Math.abs(a.l-L)-Math.abs(b.l-L)).slice(0,30);$('q-hint').textContent=res.length?`${res.length} risultati`:'Nessuna missione con questo nome nell\'archivio dell\'Orda. Controlla come è scritta in inglese.'}
  $('q-res').innerHTML=res.map(m=>`<button class="qr ${qSel===m.id?'on':''}" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${m.l?(m.est?'~':'')+m.l:'?'}${m.x?` · ${nf(m.x)} XP`:''}</span></button>`).join('');
 }
@@ -820,7 +840,7 @@ function scheda(id){
  qSel=id;const m=IDX.find(x=>x.id===id),L=D.profilo.livello,det=QIT[id],c=qCache[id];if(!m)return;
  const cls=diff(m.l,L);
  const fatti=`<div class="qf"><div><small>Livello</small><b>${m.l?(m.est?'~':'')+m.l:'?'}</b></div><div><small>Richiesto</small><b>${m.r||'?'}</b></div><div><small>Esperienza</small><b>${m.x?nf(m.x):'–'}</b></div><div><small>Zona</small><b>${esc(m.z)}</b></div></div>
- ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.est||!m.l?'<p class="note">Livello stimato dalla zona: Blizzard non lo indica. Se è una missione dell\'Alleanza non potrai prenderla.</p>':''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}`;
+ ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.est||!m.l?'<p class="note">Livello stimato da zona ed esperienza: Blizzard non lo indica. Se è una missione dell\'Alleanza non potrai prenderla.</p>':''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}`;
  let corpo='';
  if(det){const k=det.consegna||[];corpo=`<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(det.cosa)}</dd><dt>Dove</dt><dd>${esc(det.dove)}</dd><dt>Consegna</dt><dd>${esc(k[0]||'')}${k[1]?`, ${esc(k[1])}`:''}${k[2]?` <span class="co">${k[2][0]}, ${k[2][1]}</span>`:''}</dd>${det.oggetti&&det.oggetti.length?`<dt>Oggetti</dt><dd>${det.scelta?'A scelta: ':''}${det.oggetti.map(esc).join(', ')}</dd>`:''}${det.storia?`<dt>Storia</dt><dd class="note">${esc(det.storia)}</dd>`:''}</dl><p class="note">Dettagli verificati su Wowhead.</p>`}
  else if(c){corpo=renderAI(c)}
@@ -837,11 +857,20 @@ async function chiediAI(){const m=IDX.find(x=>x.id===qSel);if(!m||!SAMPLE)return
  try{const r=await SAMPLE.json?await SAMPLE.json(prompt,{modelTier:'default'}):JSON.parse((await SAMPLE(prompt)).text);qCache[m.id]=r;try{localStorage.setItem('jonny-q-it',JSON.stringify(qCache))}catch(e){}$('q-body').innerHTML=renderAI(r)}
  catch(e){b.disabled=false;b.textContent='Riprova';$('q-body').insertAdjacentHTML('beforeend',`<p class="req">${e&&e.code==='rate_limited'?'Troppe richieste: riprova tra poco.':e&&e.code==='not_granted'?'Permesso negato: senza il consenso non posso scrivere la spiegazione.':'Non sono riuscito a preparare la spiegazione.'}</p>`)}}
 
+const qBtn=(m,extra)=>`<button class="qr" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${(m.est?'~':'')+m.l}${m.x?` · ${nf(m.x)} XP`:''}${extra||''}</span></button>`;
+function missioniXP(rec){const L=D.profilo.livello,F=new Set(D.completate||[]),dia=new Set((D.diario||[]).map(q=>q.id)),zn=rec.map(r=>r[0]);
+ const lst=IDX.filter(m=>zn.includes(m.z)&&m.l>=L-2&&m.l<=L+3&&m.x&&!F.has(m.id)).sort((a,b)=>b.x-a.x).slice(0,12);
+ $('z-xp-n').textContent=lst.length?`Nelle zone consigliate, dal livello ${L-2} al ${L+3}, senza quelle che hai già fatto. Tocca una missione per i dettagli.`:'Nessuna missione trovata nelle zone consigliate.';
+ $('z-xp').innerHTML=lst.map(m=>qBtn(m,dia.has(m.id)?' · <b>nel diario</b>':'')).join('')}
+function upgradeMissioni(){const L=D.profilo.livello,F=new Set(D.completate||[]),dia=new Set((D.diario||[]).map(q=>q.id));
+ const lst=IDX.filter(m=>m.l&&m.l>=L-2&&m.l<=L+4&&!F.has(m.id)).map(m=>{const ps=premi(m.id).filter(o=>o.usabile&&o.delta>0);return ps.length?{m,o:ps.sort((a,b)=>b.delta-a.delta)[0]}:null}).filter(Boolean).sort((a,b)=>b.o.delta-a.o.delta).slice(0,15);
+ $('q-up-n').textContent=lst.length?`Missioni dal livello ${L-2} al ${L+4} che danno un oggetto migliore di quello che indossi${D.completate?', senza quelle già fatte':''}. Il valore confronta le statistiche utili alla tua classe.`:'Per ora nessuna: gli oggetti delle missioni vicine al tuo livello si scaricano con gli aggiornamenti automatici, riprova più tardi.';
+ $('q-up').innerHTML=lst.map(({m,o})=>qBtn(m,` · <span style="color:${QCOL[o.qualita]||'#ece6d6'}">${esc(o.nome)}</span> <span class="up">+${String(o.delta).replace('.',',')}</span>${o.livello_richiesto>L?` · dal livello ${o.livello_richiesto}`:''}${dia.has(m.id)?' · <b>nel diario</b>':''}`)).join('')}
 function zone(){
  const L=D.profilo.livello,usa=ZONE.filter(z=>z[3]!=='A');
  const score=z=>{const span=z[2]-z[1];if(L<z[1]||L>z[2]-1)return -1;return 1-Math.abs((L-z[1])/Math.max(span,1)-.45)};
  const rec=usa.map(z=>[z,score(z)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
- $('c-title').textContent=`Al livello ${L}: ${rec.length} zone adatte`;
+ $('c-title').textContent=`Al livello ${L}: ${rec.length} zone adatte`;missioniXP(rec);
  $('zcards').innerHTML=rec.map(([n,a,b,f,hub])=>`<div class="zc"><span class="zs">${zscene(n)}</span><div class="zt"><div class="row"><h3>${esc(n)}</h3><span class="rng r">${a}–${b}</span></div><div class="zb"><i style="left:calc(${((L-a)/Math.max(b-a,1)*100).toFixed(1)}% - 1px)"></i></div><p class="note">${hub?`Base dell'Orda: ${esc(hub)}. `:''}${f==='C'?'Zona contesa.':'Zona dell\'Orda.'}</p>${ZNOTE[n]?`<p style="margin:6px 0 0;font-size:15px">${esc(ZNOTE[n])}</p>`:''}</div></div>`).join('');
  const list=ZONE.filter(z=>z[2]>=L-6&&z[1]<=L+14);
  const lo=Math.floor((Math.min(L,...list.map(d=>d[1]))-1)/5)*5,hi=Math.ceil((Math.max(...list.map(d=>d[2]))+1)/5)*5,pc=v=>((v-lo)/(hi-lo)*100).toFixed(2);
@@ -935,6 +964,9 @@ function altreProfessioni(P){
    out.push(`<div class="card">${barra(p)}${prossimoGrado(p)}<p style="margin-top:12px">Puoi scuoiare le bestie fino al <b>livello ${mx}</b>. I punti arrivano più spesso da quelle vicine a questo livello, e danno soprattutto <b>${pelle}</b>.</p>${zone.length?`<p class="note">Zone con bestie di quel livello: ${zone.map(esc).join(', ')}.</p>`:''}<p class="note">Regola di WoW Classic (punti = livello × 5 dopo il 20): in Forever può cambiare.${P.Leatherworking?' La pelle ti serve per Leatherworking: guarda la lista dei materiali qui sopra.':''}</p></div>`);continue}
   out.push(`<div class="card">${barra(p)}${prossimoGrado(p)}<p class="note">Per questa professione non ho ancora una guida passo passo.</p></div>`)}
  return out.join('')}
+function alchimiaOltre(al){const R=(PRO.Alchemy||[]).filter(x=>x[1]>Math.max(al.punti,225));if(!R.length)return '';const chiuso=al.punti<190;
+ const v=Math.max(al.punti,225),cr=x=>{const da=Math.max(x[0],v);return Math.ceil(x[3]*(x[1]-da)/Math.max(1,x[1]-x[0]))};
+ return `${chiuso?'<details style="margin-top:14px"><summary><b>Da 225 a 300</b> <small class="note">(per più avanti)</small></summary>':'<h4 style="margin-top:14px">Da 225 a 300</h4>'}${al.massimo<300?'<p class="note">A 225 serve Artisan (livello 35). In WoW Classic il trainer Artisan dell\'Orda è Rogvar a Stonard, nella Swamp of Sorrows: controlla in gioco.</p>':''}<div class="scroll"><table><thead><tr><th>Punti</th><th>Ricetta</th><th style="text-align:right">Craft</th></tr></thead><tbody>${R.map((x,i)=>`<tr class="${al.punti>=x[0]&&al.punti<x[1]?'cur-row':''}"><td class="n" style="text-align:left">${Math.max(x[0],v)}–${x[1]}</td><td>${esc(x[2])}${x[5]==='ricetta'?' <small class="note">(ricetta da trovare)</small>':''}<br><small class="note">${x[6].map(([m,q])=>`${esc(m)} ×${q}`).join(', ')}</small></td><td class="n">~${cr(x)}</td></tr>`).join('')}</tbody></table></div><p class="note">Percorso da metabot.gg, calcolato sui dati di WoW Forever.</p>${chiuso?'</details>':''}`}
 function professioni(){
  const P=Object.fromEntries(D.professioni.map(p=>[p.professione,p]));
  $('alc').hidden=!P.Alchemy;$('herb').hidden=!P.Herbalism;$('shop-card').hidden=!P.Alchemy;$('prof-extra').innerHTML=altreProfessioni(P);
@@ -944,6 +976,7 @@ function professioni(){
  $('alc').innerHTML=`<div class="pnum"><h3>Alchemy</h3><div class="big">${al.punti}<small>/${al.massimo}</small></div></div>${track(al.punti,al.massimo,[[75,'75'],[125,'Expert'],[150,'150']])}
  <p class="note">A 125 punti vai da Doctor Herbert Halsey a Undercity per Expert (serve il livello 20, ce l'hai): sblocca fino a 225.</p>
  <div class="scroll"><table><thead><tr><th>Punti</th><th>Ricetta</th><th style="text-align:right">Craft</th></tr></thead><tbody>${steps.map(([a,b,n])=>{const s=Math.max(a,al.punti),c=Math.ceil((b-s)*(b<=150?1.15:1.2));return `<tr class="${al.punti>=a&&al.punti<b?'cur-row':''}"><td class="n" style="text-align:left">${s}–${b}</td><td>${esc(n)}</td><td class="n">~${c}</td></tr>`}).join('')}</tbody></table></div>
+ ${alchimiaOltre(al)}
  <p class="note">Craft stimati: quando una ricetta diventa verde rende meno, passa alla successiva.</p>`;
  const can=HERBS.filter(h=>h[1]<=he.punti),nx=HERBS.filter(h=>h[1]>he.punti).slice(0,3);
  $('herb').innerHTML=`<div class="pnum"><h3>Herbalism</h3><div class="big">${he.punti}<small>/${he.massimo}</small></div></div>${track(he.punti,he.massimo,[[75,'75'],[125,'Expert'],[150,'150']])}
@@ -976,7 +1009,7 @@ $('tc-trees').addEventListener('contextmenu',e=>{const b=e.target.closest('.tal-
 $('tc-info').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;a.dataset.act==='add'?add(sel):rem(sel)});
 $('tc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=+b.dataset.tab;drawTC()});
 $('tc-level').addEventListener('change',e=>{let v=Math.round(+e.target.value)||10;v=Math.min(60,Math.max(10,v));TC.level=v;TC.order=TC.order.slice(0,v-9);saveTC();talenti()});
-$('tc-iv').addEventListener('click',()=>{const b=BUILDS[+$('tc-bsel').value||0];TC.order=b[1].slice(0,Math.max(0,TC.level-9));saveTC();$('tc-msg').textContent=`Caricata la build "${b[0]}" fino al livello ${TC.level}.`;talenti()});
+$('tc-iv').addEventListener('click',()=>{const bi=+$('tc-bsel').value||0,b=BUILDS[bi];try{localStorage.setItem(chiave('build'),bi)}catch(x){}TC.order=b[1].slice(0,Math.max(0,TC.level-9));saveTC();$('tc-msg').textContent=`Caricata la build "${b[0]}" fino al livello ${TC.level}.`;talenti()});
 $('tc-game').addEventListener('click',()=>{const o=[];const g=(D.talenti||[]).map(x=>[BYEN[x.nome],x.grado]).filter(x=>x[0]).sort((a,b)=>a[0].row-b[0].row);for(const[t,n]of g)for(let i=0;i<n;i++)o.push(t.id);TC.order=o;saveTC();$('tc-msg').textContent='Caricati i talenti che hai in gioco (l\'ordine è per riga, non quello reale).';talenti()});
 $('tc-undo').addEventListener('click',()=>{TC.order.pop();saveTC();talenti()});
 $('tc-reset').addEventListener('click',()=>{TC.order=[];saveTC();talenti()});
@@ -987,6 +1020,8 @@ $('g-q').addEventListener('input',e=>{bkQ=e.target.value.trim().toLowerCase();gr
 
 $('q-in').addEventListener('input',cerca);
 $('q-res').addEventListener('click',e=>{const b=e.target.closest('.qr');if(b)scheda(+b.dataset.id)});
+$('q-up').addEventListener('click',e=>{const b=e.target.closest('.qr');if(b)scheda(+b.dataset.id)});
+$('z-xp').addEventListener('click',e=>{const b=e.target.closest('.qr');if(!b)return;location.hash='missioni';setTimeout(()=>scheda(+b.dataset.id),50)});
 $('q-det').addEventListener('click',e=>{if(e.target.id==='q-ai')chiediAI()});
 
 $('nem').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k.toLowerCase();const v=nemLoc[k]||(nemLoc[k]={nome:b.dataset.k,extra:0});v.extra=(v.extra||0)+1;v.data=new Date().toISOString().slice(0,10);saveNem();nemici()});
@@ -1074,7 +1109,7 @@ function render(){
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- immagini();personaggio();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
+ immagini();personaggio();prossimoTalento();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}

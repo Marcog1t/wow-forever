@@ -37,13 +37,50 @@ def salva(nome, dati):
     json.dump(dati, open(os.path.join(DOCS, nome), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
 
 
+MAX_OGGETTI = 400  # oggetti nuovi per giro
+
+
+def xp_missione(L):
+    """Esperienza tipica di una missione del livello L (ricavata dall'archivio con i livelli)."""
+    return max(80, 100 * L - 450) if L <= 30 else 2450 + (L - 30) * 65 if L < 40 else 3150 + (L - 40) * 150
+
+
+def zone_app():
+    """Zone e codici zona come nell'app: {nome: (min, max, fazione)}, {codice: nome}."""
+    import re
+    html = open(os.path.join(DOCS, 'index.html'), encoding='utf-8').read()
+    zl = json.loads(re.search(r'const ZONE=(\[.*?\]);', html).group(1))
+    zc = json.loads(re.sub(r'(\d+):', r'"\1":', re.search(r'const ZC=(\{.*?\});', html).group(1)))
+    return {z[0]: (z[1], z[2], z[3]) for z in zl}, zc
+
+
+def stima_livello(p, zone):
+    """Livello di una riga dell'indice: quello vero se c'è, altrimenti stimato da esperienza e zona."""
+    zr, zc = zone
+    if p[2] not in ('', '0'):
+        return int(p[2])
+    nome = zc.get(p[5], p[5]) if len(p) > 5 else ''
+    z = zr.get(nome)
+    if z and z[2] == 'A':
+        return None
+    x = int(p[4] or 0) if len(p) > 4 else 0
+    l = min(range(1, 63), key=lambda L: abs(xp_missione(L) - x)) if x else None
+    if z:
+        return round((z[0] + z[1]) / 2) if l is None else min(max(l, z[0]), z[1])
+    return l
+
+
 def oggetti(tok):
     import glob
     app = carica('dati-jonny.json', {})
+    livelli = {(app.get('profilo') or {}).get('livello') or 1}
+    zone = zone_app()
     app['diario'] = list(app.get('diario', []))
     for f in glob.glob(os.path.join(DOCS, 'pg', '*.json')):  # anche le missioni degli amici
         if not f.endswith('elenco.json'):
-            app['diario'] += json.load(open(f, encoding='utf-8')).get('diario', [])
+            dd = json.load(open(f, encoding='utf-8'))
+            app['diario'] += dd.get('diario', [])
+            livelli.add((dd.get('profilo') or {}).get('livello') or 1)
     righe = open(os.path.join(DOCS, 'indice-missioni.txt'), encoding='utf-8').read().splitlines()
     premi = {}
     for r in righe:
@@ -63,8 +100,18 @@ def oggetti(tok):
     for qid, v in mappa.items():
         premi[int(qid)] = [i for i in v['scelta'] + v['fissi'] if i]
     servono = {i for q in app.get('diario', []) for i in premi.get(q.get('id'), [])}
+    # anche le ricompense delle missioni vicine al livello di ogni personaggio (per gli upgrade)
+    for L in livelli:
+        for r in righe:
+            p = r.split('|')
+            e = stima_livello(p, zone)
+            if e is not None and L - 2 <= e <= L + 4:
+                servono |= set(premi.get(int(p[0]), []))
+    servono = sorted(servono, key=lambda i: str(i) in cache)[:MAX_OGGETTI + len(cache)]
     nuovi = 0
-    for iid in sorted(servono):
+    for iid in servono:
+        if nuovi >= MAX_OGGETTI:
+            break
         if str(iid) in cache and 'stat' in cache[str(iid)]:
             continue
         ns = STATICI[0]

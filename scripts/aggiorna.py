@@ -137,7 +137,7 @@ def scarica(tok, SLUG, out_path, dati_dir):
         'schivata': round((stats.get('dodge') or {}).get('value', 0), 1),
     }
 
-    equip = [{'id': it['item']['id'], 'slot': it['slot']['name'], 'tipo': it['slot']['type'], 'punteggio': punteggio(it.get('stats'), it.get('spells'), it.get('weapon', {}).get('dps', {}).get('value'), it.get('inventory_type', {}).get('type', ''), classe), 'oggetto': it['name'], 'qualita': it['quality']['name'],
+    equip = [{'id': it['item']['id'], 'slot': it['slot']['name'], 'tipo': it['slot']['type'], 'inv': (it.get('inventory_type') or {}).get('type'), 'punteggio': punteggio(it.get('stats'), it.get('spells'), it.get('weapon', {}).get('dps', {}).get('value'), it.get('inventory_type', {}).get('type', ''), classe), 'oggetto': it['name'], 'qualita': it['quality']['name'],
               'statistiche': ', '.join(s['display']['display_string'] for s in it.get('stats', [])),
               'dps': it.get('weapon', {}).get('dps', {}).get('value'), 'consiglio': CONSIGLI.get(it['slot']['name'], '') if classe == 'Warlock' else ''}
              for it in (r['equip'] or {}).get('equipped_items', [])]
@@ -194,7 +194,7 @@ def scarica(tok, SLUG, out_path, dati_dir):
     json.dump({'rows': reg}, open(reg_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(imp_path, 'w').write(impronta)
 
-    app = {'diario': diario, 'talenti': tal, 'aggiornato': ora, 'profilo': profilo, 'equip': equip,
+    app = {'diario': diario, 'talenti': tal, 'completate': sorted(q.get('id') for q in (r['compl'] or {}).get('quests', []) if q.get('id')), 'aggiornato': ora, 'profilo': profilo, 'equip': equip,
            'missioni': [], 'professioni': profs, 'registro': reg}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     json.dump(app, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False)
