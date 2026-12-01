@@ -110,7 +110,7 @@ def amici(tok):
 
 def asta(tok):
     idx = None
-    for ns in ('dynamic-forever-eu', 'dynamic-classic1x-eu'):
+    for ns in ('dynamic-forever-eu',):  # solo WoW Forever: i reami di Classic non c'entrano
         idx = get(f'{API}/data/wow/connected-realm/index?namespace={ns}', tok)
         print(f'Indice reami ({ns}):', 'ok' if '_errore' not in idx else idx['_errore'])
         if '_errore' not in idx:
