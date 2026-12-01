@@ -40,5 +40,6 @@ jobs:
             echo "Niente di nuovo."
           else
             git commit -m "Dati aggiornati da Blizzard"
+            git pull --rebase
             git push
           fi
