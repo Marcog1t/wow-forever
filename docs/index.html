@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona-192.png">
-<title>Jonny Companion</title>
+<title>WoW Forever Companion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,13 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(#17121f,va
 .top svg{flex:none;width:46px;height:46px}
 .top h1{font-size:22px}
 .top small{display:block;color:var(--dim);font-size:14px}
+.pg-btn{all:unset;cursor:pointer;display:block;min-width:0;flex:1;border-radius:10px;padding:4px 8px;margin:-4px -8px}
+.pg-btn:hover{background:#ffffff08}.pg-btn:focus-visible{outline:2px solid var(--fel)}
+.pg-btn h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-cambia{display:block;color:var(--fel);font-size:13px;margin-top:2px}
+#pg-list li{cursor:pointer;border-radius:10px;grid-template-columns:40px minmax(0,1fr) auto}
+#pg-list li:hover{background:#ffffff08}#pg-list li[aria-current]{background:#7bd75a14}
+#pg-list li[aria-current] .an{color:var(--fel)}
 .lv{margin-left:auto;text-align:right}
 .lv b{font-family:Cinzel,serif;font-size:30px;color:var(--fel);display:block;line-height:1}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#15111c;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -353,7 +360,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
 <header>
  <div class="wrap top">
   <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1a1622" stroke="#7bd75a" stroke-width="2"/><path d="M24 7 34 37 8 18h32L14 37Z" fill="none" stroke="#7bd75a" stroke-width="1.8" stroke-linejoin="round"/></svg>
-  <img class="av" id="av" alt="" hidden><div><h1 id="nome">Jonny Maledetto</h1><small id="sub">Troll Warlock · WoW Forever EU</small></div>
+  <img class="av" id="av" alt="" hidden><button type="button" class="pg-btn" id="pg-btn" aria-haspopup="dialog" aria-label="Cambia personaggio"><h1 id="nome">Jonny Maledetto</h1><small id="sub">Troll Warlock · WoW Forever EU</small><span class="pg-cambia">Cambia personaggio ▾</span></button>
   <div class="lv"><b id="lvl">–</b><small>livello</small></div>
  </div>
 </header>
@@ -366,7 +373,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
  <a href="#professioni"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg>Mestieri</a>
 </nav>
 <main class="wrap">
- <div class="err" id="err">Non riesco a leggere i dati del personaggio (dati-jonny.json). Riapri la pagina tra poco.</div>
+ <div class="err" id="err">Non riesco a leggere i dati del personaggio. Riapri la pagina tra poco.</div>
 
  <section class="view" id="v-personaggio">
   <div class="hero">
@@ -375,7 +382,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
    <div class="hero-in">
     <div class="hero-txt">
      <h2 class="hero-name" id="h-name">Jonny Maledetto</h2>
-     <p class="hero-sub">Troll Warlock · Orda · WoW Forever EU</p>
+     <p class="hero-sub" id="h-sub">Troll Warlock · Orda · WoW Forever EU</p>
      <p class="hero-goal" id="p-title"></p>
      <p class="hero-lead" id="p-lead"></p>
      <div class="chips" id="chips"></div>
@@ -388,7 +395,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
   <div class="grid2">
    <div class="card"><h3>Equipaggiamento</h3><p class="note" id="eq-note"></p><div class="doll" id="equip"></div></div>
    <div>
-    <div class="card"><h3>Classifica con gli amici</h3><ul class="list amici" id="amici"></ul><div class="btns"><button id="am-add">Aggiungi un amico</button></div></div>
+    <div class="card"><h3>Classifica del gruppo</h3><p class="note">Tocca un nome per aprire la sua scheda.</p><ul class="list amici" id="amici"></ul><div class="btns"><button id="am-add">Aggiungi un amico</button></div></div>
     <div class="card"><h3>Statistiche</h3><div class="stats" id="stats"></div></div>
     <div class="card"><h3>Nemici</h3><p class="note">Chi ti ha ucciso in PvP. Tocca +1 ogni volta che ti uccide di nuovo.</p><ul class="list" id="nem"></ul>
      <form class="nform" id="nform"><input id="n-nome" placeholder="Nome del giocatore" aria-label="Nome del nemico" autocomplete="off"><input id="n-zona" placeholder="Zona" aria-label="Zona"><button type="submit">Aggiungi</button></form></div>
@@ -409,7 +416,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
 
  <section class="view" id="v-grimorio">
   <h2 id="g-title">Grimorio</h2>
-  <p class="lead">Tutte le magie del Warlock e le razziali dei Troll: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.</p>
+  <p class="lead" id="g-lead">Tutte le magie della tua classe e le razziali: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.</p>
   <div class="gbar" id="g-filt"></div>
   <div class="gbar"><input id="g-q" type="search" placeholder="Cerca una magia, per esempio Drain o paura" aria-label="Cerca nel grimorio"></div>
   <div class="glist" id="g-list"></div>
@@ -427,12 +434,12 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
 
  <section class="view" id="v-talenti">
   <h2>Calcolatore dei talenti</h2>
-  <p class="lead">Gli alberi del Warlock di WoW Forever con la stessa disposizione del gioco. I nomi restano quelli inglesi che vedi in gioco; le descrizioni sono in italiano. Tocca un talento per leggerlo, poi usa + e −. Sul computer: clic sinistro aggiunge, clic destro toglie.</p>
+  <p class="lead"><span id="tc-lead">Gli alberi del Warlock di WoW Forever</span> con la stessa disposizione del gioco. I nomi restano quelli inglesi che vedi in gioco; le descrizioni sono in italiano. Tocca un talento per leggerlo, poi usa + e −. Sul computer: clic sinistro aggiunge, clic destro toglie.</p>
   <div class="tc-bar">
    <label class="tc-lv" for="tc-level">Livello <input id="tc-level" type="number" min="10" max="60" inputmode="numeric"></label>
    <div class="tc-pts"><b id="tc-left" class="big">17</b><small>punti liberi</small></div>
-   <div class="tc-pts"><b id="tc-split" class="big">0/0/0</b><small>Affl./Demo./Destr.</small></div>
-   <div class="btns tc-btns"><button id="tc-iv">Build leveling Icy Veins</button><button id="tc-game" hidden>I miei talenti in gioco</button><button id="tc-undo">Annulla ultimo</button><button id="tc-reset">Azzera</button><button id="tc-copy">Copia build</button></div>
+   <div class="tc-pts"><b id="tc-split" class="big">0/0/0</b><small id="tc-split-l">Affl./Demo./Destr.</small></div>
+   <div class="btns tc-btns"><button id="tc-iv">Build da livellamento</button><button id="tc-game" hidden>I miei talenti in gioco</button><button id="tc-undo">Annulla ultimo</button><button id="tc-reset">Azzera</button><button id="tc-copy">Copia build</button></div>
   </div>
   <p class="note" id="tc-msg" aria-live="polite"></p>
   <div class="tc-tabs" role="tablist" id="tc-tabs"></div>
@@ -455,13 +462,14 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
     <div class="card" id="herb"></div>
    </div>
    <div>
-    <div class="card"><h3>Lista della spesa fino a 150</h3><p class="note">Erbe per finire Alchemy dal punteggio attuale. Le fiale si comprano dai venditori.</p><div class="scroll"><table><thead><tr><th>Materiale</th><th style="text-align:right">Quantità</th><th>Dove (Orda)</th></tr></thead><tbody id="shop"></tbody></table></div></div>
+    <div class="card" id="shop-card"><h3>Lista della spesa fino a 150</h3><p class="note">Erbe per finire Alchemy dal punteggio attuale. Le fiale si comprano dai venditori.</p><div class="scroll"><table><thead><tr><th>Materiale</th><th style="text-align:right">Quantità</th><th>Dove (Orda)</th></tr></thead><tbody id="shop"></tbody></table></div></div>
     <div class="card"><h3>Prezzi all'asta</h3><div id="asta"></div></div>
     <div class="card"><h3>Secondarie</h3><ul class="list" id="sec"></ul></div>
    </div>
   </div>
  </section>
 </main>
+<dialog id="pg-dlg" class="det"><h3>Scegli il personaggio</h3><p class="note">Tutta l'app si adatta a classe e livello del personaggio scelto.</p><ul class="list amici" id="pg-list"></ul><div class="btns"><button type="button" id="pg-add">Aggiungi un amico</button><button type="button" id="pg-x">Chiudi</button></div></dialog>
 <dialog id="am-det" class="det"><div id="am-det-c"></div><div class="btns"><button type="button" id="am-det-x">Chiudi</button></div></dialog>
 <dialog id="am-dlg"><form method="dialog" id="am-form"><h3>Aggiungi un amico</h3><p class="note">Scrivi nome e cognome del personaggio come nel gioco. Si aprirà GitHub con la richiesta già scritta: premi <b>Create</b> (o <b>Submit new issue</b>) e in circa un minuto l'amico comparirà qui. Il personaggio deve essere almeno di livello 10.</p><input id="am-nome" placeholder="Nome Cognome" autocomplete="off" aria-label="Nome del personaggio"><div class="btns"><button value="cancel" type="button" id="am-chiudi">Annulla</button><a class="btnlink" id="am-go" target="_blank" rel="noopener" href="#">Apri GitHub</a></div></form></dialog>
 <footer class="wrap" id="foot"></footer>
@@ -474,13 +482,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nf=n=>Number(n).toLocaleString('it-IT');
 const XP={1:400,2:900,3:1400,4:2100,5:2800,6:3600,7:4500,8:5400,9:6500,10:7600,11:8800,12:10100,13:11400,14:12900,15:14400,16:16000,17:17700,18:19400,19:21300,20:23200,21:25200,22:27300,23:29400,24:31700,25:34000,26:36400,27:38900,28:41400,29:44300,30:47400,31:50800,32:54500,33:58600,34:62800,35:67100,36:71600,37:76100,38:80800,39:85700,40:90700,41:95800,42:101000,43:106300,44:111800,45:117500,46:123200,47:129100,48:135100,49:141200,50:147500,51:153900,52:160400,53:167100,54:173900,55:180800,56:187900,57:195000,58:202300,59:209800};
 
-const TRAINER={1:["Demon Skin, Immolate, Shadow Bolt, Summon Imp (missione)",""],4:["Corruption, Curse of Weakness",""],6:["Life Tap","Shadow Bolt 2"],8:["Bane of Agony, Fear",""],10:["Drain Soul, Create Healthstone, Summon Voidwalker (missione)","Demon Skin 2, Immolate 2"],12:["Health Funnel","Curse of Weakness 2, Shadow Bolt 3"],14:["Curse of Recklessness, Drain Life","Corruption 2"],16:["Unending Breath","Life Tap 2"],18:["Create Soulstone, Searing Pain","Bane of Agony 2"],20:["Curse of the Elements, Demon Armor, Ritual of Summoning, Rain of Fire, Summon Succubus (missione), Summon Incubus (missione)","Health Funnel 2, Immolate 3, Shadow Bolt 4"],22:["Eye of Kilrogg","Curse of Weakness 3, Drain Life 2, Create Healthstone 2"],24:["Drain Mana, Sense Demons","Corruption 3, Drain Soul 2"],26:["Curse of Tongues, Detect Invisibility","Life Tap 3, Searing Pain 2"],28:["Banish, Create Firestone","Bane of Agony 3, Curse of Recklessness 2, Health Funnel 3, Shadow Bolt 5"],30:["Hellfire, Subjugate Demon, Summon Felhunter (missione)","Drain Life 3, Curse of the Elements 2, Create Soulstone 2, Demon Armor 2, Immolate 4"],32:["Shadow Ward","Curse of Weakness 4, Fear 2"],34:["","Corruption 4, Drain Mana 2, Create Healthstone 3, Searing Pain 3, Rain of Fire 2"],36:["Create Spellstone","Life Tap 4, Health Funnel 4, Create Firestone 2, Shadow Bolt 6"],38:["","Bane of Agony 4, Drain Soul 3, Drain Life 4, Siphon Life 2, Detect Invisibility 2"],40:["Howl of Terror, Summon Felsteed (missione)","Curse of the Elements 3, Create Soulstone 3, Demon Armor 3, Immolate 5"],42:["Death Coil","Curse of Weakness 5, Curse of Recklessness 3, Shadow Ward 2, Searing Pain 4, Hellfire 2"],44:["","Corruption 5, Drain Mana 3, Health Funnel 5, Subjugate Demon 2, Shadow Bolt 7"],46:["","Life Tap 5, Drain Life 5, Create Healthstone 4, Create Firestone 3, Rain of Fire 3"],48:["Soul Fire","Bane of Agony 5, Siphon Life 3, Banish 2, Create Spellstone 2"],50:["Inferno (missione)","Curse of the Elements 4, Curse of Tongues 2, Death Coil 2, Create Soulstone 4, Demon Armor 4, Detect Invisibility 3, Immolate 6, Searing Pain 5"],52:["","Curse of Weakness 6, Drain Soul 4, Health Funnel 6, Shadow Ward 3, Shadow Bolt 8"],54:["","Corruption 6, Drain Life 6, Drain Mana 4, Howl of Terror 2, Hellfire 3"],56:["","Life Tap 6, Fear 3, Curse of Recklessness 4, Create Firestone 4, Soul Fire 2"],58:["","Bane of Agony 6, Siphon Life 4, Death Coil 3, Create Healthstone 5, Subjugate Demon 3, Searing Pain 6, Rain of Fire 4"],60:["Bane of Doom, Portal of Summoning, Ritual of Doom (missione), Summon Dreadsteed (missione)","Corruption 7, Health Funnel 7, Create Soulstone 5, Demon Armor 5, Shadow Ward 4, Create Spellstone 3, Immolate 8, Shadow Bolt 10"]};
-const HINT={26:"Life Tap 3 è il pezzo forte: più mana per ogni tap.",28:"Shadow Bolt 5 e Bane of Agony 3 alzano tutto il danno; Banish ti salva dagli elementali.",30:"Hellfire per i gruppi e la catena del Felhunter, ottimo contro i caster e in PvP.",40:"Cavalcatura del Warlock: ne vale ogni moneta."};
+let TRAINER={1:["Demon Skin, Immolate, Shadow Bolt, Summon Imp (missione)",""],4:["Corruption, Curse of Weakness",""],6:["Life Tap","Shadow Bolt 2"],8:["Bane of Agony, Fear",""],10:["Drain Soul, Create Healthstone, Summon Voidwalker (missione)","Demon Skin 2, Immolate 2"],12:["Health Funnel","Curse of Weakness 2, Shadow Bolt 3"],14:["Curse of Recklessness, Drain Life","Corruption 2"],16:["Unending Breath","Life Tap 2"],18:["Create Soulstone, Searing Pain","Bane of Agony 2"],20:["Curse of the Elements, Demon Armor, Ritual of Summoning, Rain of Fire, Summon Succubus (missione), Summon Incubus (missione)","Health Funnel 2, Immolate 3, Shadow Bolt 4"],22:["Eye of Kilrogg","Curse of Weakness 3, Drain Life 2, Create Healthstone 2"],24:["Drain Mana, Sense Demons","Corruption 3, Drain Soul 2"],26:["Curse of Tongues, Detect Invisibility","Life Tap 3, Searing Pain 2"],28:["Banish, Create Firestone","Bane of Agony 3, Curse of Recklessness 2, Health Funnel 3, Shadow Bolt 5"],30:["Hellfire, Subjugate Demon, Summon Felhunter (missione)","Drain Life 3, Curse of the Elements 2, Create Soulstone 2, Demon Armor 2, Immolate 4"],32:["Shadow Ward","Curse of Weakness 4, Fear 2"],34:["","Corruption 4, Drain Mana 2, Create Healthstone 3, Searing Pain 3, Rain of Fire 2"],36:["Create Spellstone","Life Tap 4, Health Funnel 4, Create Firestone 2, Shadow Bolt 6"],38:["","Bane of Agony 4, Drain Soul 3, Drain Life 4, Siphon Life 2, Detect Invisibility 2"],40:["Howl of Terror, Summon Felsteed (missione)","Curse of the Elements 3, Create Soulstone 3, Demon Armor 3, Immolate 5"],42:["Death Coil","Curse of Weakness 5, Curse of Recklessness 3, Shadow Ward 2, Searing Pain 4, Hellfire 2"],44:["","Corruption 5, Drain Mana 3, Health Funnel 5, Subjugate Demon 2, Shadow Bolt 7"],46:["","Life Tap 5, Drain Life 5, Create Healthstone 4, Create Firestone 3, Rain of Fire 3"],48:["Soul Fire","Bane of Agony 5, Siphon Life 3, Banish 2, Create Spellstone 2"],50:["Inferno (missione)","Curse of the Elements 4, Curse of Tongues 2, Death Coil 2, Create Soulstone 4, Demon Armor 4, Detect Invisibility 3, Immolate 6, Searing Pain 5"],52:["","Curse of Weakness 6, Drain Soul 4, Health Funnel 6, Shadow Ward 3, Shadow Bolt 8"],54:["","Corruption 6, Drain Life 6, Drain Mana 4, Howl of Terror 2, Hellfire 3"],56:["","Life Tap 6, Fear 3, Curse of Recklessness 4, Create Firestone 4, Soul Fire 2"],58:["","Bane of Agony 6, Siphon Life 4, Death Coil 3, Create Healthstone 5, Subjugate Demon 3, Searing Pain 6, Rain of Fire 4"],60:["Bane of Doom, Portal of Summoning, Ritual of Doom (missione), Summon Dreadsteed (missione)","Corruption 7, Health Funnel 7, Create Soulstone 5, Demon Armor 5, Shadow Ward 4, Create Spellstone 3, Immolate 8, Shadow Bolt 10"]};
+let HINT={26:"Life Tap 3 è il pezzo forte: più mana per ogni tap.",28:"Shadow Bolt 5 e Bane of Agony 3 alzano tutto il danno; Banish ti salva dagli elementali.",30:"Hellfire per i gruppi e la catena del Felhunter, ottimo contro i caster e in PvP.",40:"Cavalcatura del Warlock: ne vale ogni moneta."};
 
 const IT={"Shadow Bolt":"Dardo dell'Ombra","Immolate":"Immolazione","Corruption":"Corruzione","Bane of Agony":"Flagello dell'Agonia","Bane of Doom":"Flagello della Rovina","Bane of Havoc":"Flagello del Caos","Curse of Weakness":"Maledizione della Debolezza","Curse of Recklessness":"Maledizione della Temerarietà","Curse of Tongues":"Maledizione delle Lingue","Curse of the Elements":"Maledizione degli Elementi","Curse of Exhaustion":"Maledizione dello Sfinimento","Life Tap":"Prelievo Vitale","Drain Life":"Risucchio Vitale","Drain Soul":"Risucchio d'Anima","Drain Mana":"Risucchio di Mana","Health Funnel":"Travaso di Salute","Fear":"Paura","Howl of Terror":"Ululato del Terrore","Death Coil":"Spirale Mortale","Demon Skin":"Pelle Demoniaca","Demon Armor":"Armatura Demoniaca","Shadow Ward":"Barriera d'Ombra","Unending Breath":"Respiro Infinito","Detect Invisibility":"Individua Invisibilità","Sense Demons":"Percepisci Demoni","Eye of Kilrogg":"Occhio di Kilrogg","Create Healthstone":"Crea Pietra della Salute","Create Soulstone":"Crea Pietra dell'Anima","Create Firestone":"Crea Pietra del Fuoco","Create Spellstone":"Crea Pietra Incantata","Ritual of Summoning":"Rituale di Evocazione","Portal of Summoning":"Portale di Evocazione","Ritual of Doom":"Rituale della Rovina","Summon Imp":"Evoca Imp","Summon Voidwalker":"Evoca Ombra del Vuoto","Summon Succubus":"Evoca Succube","Summon Incubus":"Evoca Incubo","Summon Felhunter":"Evoca Vilsegugio","Summon Felsteed":"Evoca Destriero Vile","Summon Dreadsteed":"Evoca Destriero del Terrore","Inferno":"Inferno","Subjugate Demon":"Soggioga Demone","Banish":"Esilio","Rain of Fire":"Pioggia di Fuoco","Hellfire":"Fuoco Infernale","Searing Pain":"Dolore Rovente","Soul Fire":"Fuoco dell'Anima","Shadowburn":"Bruciatura d'Ombra","Conflagrate":"Conflagrazione","Incinerate":"Incenerimento","Siphon Life":"Sifone Vitale"};
-const TREES=[["Affliction","Affliction","#a48be0"],["Demonology","Demonology","#e0b85a"],["Destruction","Destruction","#e2574c"]];
+let TREES=[["Affliction","Affliction","#a48be0"],["Demonology","Demonology","#e0b85a"],["Destruction","Destruction","#e2574c"]];
 // [id, inglese, italiano, albero, riga, colonna, gradi, prerequisito, simbolo, effetto al grado massimo ({n} = valore che cresce con i gradi)]
-const TD=[
+let TD=[
 ["ilt","Improved Life Tap","Prelievo Vitale Migliorato",0,1,1,2,null,"drop","Aumenta del {20}% il mana ottenuto con Life Tap."],
 ["sup","Suppression","Soppressione",0,1,2,5,null,"eye","+{5}% di probabilità di colpire con gli incantesimi e {20}% di minaccia in meno."],
 ["ico","Improved Corruption","Corruzione Migliorata",0,1,3,5,null,"skull","Riduce di {2} s il tempo di lancio di Corruption e ne aumenta il danno del {10}%."],
@@ -533,19 +541,22 @@ const TD=[
 ["fab","Fire and Brimstone","Fuoco e Zolfo",2,5,3,3,"cfg","flame","+{25}% di probabilità di critico per Conflagrate."],
 ["saf","Shadow and Flame","Ombra e Fiamma",2,6,3,5,null,"moon","Conflagrate: +{20}% ai tuoi danni d'Ombra; Shadowburn: +{20}% ai danni di Fuoco, per 20 s. Al massimo grado Conflagrate non consuma Immolate e Shadowburn restituisce il Soul Shard."],
 ["inc","Incinerate","Incenerimento",2,7,2,1,"boh","flame","Da 100 a 114 danni di Fuoco, +25% se il bersaglio ha Immolate."]];
-const T=TD.map(a=>({id:a[0],en:a[1],it:a[2],tree:a[3],row:a[4],col:a[5],max:a[6],pre:a[7],g:a[8],d:a[9]}));
-const TB=Object.fromEntries(T.map(t=>[t.id,t])),BYEN=Object.fromEntries(T.map(t=>[t.en,t]));
+let T=TD.map(a=>({id:a[0],en:a[1],it:a[2],tree:a[3],row:a[4],col:a[5],max:a[6],pre:a[7],g:a[8],d:a[9]}));
+let TB=Object.fromEntries(T.map(t=>[t.id,t])),BYEN=Object.fromEntries(T.map(t=>[t.en,t]));
 const GL={drop:'<path d="M24 9c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20Z"/>',eye:'<path d="M8 24c5-8 11-11 16-11s11 3 16 11c-5 8-11 11-16 11S13 32 8 24Z"/><circle cx="24" cy="24" r="5" fill="#0d0b12"/>',skull:'<path d="M24 9c-8 0-13 6-13 13 0 5 3 8 5 9v6h16v-6c2-1 5-4 5-9 0-7-5-13-13-13Z"/><circle cx="19" cy="23" r="3.5" fill="#0d0b12"/><circle cx="29" cy="23" r="3.5" fill="#0d0b12"/>',hand:'<path d="M16 38V20a3 3 0 0 1 6 0v-6a3 3 0 0 1 6 0v6a3 3 0 0 1 6 0v10c0 5-4 8-9 8Z"/>',gem:'<path d="M24 8 36 20 24 40 12 20Z"/><path d="M12 20h24M24 8v32" stroke="#0d0b12" stroke-width="1.5" fill="none"/>',spiral:'<path d="M24 24m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0a15 15 0 0 1-15 15" fill="none" stroke-width="3.2"/>',rune:'<path d="M24 7 37 37H11Z" fill="none" stroke-width="3.2"/><circle cx="24" cy="27" r="4"/>',bolt:'<path d="M27 6 13 27h10l-3 15 15-22H25Z"/>',moon:'<path d="M30 9a15 15 0 1 0 9 22A13 13 0 0 1 30 9Z"/>',shield:'<path d="M24 7 37 12v10c0 9-6 15-13 19-7-4-13-10-13-19V12Z"/>',horn:'<path d="M10 12c4 2 7 6 8 12 2-3 4-4 6-4s4 1 6 4c1-6 4-10 8-12-1 8-3 16-9 21h-10C13 28 11 20 10 12Z"/>',flame:'<path d="M24 6c2 7 11 11 11 21a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6-2-7 0-12 2-17Z"/>',star:'<path d="m24 6 4 13h13l-11 8 4 14-10-8-10 8 4-14-11-8h13Z"/>',chain:'<rect x="9" y="17" width="18" height="12" rx="6" fill="none" stroke-width="3.2"/><rect x="21" y="19" width="18" height="12" rx="6" fill="none" stroke-width="3.2"/>'};
 let ICO={personaggio:{},oggetti:{},magie:{}};
 const okUrl=u=>typeof u==='string'&&/^https:\/\/render\.worldofwarcraft\.com\//.test(u)?u:null;
 const ico=n=>okUrl(ICO.magie&&ICO.magie[n]);
 const icon=t=>{const u=ico(t.en);if(u)return `<img src="${esc(u)}" alt="" loading="lazy">`;const c=TREES[t.tree][2];return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${t.id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="#0d0b12"/></radialGradient></defs><rect width="48" height="48" fill="url(#g${t.id})"/><g fill="${c}" stroke="${c}" stroke-linejoin="round">${GL[t.g]}</g></svg>`};
 const fmt=(d,r,max)=>d.replace(/\{([\d.]+)\}/g,(m,v)=>{const x=parseFloat(v)*r/max;return `<b>${String(Math.round(x*10)/10).replace('.',',')}</b>`});
-const IV=[[4,"sup"],[5,"ico"],[1,"grr"],[2,"iba"],[1,"grr"],[2,"ilt"],[2,"nf"],[3,"pan"],[1,"sl"],[5,"de"],[2,"dag"],[3,"fv"],[1,"ds"],[4,"mal"],[5,"sm"],[1,"wr"],[1,"mal"],[3,"ss"],[3,"idr"],[2,"fc"]].flatMap(([n,id])=>Array(n).fill(id));
+let IV=[[4,"sup"],[5,"ico"],[1,"grr"],[2,"iba"],[1,"grr"],[2,"ilt"],[2,"nf"],[3,"pan"],[1,"sl"],[5,"de"],[2,"dag"],[3,"fv"],[1,"ds"],[4,"mal"],[5,"sm"],[1,"wr"],[1,"mal"],[3,"ss"],[3,"idr"],[2,"fc"]].flatMap(([n,id])=>Array(n).fill(id));
 
-let TC={level:26,order:[]},sel='ico',tab=0;
-try{const s=JSON.parse(localStorage.getItem('jonny-talenti')||'null');if(s&&Array.isArray(s.order))TC=s}catch(e){}
-const saveTC=()=>{try{localStorage.setItem('jonny-talenti',JSON.stringify(TC))}catch(e){}};
+let TC={level:26,order:[]},sel='ico',tab=0,PG='jonny-maledetto';
+const chiave=k=>PG==='jonny-maledetto'?'jonny-'+k:k+'-'+PG;
+const saveTC=()=>{try{localStorage.setItem(chiave('talenti'),JSON.stringify(TC))}catch(e){}};
+function caricaTC(){let s=null;try{s=JSON.parse(localStorage.getItem(chiave('talenti'))||'null')}catch(e){}
+ const L=D.profilo.livello;TC=s&&Array.isArray(s.order)&&s.order.every(id=>TB[id])?s:{level:L,order:IV.slice(0,Math.max(0,L-9))};
+ if(!TB[sel])sel=T[0].id;tab=0}
 const ranksOf=o=>{const r={};for(const id of o)r[id]=(r[id]||0)+1;return r};
 const treePts=(r,tr,belowRow=99)=>T.filter(t=>t.tree===tr&&t.row<belowRow).reduce((s,t)=>s+(r[t.id]||0),0);
 function valid(o){const r=ranksOf(o);if(o.length>Math.max(0,TC.level-9))return false;
@@ -560,7 +571,7 @@ function rem(id){const i=TC.order.lastIndexOf(id);if(i<0)return;const o=TC.order
  TC.order=o;$('tc-msg').textContent='';saveTC();drawTC()}
 function drawTC(){
  const r=ranksOf(TC.order),free=Math.max(0,TC.level-9)-TC.order.length;
- $('tc-level').value=TC.level;$('tc-left').textContent=free;$('tc-split').textContent=[0,1,2].map(i=>treePts(r,i)).join('/');
+ $('tc-level').value=TC.level;$('tc-left').textContent=free;$('tc-split').textContent=[0,1,2].map(i=>treePts(r,i)).join('/');$('tc-split-l').textContent=TREES.map(x=>x[1].slice(0,5)+'.').join('/');
  $('tc-tabs').innerHTML=TREES.map((x,i)=>`<button role="tab" aria-pressed="${i===tab}" data-tab="${i}">${x[1]} ${treePts(r,i)}</button>`).join('');
  $('tc-trees').innerHTML=TREES.map((x,i)=>`<div class="tree ${i===tab?'vis':''}"><header><h3 style="color:${x[2]}">${x[1]}</h3><b style="color:${x[2]}">${treePts(r,i)}</b></header><div class="tgrid">${
   T.filter(t=>t.tree===i&&t.pre).map(t=>{const p=TB[t.pre];return `<i class="arr ${r[p.id]===p.max?'on':''}" style="left:${(t.col-.5)*25}%;top:${(p.row-1)*64+58}px;height:${(t.row-p.row)*64-52}px"></i>`}).join('')+
@@ -573,7 +584,7 @@ function drawTC(){
   <div class="btns"><button data-act="rem" aria-label="Togli un punto">−</button><button data-act="add" aria-label="Aggiungi un punto">+</button></div>`;
  const L=D?D.profilo.livello:TC.level;
  if(D&&BOOK)grimorio();
- $('tc-order').innerHTML=TC.order.map((id,i)=>`<li class="${10+i>L?'fut':''}"><b>${10+i}</b><span>${esc(TB[id].en)} ${ranksOf(TC.order.slice(0,i+1))[id]}</span></li>`).join('')||'<li>Nessun punto messo: tocca un talento o carica la build di Icy Veins.</li>';
+ $('tc-order').innerHTML=TC.order.map((id,i)=>`<li class="${10+i>L?'fut':''}"><b>${10+i}</b><span>${esc(TB[id].en)} ${ranksOf(TC.order.slice(0,i+1))[id]}</span></li>`).join('')||'<li>Nessun punto messo: tocca un talento o carica la build da livellamento.</li>';
 }
 const it_old=n=>{const m=n.match(/^(.*?)(?: (\d+))?( \(missione\))?$/);const b=m[1],x=IT[b];return x?`<span class="it">${esc(x)}${m[2]?' '+m[2]:''}${m[3]?' <small>(missione)</small>':''} <small>${esc(b)}</small></span>`:esc(n)};
 const itList=s=>esc(s).replace(/ \(missione\)/g,' <small class="note">(missione)</small>');
@@ -586,8 +597,7 @@ const HERBS=[["Peacebloom",1,"Durotar, Barrens, Mulgore"],["Silverleaf",1,"Durot
 const VEND={"Empty Vial":"Venditore di reagenti o alchimista","Leaded Vial":"Venditore di reagenti o alchimista"};
 
 let D=null,hideDone=false,showAll=false,done={};
-try{done=JSON.parse(localStorage.getItem('jonny-fatte')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('jonny-fatte',JSON.stringify(done))}catch(e){}};
+const save=()=>{try{localStorage.setItem(chiave('fatte'),JSON.stringify(done))}catch(e){}};
 
 const SLOTS=[["Head","Testa"],["Neck","Collo"],["Shoulders","Spalle"],["Back","Mantello"],["Chest","Torso"],["Wrist","Polsi"],["Hands","Mani"],["Waist","Cintura"],["Legs","Gambe"],["Feet","Piedi"],["Ring 1","Anello"],["Ring 2","Anello"],["Trinket 1","Monile"],["Trinket 2","Monile"],["Main Hand","Arma"],["Off Hand","Mano sinistra"],["Ranged","Bacchetta"]];
 const SG={Head:'M6 20c0-8 4-13 10-13s10 5 10 13v4h-5v-5h-10v5H6Z',Neck:'M9 5c1 7 4 11 7 11s6-4 7-11M16 16v4m-4 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0',Shoulders:'M4 22c0-8 5-12 12-12s12 4 12 12l-5 2c-1-5-3-7-7-7s-6 2-7 7Z',Back:'M10 5h12l4 22-10-4-10 4Z',Chest:'M10 5l6 3 6-3 5 5-3 4v14H8V14l-3-4Z',Wrist:'M9 9h14v14H9ZM9 14h14M9 19h14',Hands:'M10 27V14a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v7c0 4-3 6-6 6Z',Waist:'M4 13h24v7H4ZM13 12h6v9h-6Z',Legs:'M9 5h14l-1 22h-5l-1-14-1 14h-5Z',Feet:'M11 5h7v13l8 4v5H8V18Z',Ring:'M16 10a8 8 0 1 0 .1 0M13 6l3-3 3 3-3 4Z',Trinket:'M16 4l9 9-9 15-9-15Z',"Main Hand":'M24 4l4 4-15 15-3 1 1-3ZM8 20l4 4-4 4-4-4Z',"Off Hand":'M16 6a10 10 0 1 0 .1 0M16 11a5 5 0 1 0 .1 0',Ranged:'M7 25 22 10m0 0 2-5 3 3-5 2M5 27l3-1-2-2Z'};
@@ -609,9 +619,8 @@ function drawScene(){
 function ring(p){const r=84,c=2*Math.PI*r,f=Math.max(0,Math.min(1,p/100));
  $('ring').innerHTML=`<circle cx="100" cy="100" r="96" fill="#0d0a13" opacity=".75"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="#2c2438" stroke-width="10"/><circle class="arc" cx="100" cy="100" r="${r}" fill="none" stroke="#7bd75a" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#c9a45a" stroke-width="1" opacity=".6"/>`+Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2;return `<line x1="${100+Math.cos(a)*92}" y1="${100+Math.sin(a)*92}" x2="${100+Math.cos(a)*96}" y2="${100+Math.sin(a)*96}" stroke="#c9a45a" stroke-width="${i%6?1:2.5}"/>`}).join('')}
 
-let NEM=[];
-const nemLoc=(()=>{try{return JSON.parse(localStorage.getItem('jonny-nemici')||'{}')}catch(e){return {}}})();
-const saveNem=()=>{try{localStorage.setItem('jonny-nemici',JSON.stringify(nemLoc))}catch(e){}};
+let NEM=[],NEM_JONNY=[],nemLoc={};
+const saveNem=()=>{try{localStorage.setItem(chiave('nemici'),JSON.stringify(nemLoc))}catch(e){}};
 function nemici(){
  const m={};for(const n of NEM)m[n.nome.toLowerCase()]={...n};
  for(const[k,v]of Object.entries(nemLoc)){const b=m[k]||{nome:v.nome,uccisioni:0,zona:v.zona,data:v.data,note:''};b.uccisioni=Math.max(b.uccisioni,0)+(v.extra||0);if(v.zona)b.zona=v.zona;if(v.data)b.data=v.data;m[k]=b}
@@ -629,15 +638,17 @@ function personaggio(){
  $('p-title').textContent=L<60?`${nf(manca)} XP al livello 60`:`Livello ${L}`;
  $('p-lead').textContent=L<60?`Hai fatto il ${String(pc.toFixed(1)).replace('.',',')}% della strada verso il 60. Il livello ${L+1} arriva tra ${nf((XP[L]||0)-p.esperienza)} XP.`:'';
  $('lv-title').textContent=L<60?`Livello ${L} → ${L+1}`:`Livello ${L}`;$('lvb-i').style.width=(L<60?Math.min(100,p.esperienza/(XP[L]||1)*100):100).toFixed(1)+'%';$('lvb-l').innerHTML=L<60?`<b>${nf(p.esperienza)}</b> / ${nf(XP[L]||0)} XP · <span>${String(p.percentuale).replace('.',',')}%</span> · mancano <b>${nf((XP[L]||0)-p.esperienza)}</b> XP al ${L+1}`:'Hai raggiunto il livello massimo.';
- const MS=[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Felsteed'],[50,'Inferno'],[60,'Dreadsteed']];
+ const MS=MSC[CLASSE]||MSC._;
  $('path').innerHTML=`<div class="jt"><i style="width:${pc.toFixed(2)}%"></i>${MS.map(([l,n])=>`<span class="jm ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"></span>`).join('')}<b class="jy" style="left:${pc.toFixed(2)}%">${L}</b></div>`;
  $('pathl').innerHTML=MS.filter(([l])=>l>L).map(([l,n])=>`<span class="jl ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"><b>${l}</b>${n}</span>`).join('');
  $('figs').innerHTML=[[nf(p.esperienza),`XP su ${nf(p.xp_livello)} del livello ${L}`],[nf(manca),'XP al 60'],[p.missioni_completate,'missioni completate'],[p.missioni_in_corso,'missioni nel diario']].map(([v,l])=>`<div class="fg"><div class="big">${esc(v)}</div><small>${esc(l)}</small></div>`).join('');
  const by=Object.fromEntries(D.equip.map(e=>[e.slot,e]));const vuoti=SLOTS.filter(([k])=>!by[k]&&k!=='Off Hand').length;
- $('eq-note').textContent=vuoti?`${vuoti} slot vuoti: qualunque pezzo con Intelletto o Stamina è già un miglioramento.`:'Tutti gli slot sono occupati.';
- $('equip').innerHTML=SLOTS.map(([k,lab])=>{const e=by[k];if(!e)return `<div class="slot empty"><span class="ic">${slotIcon(k)}</span><div><span class="sl">${lab}</span><span class="nm">vuoto</span></div></div>`;
-  const q=QC[e.qualita]||'#9d9d9d';return `<div class="slot ${e.consiglio&&/debole|inutil|servono poco/i.test(e.consiglio)?'weak':''}" style="--q:${q}"><span class="ic">${okUrl(ICO.oggetti[e.id])?`<img src="${esc(ICO.oggetti[e.id])}" alt="">`:slotIcon(k)}</span><div><span class="sl">${lab}${e.dps?` · ${esc(Number(e.dps).toFixed(1).replace('.',','))} DPS`:''}</span><span class="nm" style="color:${q}">${esc(e.oggetto)}</span><span class="st">${esc(e.statistiche)}</span>${e.consiglio?`<span class="adv">${esc(e.consiglio)}</span>`:''}</div></div>`}).join('');
- $('stats').innerHTML=[["Salute",p.salute],["Mana",p.mana],["Intelletto",p.intelletto],["Stamina",p.stamina],["Spirito",p.spirito],["Spell power",p.spell_power],["Critico",String(p.critico_magie).replace('.',',')+'%'],["Armatura",p.armatura]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+ $('eq-note').textContent=vuoti?`${vuoti} slot vuoti: qualunque pezzo con ${STATN[CLASSE]||'Stamina'} è già un miglioramento.`:'Tutti gli slot sono occupati.';
+ $('equip').innerHTML=SLOTS.map(([k,lab])=>{if(k==='Ranged'&&!INCANT.includes(CLASSE))lab=CLASSE==='Druid'?'Idolo':CLASSE==='Shaman'?'Totem':'A distanza';let e=by[k];if(!e)return `<div class="slot empty"><span class="ic">${slotIcon(k)}</span><div><span class="sl">${lab}</span><span class="nm">vuoto</span></div></div>`;
+  const q=QC[e.qualita]||'#9d9d9d';if(CLASSE!=='Warlock')e={...e,consiglio:''};return `<div class="slot ${e.consiglio&&/debole|inutil|servono poco/i.test(e.consiglio)?'weak':''}" style="--q:${q}"><span class="ic">${okUrl(ICO.oggetti[e.id])?`<img src="${esc(ICO.oggetti[e.id])}" alt="">`:slotIcon(k)}</span><div><span class="sl">${lab}${e.dps?` · ${esc(Number(e.dps).toFixed(1).replace('.',','))} DPS`:''}</span><span class="nm" style="color:${q}">${esc(e.oggetto)}</span><span class="st">${esc(e.statistiche)}</span>${e.consiglio?`<span class="adv">${esc(e.consiglio)}</span>`:''}</div></div>`}).join('');
+ const pc1=v=>v==null?null:String(v).replace('.',',')+'%';
+ $('stats').innerHTML=(INCANT.includes(CLASSE)?[["Salute",p.salute],["Mana",p.mana],["Intelletto",p.intelletto],["Stamina",p.stamina],["Spirito",p.spirito],["Spell power",p.spell_power],["Critico",pc1(p.critico_magie)],["Armatura",p.armatura]]
+  :[["Salute",p.salute],[CLASSE==='Warrior'?'Rage':'Mana',p.mana],["Forza",p.forza],["Agilità",p.agilita],["Stamina",p.stamina],["Intelletto",p.intelletto],["Potenza d'attacco",p.potenza_attacco],["Critico in mischia",pc1(p.critico_mischia)],["Schivata",pc1(p.schivata)],["Armatura",p.armatura]]).filter(x=>x[1]!=null).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
 
 }
 const QC={Poor:'#9d9d9d',Common:'#ece6d6',Uncommon:'#5fd35f',Rare:'#4d9bff',Epic:'#b46cf2',Legendary:'#ff9b3d'};
@@ -655,7 +666,7 @@ function zscene(n){const [t,sky,a,b,c]=ZTYPE[n]||["peaks","#7a6a9a","#2a2438","#
 
 const ZONE=[["Durotar",1,10,"H","Razor Hill"],["Mulgore",1,10,"H","Bloodhoof Village"],["Tirisfal Glades",1,10,"H","Brill"],["Zephras Isle",1,12,"C",""],["The Barrens",10,25,"H","The Crossroads, Camp Taurajo"],["Silverpine Forest",10,20,"H","The Sepulcher"],["Darkshore",10,20,"A",""],["Westfall",10,20,"A",""],["Loch Modan",10,20,"A",""],["Stonetalon Mountains",15,25,"C","Sun Rock Retreat"],["Redridge Mountains",15,25,"A",""],["Ashenvale",18,30,"C","Splintertree Post, Zoram'gar"],["Duskwood",18,30,"A",""],["Hillsbrad Foothills",20,30,"C","Tarren Mill"],["Wetlands",20,30,"A",""],["Thousand Needles",25,35,"C","Freewind Post"],["Alterac Mountains",30,40,"C","missioni da Tarren Mill"],["Arathi Highlands",30,40,"C","Hammerfall"],["Desolace",30,40,"C","Shadowprey Village"],["Stranglethorn Vale",30,45,"C","Grom'gol"],["Badlands",35,45,"C","Kargath"],["Swamp of Sorrows",35,45,"C","Stonard"],["Riverglades",35,45,"C","zona nuova"],["Dustwallow Marsh",35,45,"C","Brackenwall Village"],["The Hinterlands",40,50,"C","Revantusk Village"],["Feralas",40,50,"C","Camp Mojache"],["Tanaris",40,50,"C","Gadgetzan"],["Searing Gorge",45,50,"C",""],["Azshara",45,55,"C","Valormok"],["Blasted Lands",45,55,"C",""],["Felwood",48,55,"C","Bloodvenom Post"],["Un'Goro Crater",48,55,"C","Marshal's Refuge"],["Burning Steppes",50,58,"C","Flame Crest"],["Deadwind Pass",50,60,"C",""],["Western Plaguelands",51,58,"C",""],["Eastern Plaguelands",53,60,"C","Light's Hope Chapel"],["Silithus",55,60,"C","Cenarion Hold"],["Winterspring",55,60,"C","Everlook"],["Mount Hyjal",60,60,"C",""]];
 const ZNOTE={"The Barrens":"Ti resta qualche missione arancione: buona solo se sei di passaggio.","Stonetalon Mountains":"Sei alla fine della zona: chiudi le ultime missioni e vai avanti.","Ashenvale":"Tante missioni per l'Orda, ma su un server PvP gira molta Alleanza.","Hillsbrad Foothills":"Tarren Mill ha moltissime missioni e porta fino al 30.","Thousand Needles":"Da Freewind Post, perfetta dal 25 al 30 e oltre.","Desolace":"Zona tranquilla con tante missioni, dal 30.","Arathi Highlands":"Dal 30, da Hammerfall.","Alterac Mountains":"Dal 30, missioni da Tarren Mill.","Stranglethorn Vale":"Enorme e piena di missioni, ma molto PvP."};
-const SPD={"Shadow Bolt":["X","Lancia un dardo d'ombra che fa danni d'Ombra al bersaglio. È la tua magia principale per fare danni."],
+let SPD={"Shadow Bolt":["X","Lancia un dardo d'ombra che fa danni d'Ombra al bersaglio. È la tua magia principale per fare danni."],
 "Immolate":["X","Dà fuoco al bersaglio: danni di Fuoco subito e altri nei secondi successivi."],
 "Corruption":["A","Corrompe il bersaglio: danni d'Ombra nel tempo. Con il talento Improved Corruption diventa istantanea."],
 "Bane of Agony":["A","Flagello che fa danni d'Ombra nel tempo, sempre più forti verso la fine. Un solo Bane per bersaglio."],
@@ -701,9 +712,9 @@ const SPD={"Shadow Bolt":["X","Lancia un dardo d'ombra che fa danni d'Ombra al b
 "Hellfire":["X","Fiamme tutt'intorno a te che colpiscono i nemici vicini, ma bruciano anche te."],
 "Searing Pain":["X","Danno di Fuoco veloce che genera molta minaccia."],
 "Soul Fire":["X","Grosso danno di Fuoco, lento da lanciare. Costa un Soul Shard."]};
-const RAC=[["Berserking","Attiva: lanci e attacchi il 10% più velocemente per alcuni secondi."],["Rapid Regeneration","Attiva: recuperi il 50% della salute massima nel tempo, se resti fuori dai guai."],["Regeneration","Passiva: rigeneri salute il 10% più in fretta e una parte continua anche in combattimento."],["Beast Slaying","Passiva: fai più danni alle bestie."]];
-const TALSP={sbn:"X",cfg:"X",inc:"X",boh:"X",sl:"A",wr:"A",amp:"A",coe:"A",ds:"D",fd:"D",slk:"D"};
-const SCH={A:["Affliction","#a48be0"],D:["Demonology","#e0b85a"],X:["Destruction","#e2574c"],R:["Razziali","#7bd75a"]};
+let RAC=[["Berserking","Attiva: lanci e attacchi il 10% più velocemente per alcuni secondi."],["Rapid Regeneration","Attiva: recuperi il 50% della salute massima nel tempo, se resti fuori dai guai."],["Regeneration","Passiva: rigeneri salute il 10% più in fretta e una parte continua anche in combattimento."],["Beast Slaying","Passiva: fai più danni alle bestie."]];
+let TALSP={sbn:"X",cfg:"X",inc:"X",boh:"X",sl:"A",wr:"A",amp:"A",coe:"A",ds:"D",fd:"D",slk:"D"};
+let SCH={A:["Affliction","#a48be0"],D:["Demonology","#e0b85a"],X:["Destruction","#e2574c"],R:["Razziali","#7bd75a"]};
 function buildBook(){const m={};
  for(const [lv,[nu,rk]] of Object.entries(TRAINER).map(([l,v])=>[+l,v]))for(const part of [nu,rk])for(const it of (part||'').split(', ').filter(Boolean)){const x=it.match(/^(.*?)(?: (\d+))?( \(missione\))?$/);const n=x[1];(m[n]=m[n]||{n,r:[],q:!!x[3]}).r.push([x[2]?+x[2]:1,lv]);if(x[3])m[n].q=true}
  const out=Object.values(m).filter(s=>SPD[s.n]).map(s=>({n:s.n,s:SPD[s.n][0],d:SPD[s.n][1],r:s.r.sort((a,b)=>a[1]-b[1]),q:s.q}));
@@ -718,11 +729,11 @@ function grimorio(){
  const st=s=>{if(s.tal&&!r[s.tal])return 'tal';const have=s.r.filter(x=>x[1]<=L);return have.length?'mia':'futura'};
  const mine=BOOK.filter(s=>st(s)==='mia').length,fut=BOOK.filter(s=>st(s)!=='mia').length;
  $('g-title').textContent=`Grimorio: ${mine} magie già tue, ${fut} in arrivo`;
- $('g-filt').innerHTML=[['tutte','Tutte'],['mia','Già mie'],['futura','In arrivo']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${bkF===k}">${l}</button>`).join('')+Object.entries({tutte:'Tutte le scuole',A:'Affliction',D:'Demonology',X:'Destruction',R:'Razziali'}).map(([k,l])=>`<button data-s="${k}" aria-pressed="${bkS===k}">${l}</button>`).join('');
+ $('g-filt').innerHTML=[['tutte','Tutte'],['mia','Già mie'],['futura','In arrivo']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${bkF===k}">${l}</button>`).join('')+Object.entries({tutte:'Tutti gli alberi',...Object.fromEntries(Object.entries(SCH).map(([k,v])=>[k,v[0]]))}).map(([k,l])=>`<button data-s="${k}" aria-pressed="${bkS===k}">${l}</button>`).join('');
  const list=BOOK.filter(s=>(bkS==='tutte'||s.s===bkS)&&(bkF==='tutte'||(bkF==='mia'?st(s)==='mia':st(s)!=='mia'))&&(!bkQ||(s.n+' '+s.d).toLowerCase().includes(bkQ)))
   .sort((a,b)=>{const fa=st(a)==='mia'?0:1,fb=st(b)==='mia'?0:1;return fa-fb||(fa?a.r[0][1]-b.r[0][1]:a.n.localeCompare(b.n))});
  $('g-list').innerHTML=list.map(s=>{const c=SCH[s.s][1],state=st(s),have=s.r.filter(x=>x[1]<=L),cur=have[have.length-1],nx=s.r.find(x=>x[1]>L),max=s.r[s.r.length-1][0];
-  let line;if(s.s==='R')line='Razziale dei Troll';else if(state==='tal')line=`Talento: serve ${esc(TB[s.tal].en)} nel calcolatore (dal livello ${s.r[0][1]})`;else if(state==='mia')line=`Grado ${cur[0]}${max>1?` di ${max}`:''}${nx?` · grado ${nx[0]} al livello ${nx[1]}`:max>1?' · grado massimo':''}`;else line=`Si impara al livello ${s.r[0][1]}${s.q?' con una missione':''}${max>1?` · ${max} gradi`:''}`;
+  let line;if(s.s==='R')line=`Razziale (${esc(D.profilo.razza||'')})`;else if(state==='tal')line=`Talento: serve ${esc(TB[s.tal].en)} nel calcolatore (dal livello ${s.r[0][1]})`;else if(state==='mia')line=`Grado ${cur[0]}${max>1?` di ${max}`:''}${nx?` · grado ${nx[0]} al livello ${nx[1]}`:max>1?' · grado massimo':''}`;else line=`Si impara al livello ${s.r[0][1]}${s.q?' con una missione':''}${max>1?` · ${max} gradi`:''}`;
   return `<article class="spell ${state!=='mia'?'fut':''}" style="--c:${c}"><span class="si">${sicon(s.n,c)}</span><div><h4>${esc(s.n)}</h4><p class="sl2">${line}</p><p class="sd">${esc(s.d)}</p></div></article>`}).join('')||'<p class="note">Nessuna magia con questi filtri.</p>';
 }
 
@@ -747,10 +758,30 @@ function diario(){
 
 let OGG={},AMICI=[],ASTA=null;
 const QCOL={Poor:'#9d9d9d',Common:'#ece6d6',Uncommon:'#1eff00',Rare:'#3b8cff',Epic:'#b46cf2',Legendary:'#ff8000'};
+const PESI={Warlock:{INTELLECT:1,STAMINA:1,SPIRIT:.5,SPELL_POWER:1.2},Mage:{INTELLECT:1,STAMINA:.8,SPIRIT:.5,SPELL_POWER:1.2},
+ Druid:{AGILITY:1,STRENGTH:1,STAMINA:.8,INTELLECT:.4,SPIRIT:.2},Warrior:{STRENGTH:1,AGILITY:.7,STAMINA:.9},Shaman:{STRENGTH:1,AGILITY:.6,INTELLECT:.6,STAMINA:.8,SPELL_POWER:.6}};
+function valoreOgg(o){if(!o.stat)return CLASSE==='Warlock'?o.punteggio:null;const w=PESI[CLASSE]||PESI.Warlock;let p=0;
+ for(const[k,v]of Object.entries(o.stat))p+=(w[k]||0)*v;if(o.sp&&w.SPELL_POWER)p+=w.SPELL_POWER*o.sp;
+ const ra=['RANGED','RANGEDRIGHT','THROWN'].includes(o.tipo);if(o.dps){if(INCANT.includes(CLASSE)){if(ra)p+=o.dps}else if(!ra)p+=o.dps*3}
+ return Math.round(p*10)/10}
+function usabileOgg(o){if(!o.stat)return CLASSE==='Warlock'?o.usabile:null;
+ const s=(o.sottoclasse||'').toLowerCase(),t=o.tipo,L=D.profilo.livello;
+ if(['NECK','FINGER','TRINKET','CLOAK'].includes(t)||s==='cloth')return true;
+ if(s==='leather')return ['Druid','Shaman','Warrior'].includes(CLASSE);
+ if(s==='mail')return CLASSE==='Warrior'||(CLASSE==='Shaman'&&L>=40);
+ if(s==='plate')return CLASSE==='Warrior'&&L>=40;
+ if(/shield/.test(s))return ['Warrior','Shaman'].includes(CLASSE);
+ if(/miscellaneous/.test(s))return CLASSE!=='Warrior';
+ if(/idol/.test(s))return CLASSE==='Druid';if(/totem/.test(s))return CLASSE==='Shaman';if(/libram/.test(s))return false;
+ if(/wand/.test(s))return INCANT.includes(CLASSE);
+ const due=t==='TWOHWEAPON';
+ const ARMI={Warlock:/staff|dagger|sword/,Mage:/staff|dagger|sword/,Druid:/staff|mace|dagger|fist/,Shaman:/staff|mace|axe|dagger|fist/,Warrior:/./};
+ if(INCANT.includes(CLASSE)&&due&&/sword/.test(s))return false;
+ return (ARMI[CLASSE]||/./).test(s)}
 function premi(id){const ix=IDX.find(m=>m.id===id)||{sc:[],fi:[]};const pm=(OGG._premi||{})[id]||{};const sc=ix.sc.length?ix.sc:(pm.scelta||[]),fi=ix.fi.length?ix.fi:(pm.fissi||[]);const eq=(D&&D.equip)||[];
  return [...sc.map(i=>[i,true]),...fi.map(i=>[i,false])].map(([i,sc])=>{const o=OGG[i];if(!o)return null;
   const cur=eq.filter(e=>(o.slot||[]).includes(e.tipo));const base=(o.slot||[]).length?Math.min(...(o.slot||[]).map(sl=>{const e=eq.find(x=>x.tipo===sl);return e&&e.punteggio!=null?e.punteggio:0})):null;
-  const delta=o.usabile&&base!=null&&o.punteggio!=null?Math.round((o.punteggio-base)*10)/10:null;return {...o,id:i,scelta:sc,delta}}).filter(Boolean)}
+  const us=usabileOgg(o),val=valoreOgg(o);const delta=us&&base!=null&&val!=null?Math.round((val-base)*10)/10:null;return {...o,usabile:us,punteggio:val,id:i,scelta:sc,delta}}).filter(Boolean)}
 function premiHtml(id){const ps=premi(id);if(!ps.length)return '';
  return `<ul class="premi">${ps.map(o=>`<li>${okUrl(o.icona)?`<img src="${esc(o.icona)}" alt="">`:'<span class="pi"></span>'}<div><span style="color:${QCOL[o.qualita]||'#ece6d6'}">${esc(o.nome)}</span>${o.scelta?' <small class="note">a scelta</small>':''}<small class="note" style="display:block">${esc(o.statistiche||'')}</small></div>${!o.usabile?'<span class="tag">non per te</span>':o.delta>0?`<span class="tag ok">upgrade +${String(o.delta).replace('.',',')}</span>`:o.delta!=null?'<span class="tag">non migliora</span>':''}</li>`).join('')}</ul>`}
 const haUpgrade=id=>premi(id).some(o=>o.usabile&&o.delta>0);
@@ -784,7 +815,7 @@ function scheda(id){
 function renderAI(c){if(c.ignota)return `<p class="note">${esc(c.ignota)}</p>`;
  return `<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(c.cosa)}</dd><dt>Dove</dt><dd>${esc(c.dove)}</dd><dt>Chi la dà</dt><dd>${esc(c.inizio)}</dd><dt>Consegna</dt><dd>${esc(c.consegna)}</dd>${c.consiglio?`<dt>Consiglio</dt><dd>${esc(c.consiglio)}</dd>`:''}${c.storia?`<dt>Storia</dt><dd class="note">${esc(c.storia)}</dd>`:''}</dl><p class="note">Spiegazione scritta da Claude a memoria: controlla i dettagli in gioco.</p>`}
 async function chiediAI(){const m=IDX.find(x=>x.id===qSel);if(!m||!SAMPLE)return;const b=$('q-ai');b.disabled=true;b.textContent='Sto preparando la spiegazione…';
- const prompt=`Sei un esperto di World of Warcraft Classic. Descrivi in italiano la missione "${m.n}" (id ${m.id}) per un Warlock troll dell'Orda. Dati certi dall'archivio: livello ${m.l}, livello richiesto ${m.r}, zona ${m.z}, ${m.x} XP. Rispondi SOLO con un oggetto JSON con le chiavi: "cosa" (cosa uccidere o raccogliere e quanti), "dove" (luogo preciso nella zona), "inizio" (PNG che la dà e dove), "consegna" (a chi e dove consegnarla), "consiglio" (un consiglio pratico per un Warlock da solo), "storia" (una frase sulla trama). Testo breve e concreto. Lascia in inglese i nomi propri di PNG, luoghi, oggetti e mostri. Se non conosci davvero questa missione rispondi solo {"ignota":"Non conosco abbastanza bene questa missione per descriverla senza inventare."}. Non inventare dettagli.`;
+ const prompt=`Sei un esperto di World of Warcraft Classic. Descrivi in italiano la missione "${m.n}" (id ${m.id}) per un ${D.profilo.classe||'Warlock'} ${D.profilo.razza||''} dell'Orda. Dati certi dall'archivio: livello ${m.l}, livello richiesto ${m.r}, zona ${m.z}, ${m.x} XP. Rispondi SOLO con un oggetto JSON con le chiavi: "cosa" (cosa uccidere o raccogliere e quanti), "dove" (luogo preciso nella zona), "inizio" (PNG che la dà e dove), "consegna" (a chi e dove consegnarla), "consiglio" (un consiglio pratico per un ${D.profilo.classe||'Warlock'} da solo), "storia" (una frase sulla trama). Testo breve e concreto. Lascia in inglese i nomi propri di PNG, luoghi, oggetti e mostri. Se non conosci davvero questa missione rispondi solo {"ignota":"Non conosco abbastanza bene questa missione per descriverla senza inventare."}. Non inventare dettagli.`;
  try{const r=await SAMPLE.json?await SAMPLE.json(prompt,{modelTier:'default'}):JSON.parse((await SAMPLE(prompt)).text);qCache[m.id]=r;try{localStorage.setItem('jonny-q-it',JSON.stringify(qCache))}catch(e){}$('q-body').innerHTML=renderAI(r)}
  catch(e){b.disabled=false;b.textContent='Riprova';$('q-body').insertAdjacentHTML('beforeend',`<p class="req">${e&&e.code==='rate_limited'?'Troppe richieste: riprova tra poco.':e&&e.code==='not_granted'?'Permesso negato: senza il consenso non posso scrivere la spiegazione.':'Non sono riuscito a preparare la spiegazione.'}</p>`)}}
 
@@ -803,7 +834,29 @@ function zone(){
 }
 
 let TRN=6;try{TRN=+localStorage.getItem('jonny-trn')||6}catch(e){}
-const TAL_RANK=/^(Siphon Life|Shadowburn|Conflagrate|Incinerate|Bane of Havoc|Wrack|Amplify Curse|Curse of Exhaustion|Demonic Sacrifice|Fel Domination|Soul Link)\b/;
+let TAL_RANK=/^(Siphon Life|Shadowburn|Conflagrate|Incinerate|Bane of Havoc|Wrack|Amplify Curse|Curse of Exhaustion|Demonic Sacrifice|Fel Domination|Soul Link)\b/;
+const WL={TREES,TD,TRAINER,HINT,SPD,TALSP,SCH,IV,TAL_RANK,RAC};
+const CLASSE_IT={Warlock:'Warlock',Druid:'Druido',Warrior:'Guerriero',Mage:'Mago',Shaman:'Sciamano'};
+const INCANT=['Warlock','Mage'];
+const MSC={Warlock:[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Felsteed'],[50,'Inferno'],[60,'Dreadsteed']],
+ Druid:[[10,'Bear Form'],[20,'Cat Form'],[30,'Travel Form'],[40,'Cavalcatura'],[50,'Gift of the Wild'],[60,'Livello 60']],
+ Warrior:[[10,'Defensive Stance'],[20,'Cleave'],[30,'Berserker Stance'],[40,'Cavalcatura'],[50,'Recklessness'],[60,'Livello 60']],
+ Mage:[[10,'Frost Nova'],[20,'Blink'],[30,'Ice Armor'],[40,'Cavalcatura'],[50,'Teleport: Dalaran'],[60,'Livello 60']],
+ Shaman:[[10,'Searing Totem'],[20,'Ghost Wolf'],[30,'Windfury Weapon'],[40,'Cavalcatura'],[50,'Riptide 2'],[60,'Livello 60']],
+ _:[[10,'Talenti'],[20,'Livello 20'],[30,'Livello 30'],[40,'Cavalcatura'],[50,'Livello 50'],[60,'Livello 60']]};
+const STATN={Warlock:'Intelletto o Stamina',Mage:'Intelletto o Stamina',Druid:'Agilità, Forza o Stamina',Warrior:'Forza o Stamina',Shaman:'Forza, Intelletto o Stamina'};
+let CLASSE='Warlock',CLASSI={},RAZZE={},ELENCO=[];
+function usaClasse(c,cfg,razza){
+ if(c==='Warlock'||!cfg){({TREES,TD,TRAINER,HINT,SPD,TALSP,SCH,IV,TAL_RANK}=WL)}
+ else{const L='ADX';TREES=cfg.alberi.map(([n,col])=>[n,n,col]);TD=cfg.td;TRAINER=cfg.trainer;HINT=cfg.hint||{};IV=cfg.build;
+  SPD=Object.fromEntries(Object.entries(cfg.magie).map(([n,[i,d]])=>[n,[L[i],d]]));
+  SCH={A:[TREES[0][1],TREES[0][2]],D:[TREES[1][1],TREES[1][2]],X:[TREES[2][1],TREES[2][2]],R:['Razziali','#7bd75a']};
+  TALSP=Object.fromEntries(cfg.talmagie.map(n=>TD.find(t=>t[1]===n)).filter(Boolean).map(t=>[t[0],L[t[3]]]));
+  TAL_RANK=new RegExp('^('+cfg.talmagie.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b');}
+ T=TD.map(a=>({id:a[0],en:a[1],it:a[2],tree:a[3],row:a[4],col:a[5],max:a[6],pre:a[7],g:a[8],d:a[9]}));
+ TB=Object.fromEntries(T.map(t=>[t.id,t]));BYEN=Object.fromEntries(T.map(t=>[t.en,t]));
+ RAC=RAZZE[razza]||(c==='Warlock'?WL.RAC:[]);BOOK=null;bkS='tutte';
+}
 const trList=s=>(s||'').split(', ').filter(Boolean).map(x=>TAL_RANK.test(x)?`${esc(x)} <small class="note">(solo con il talento)</small>`:esc(x).replace(/ \(missione\)/,' <small class="note">(missione)</small>')).join(', ');
 function trainer(){
  const L=D.profilo.livello,max=TRN>=60?60:Math.min(60,L+TRN);
@@ -830,6 +883,11 @@ function talenti(){
 
 function professioni(){
  const P=Object.fromEntries(D.professioni.map(p=>[p.professione,p]));
+ const guida=!!(P.Alchemy||P.Herbalism);$('herb').hidden=!guida;$('shop-card').hidden=!guida;
+ if(!guida){const pr=D.professioni.filter(p=>p.tipo!=='secondaria'&&!['First Aid','Cooking','Fishing'].includes(p.professione));
+  $('alc').innerHTML=`<h3>Professioni principali</h3>${pr.length?`<ul class="list">${pr.map(p=>`<li><div class="row"><span>${esc(p.professione)}</span><span class="r">${p.punti}/${p.massimo}</span></div><div class="bar"><i style="width:${(p.punti/Math.max(p.massimo,1)*100).toFixed(0)}%"></i></div><div class="note">${p.punti>=p.massimo-5&&p.massimo<300?`Sei quasi al massimo: torna dal trainer per il grado successivo (${p.massimo<=75?'Journeyman, dal livello 10':p.massimo<=150?'Expert, dal livello 20':'Artisan, dal livello 35'}).`:'Continua a salire: il trainer ti serve al prossimo massimo.'}</div></li>`).join('')}</ul>`:'<p class="note">Nessuna professione principale imparata.</p>'}<p class="note">La guida passo passo c'è per Alchemy ed Herbalism; per le altre professioni vedi punti e prossimo trainer.</p>`;
+  $('sec').innerHTML=['First Aid','Cooking','Fishing'].filter(k=>P[k]).map(k=>{const p=P[k];return `<li><div class="row"><span>${esc(k)}</span><span class="r">${p.punti}/${p.massimo}</span></div><div class="bar"><i style="width:${p.punti/p.massimo*100}%"></i></div></li>`}).join('')||'<li class="note">Nessuna professione secondaria.</li>';
+  return}
  const al=P.Alchemy||{punti:0,massimo:75},he=P.Herbalism||{punti:0,massimo:75};
  const track=(v,max,marks)=>`<div class="ptrack"><i style="width:${Math.min(100,v/225*100)}%"></i>${marks.map(([m,t])=>`<span class="mk" style="left:${m/225*100}%">${esc(t)}</span>`).join('')}</div>`;
  const steps=ALC.filter(s=>s[1]>al.punti&&s[0]<al.massimo);
@@ -868,11 +926,11 @@ $('tc-trees').addEventListener('contextmenu',e=>{const b=e.target.closest('.tal-
 $('tc-info').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;a.dataset.act==='add'?add(sel):rem(sel)});
 $('tc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=+b.dataset.tab;drawTC()});
 $('tc-level').addEventListener('change',e=>{let v=Math.round(+e.target.value)||10;v=Math.min(60,Math.max(10,v));TC.level=v;TC.order=TC.order.slice(0,v-9);saveTC();talenti()});
-$('tc-iv').addEventListener('click',()=>{TC.order=IV.slice(0,Math.max(0,TC.level-9));saveTC();$('tc-msg').textContent=`Caricata la build leveling di Icy Veins fino al livello ${TC.level}.`;talenti()});
+$('tc-iv').addEventListener('click',()=>{TC.order=IV.slice(0,Math.max(0,TC.level-9));saveTC();$('tc-msg').textContent=`Caricata la build da livellamento fino al livello ${TC.level}.`;talenti()});
 $('tc-game').addEventListener('click',()=>{const o=[];const g=(D.talenti||[]).map(x=>[BYEN[x.nome],x.grado]).filter(x=>x[0]).sort((a,b)=>a[0].row-b[0].row);for(const[t,n]of g)for(let i=0;i<n;i++)o.push(t.id);TC.order=o;saveTC();$('tc-msg').textContent='Caricati i talenti che hai in gioco (l\'ordine è per riga, non quello reale).';talenti()});
 $('tc-undo').addEventListener('click',()=>{TC.order.pop();saveTC();talenti()});
 $('tc-reset').addEventListener('click',()=>{TC.order=[];saveTC();talenti()});
-$('tc-copy').addEventListener('click',()=>{const r=ranksOf(TC.order);const txt=`Jonny Maledetto, livello ${TC.level} (${[0,1,2].map(i=>treePts(r,i)).join('/')}):\n`+TREES.map((x,i)=>x[1]+': '+T.filter(t=>t.tree===i&&r[t.id]).map(t=>`${t.en} ${r[t.id]}/${t.max}`).join(', ')).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('tc-msg').textContent='Build copiata.'},()=>{$('tc-msg').textContent=txt})});
+$('tc-copy').addEventListener('click',()=>{const r=ranksOf(TC.order);const txt=`${D.profilo.nome}, livello ${TC.level} (${[0,1,2].map(i=>treePts(r,i)).join('/')}):\n`+TREES.map((x,i)=>x[1]+': '+T.filter(t=>t.tree===i&&r[t.id]).map(t=>`${t.en} ${r[t.id]}/${t.max}`).join(', ')).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('tc-msg').textContent='Build copiata.'},()=>{$('tc-msg').textContent=txt})});
 
 $('g-filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)bkF=b.dataset.f;if(b.dataset.s)bkS=b.dataset.s;grimorio()});
 $('g-q').addEventListener('input',e=>{bkQ=e.target.value.trim().toLowerCase();grimorio()});
@@ -885,20 +943,28 @@ $('nem').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b
 $('nform').addEventListener('submit',e=>{e.preventDefault();const n=$('n-nome').value.trim();if(!n)return;const k=n.toLowerCase();const v=nemLoc[k]||(nemLoc[k]={nome:n,extra:0});v.extra=(v.extra||0)+1;v.zona=$('n-zona').value.trim()||v.zona;v.data=new Date().toISOString().slice(0,10);saveNem();$('n-nome').value='';$('n-zona').value='';nemici()});
 
 function immagini(){
- const pg=okUrl(ICO.personaggio&&ICO.personaggio['main-raw']),av=okUrl(ICO.personaggio&&ICO.personaggio.avatar);
- if(pg){const i=$('hero-pg');i.src=pg;i.hidden=false;document.querySelector('.hero').classList.add('con-pg')}
- if(av){const a=$('av');a.src=av;a.hidden=false;document.querySelector('.top>svg').style.display='none'}
+ const io=PG==='jonny-maledetto'?ICO.personaggio||{}:{};
+ const pg=okUrl(D.profilo.figura)||okUrl(io['main-raw']),av=okUrl(D.profilo.avatar)||okUrl(io.avatar);
+ const i=$('hero-pg');i.hidden=!pg;if(pg)i.src=pg;else i.removeAttribute('src');document.querySelector('.hero').classList.toggle('con-pg',!!pg);
+ const a=$('av');a.hidden=!av;if(av)a.src=av;document.querySelector('.top>svg').style.display=av?'none':'';
 }
 
 $('tr-f').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;TRN=+b.dataset.n;try{localStorage.setItem('jonny-trn',TRN)}catch(x){}trainer()});
 const REPO='https://github.com/Marcog1t/wow-forever/issues/new';
 const issue=t=>`${REPO}?title=${encodeURIComponent(t)}&body=${encodeURIComponent('Richiesta inviata da Jonny Companion.')}`;
 const cumXP=l=>{let t=0;for(let i=1;i<l;i++)t+=XP[i]||0;return t};
+function gruppo(){
+ const g=ELENCO.filter(e=>!e.errore).map(e=>({...e}));
+ if(!g.length)g.push({slug:'jonny-maledetto',nome:D.profilo.nome,livello:D.profilo.livello,esperienza:D.profilo.esperienza,classe:'Warlock',file:'dati-jonny.json'});
+ for(const a of AMICI.filter(a=>!a.errore))if(!g.some(e=>e.nome.toLowerCase()===a.nome.toLowerCase()))g.push({...a,slug:null});
+ const cur=g.find(e=>e.slug===PG);if(cur){cur.livello=D.profilo.livello;cur.esperienza=D.profilo.esperienza;cur.avatar=D.profilo.avatar||cur.avatar}
+ if(PG==='jonny-maledetto'){const j=g.find(e=>e.slug===PG);if(j&&!okUrl(j.avatar))j.avatar=ICO.personaggio&&ICO.personaggio.avatar}
+ return g}
 function amici(){
- const io={nome:D.profilo.nome,livello:D.profilo.livello,esperienza:D.profilo.esperienza,classe:'Warlock',avatar:okUrl(ICO.personaggio&&ICO.personaggio.avatar),io:true};
- const tutti=[io,...AMICI.filter(a=>!a.errore)].map(a=>({...a,tot:cumXP(a.livello)+(a.esperienza||0)})).sort((a,b)=>b.tot-a.tot),T=cumXP(60);
- const err=AMICI.filter(a=>a.errore);
- $('amici').innerHTML=tutti.map((a,i)=>`<li class="${a.io?'io':'cl'}" ${a.io?'':`data-am="${esc(a.nome)}" tabindex="0" role="button"`}><b class="pos">${i+1}</b>${okUrl(a.avatar)?`<img src="${esc(a.avatar)}" alt="">`:'<span class="pi"></span>'}<div><span class="an">${esc(a.nome)}</span><small class="note"> ${esc(a.classe||'')} · livello ${a.livello}</small><div class="bar"><i style="width:${(a.tot/T*100).toFixed(1)}%"></i></div></div>${a.io?'':`<a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener" aria-label="Rimuovi ${esc(a.nome)}">×</a>`}</li>`).join('')+err.map(a=>`<li><b class="pos">–</b><span class="pi"></span><div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.errore)}</small></div><a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener">×</a></li>`).join('')+(AMICI.length?'':'<li class="note">Aggiungi i tuoi amici per confrontare i livelli. La barra mostra la strada fatta verso il 60.</li>');
+ const tutti=gruppo().map(a=>({...a,io:a.slug===PG,tot:cumXP(a.livello)+(a.esperienza||0)})).sort((a,b)=>b.tot-a.tot),T=cumXP(60);
+ const err=[...ELENCO.filter(a=>a.errore),...AMICI.filter(a=>a.errore&&!ELENCO.some(e=>e.nome.toLowerCase()===a.nome.toLowerCase()))];
+ const amicoDi=a=>a.slug!=='jonny-maledetto';
+ $('amici').innerHTML=tutti.map((a,i)=>`<li class="${a.io?'io':'cl'}" ${a.io?'':`${a.slug?`data-pg="${esc(a.slug)}"`:`data-am="${esc(a.nome)}"`} tabindex="0" role="button"`}><b class="pos">${i+1}</b>${okUrl(a.avatar)?`<img src="${esc(a.avatar)}" alt="">`:'<span class="pi"></span>'}<div><span class="an">${esc(a.nome)}</span><small class="note"> ${esc(CLASSE_IT[a.classe]||a.classe||'')} · livello ${a.livello}${a.io?' · scheda aperta':''}</small><div class="bar"><i style="width:${(a.tot/T*100).toFixed(1)}%"></i></div></div>${!amicoDi(a)?'':`<a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener" aria-label="Rimuovi ${esc(a.nome)}">×</a>`}</li>`).join('')+err.map(a=>`<li><b class="pos">–</b><span class="pi"></span><div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.errore)}</small></div><a class="rm" href="${issue('Rimuovi amico: '+a.nome)}" target="_blank" rel="noopener">×</a></li>`).join('')+(tutti.length>1||err.length?'':'<li class="note">Aggiungi i tuoi amici per confrontare i livelli. La barra mostra la strada fatta verso il 60.</li>');
 }
 function sessioni(){
  const R=(D.registro||[]).map(r=>({...r,t:new Date(r.aggiornato),tot:cumXP(r.livello)+r.esperienza})).filter(r=>!isNaN(r.t)).sort((a,b)=>a.t-b.t);
@@ -913,7 +979,7 @@ function sessioni(){
   const pts=R.map(r=>`${X(r.t).toFixed(1)},${Y(r.livello_decimale).toFixed(1)}`).join(' ');
   let g='';for(let v=lo;v<=hi;v++)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c2438"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#a69db3">${v}</text>`;
   svg.innerHTML=g+`<polygon points="${ml},${H-mb} ${pts} ${X(last.t)},${H-mb}" fill="#7bd75a22"/><polyline points="${pts}" fill="none" stroke="#7bd75a" stroke-width="2.5"/>`+R.map(r=>`<circle cx="${X(r.t)}" cy="${Y(r.livello_decimale)}" r="3.5" fill="#7bd75a"/>`).join('')};
- draw();if(!window.__ro){window.__ro=new ResizeObserver(draw);window.__ro.observe(svg)}
+ window.__sesDraw=draw;draw();if(!window.__ro){window.__ro=new ResizeObserver(()=>window.__sesDraw());window.__ro.observe(svg)}
 }
 function asta(){const el=$('asta');if(!el)return;if(!ASTA||!ASTA.prezzi){el.innerHTML='<p class="note">I prezzi dell\'asta non sono disponibili: Blizzard non li fornisce per WoW Forever, oppure non sono ancora stati scaricati.</p>';return}
  const m=c=>{c=Math.round(c);const g=Math.floor(c/1e4),a=Math.floor(c%1e4/100),r=c%100;return [g?g+'o':'',a?a+'a':'',(!g&&!a)||r?r+'r':''].filter(Boolean).join(' ')};
@@ -936,21 +1002,53 @@ function dettaglioAmico(nome){const a=AMICI.find(x=>x.nome===nome);if(!a||a.erro
  ${(a.equip||[]).length?`<h4>Equipaggiamento</h4><ul class="premi">${a.equip.map(e=>{const u=okUrl(ICO.oggetti&&ICO.oggetti[e.id]);return `<li>${u?`<img src="${esc(u)}" alt="">`:'<span class="pi"></span>'}<div><span style="color:${QCOL[e.qualita]||'#ece6d6'}">${esc(e.oggetto)}</span><small class="note" style="display:block">${esc(SLOT_IT[e.slot]||e.slot)}${e.statistiche?' · '+esc(e.statistiche):''}</small></div><span></span></li>`}).join('')}</ul>`:''}
  ${(a.talenti||[]).length?`<h4>Talenti</h4><p class="note">${a.talenti.map(t=>`${esc(t.nome)} ${t.grado}`).join(' · ')}</p>`:''}`;
  $('am-det').showModal()}
-$('amici').addEventListener('click',e=>{if(e.target.closest('.rm'))return;const li=e.target.closest('[data-am]');if(li)dettaglioAmico(li.dataset.am)});
-$('amici').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('[data-am]');if(li)dettaglioAmico(li.dataset.am)}});
+const apriLi=li=>{if(!li)return;if(li.dataset.pg)scegli(li.dataset.pg);else if(li.dataset.am)dettaglioAmico(li.dataset.am)};
+$('amici').addEventListener('click',e=>{if(e.target.closest('.rm'))return;apriLi(e.target.closest('[data-pg],[data-am]'))});
+$('amici').addEventListener('keydown',e=>{if(e.key==='Enter')apriLi(e.target.closest('[data-pg],[data-am]'))});
+function listaPg(){const g=gruppo().filter(a=>a.slug);
+ $('pg-list').innerHTML=g.map(a=>`<li data-pg="${esc(a.slug)}" tabindex="0" role="button" ${a.slug===PG?'aria-current="true"':''}>${okUrl(a.avatar)?`<img src="${esc(a.avatar)}" alt="">`:'<span class="pi"></span>'}<div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.razza||'')} ${esc(CLASSE_IT[a.classe]||a.classe||'')} · livello ${a.livello}</small></div><span class="tag ${a.slug===PG?'ok':''}">${a.slug===PG?'aperto':'apri'}</span></li>`).join('')+
+  ELENCO.filter(a=>a.errore).map(a=>`<li aria-disabled="true"><span class="pi"></span><div><span class="an">${esc(a.nome)}</span><small class="note" style="display:block">${esc(a.errore)}</small></div><span></span></li>`).join('')}
+$('pg-btn').addEventListener('click',()=>{listaPg();$('pg-dlg').showModal()});
+$('pg-x').addEventListener('click',()=>$('pg-dlg').close());
+$('pg-add').addEventListener('click',()=>{$('pg-dlg').close();$('am-add').click()});
+$('pg-list').addEventListener('click',e=>{const li=e.target.closest('[data-pg]');if(li){$('pg-dlg').close();scegli(li.dataset.pg)}});
+$('pg-list').addEventListener('keydown',e=>{const li=e.target.closest('[data-pg]');if(li&&e.key==='Enter'){$('pg-dlg').close();scegli(li.dataset.pg)}});
 $('am-det-x').addEventListener('click',()=>$('am-det').close());
 
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
+ const sub=`${p.razza||'Troll'} ${CLASSE}`;$('sub').textContent=sub+' · WoW Forever EU';$('h-sub').textContent=`${sub} · ${p.fazione==='Alliance'?'Alleanza':'Orda'} · WoW Forever EU`;
+ document.title=`${p.nome} · WoW Forever Companion`;
+ $('tc-lead').textContent=`Gli alberi del ${CLASSE} di WoW Forever`;
+ $('g-lead').textContent=`Tutte le magie del ${CLASSE} e le razziali dei ${p.razza||'Troll'}: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.`;
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
- if(!localStorage.getItem('jonny-talenti')){TC.level=p.livello;TC.order=IV.slice(0,Math.max(0,p.livello-9))}
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
  immagini();personaggio();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('icone.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('oggetti.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('amici-dati.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('asta.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,q,ix,nm,ic,og,am,as])=>{OGG=og||{};AMICI=Array.isArray(am)?am:[];ASTA=as;D=j;QIT=q;NEM=nm;ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix){parseIdx(ix);stimaLivelli()}render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
+const prendi=(u,d)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():d).catch(()=>d);
+async function scegli(slug){
+ const e=ELENCO.find(x=>x.slug===slug&&!x.errore)||(slug==='jonny-maledetto'?{slug,file:'dati-jonny.json'}:null);if(!e)return;
+ const d=await fetch(e.file,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+ const c=(d.profilo&&d.profilo.classe)||e.classe||'Warlock';
+ if(c!=='Warlock'&&!CLASSI[c])CLASSI[c]=await prendi(`classi/${c}.json`,null);
+ PG=slug;D=d;CLASSE=c;usaClasse(c,CLASSI[c],d.profilo.razza||e.razza);
+ try{localStorage.setItem('pg-scelto',slug)}catch(x){}
+ const u=new URL(location.href);if(slug==='jonny-maledetto')u.searchParams.delete('pg');else u.searchParams.set('pg',slug);history.replaceState(null,'',u);
+ try{done=JSON.parse(localStorage.getItem(chiave('fatte'))||'{}')}catch(x){done={}}
+ try{nemLoc=JSON.parse(localStorage.getItem(chiave('nemici'))||'{}')}catch(x){nemLoc={}}
+ NEM=slug==='jonny-maledetto'?NEM_JONNY:[];qSel=null;
+ caricaTC();render();cerca();nemici();
+ $('q-det').innerHTML='<h3>Scegli una missione</h3><p class="note">Tocca un risultato per vedere livello, esperienza, zona, ricompense e cosa devi fare.</p>';
+}
+Promise.all([prendi('pg/elenco.json',[]),prendi('missioni-it.json',{}),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),prendi('nemici.json',[]),prendi('icone.json',{}),prendi('oggetti.json',{}),prendi('amici-dati.json',[]),prendi('asta.json',null),prendi('classi/razze.json',{})]).then(async([el,q,ix,nm,ic,og,am,as,rz])=>{
+ ELENCO=Array.isArray(el)?el:[];OGG=og||{};AMICI=Array.isArray(am)?am:[];ASTA=as;QIT=q;NEM_JONNY=nm;RAZZE=rz||{};ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix){parseIdx(ix);stimaLivelli()}
+ let want=new URLSearchParams(location.search).get('pg');try{want=want||localStorage.getItem('pg-scelto')}catch(x){}
+ if(!want||!ELENCO.some(e=>e.slug===want&&!e.errore))want='jonny-maledetto';
+ try{await scegli(want)}catch(x){if(want!=='jonny-maledetto')await scegli('jonny-maledetto');else throw x}
+}).catch(()=>{$('err').style.display='block'});
 }
 </script>
 </body>

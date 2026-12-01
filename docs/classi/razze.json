@@ -1,0 +1,10 @@
+{
+"Troll":[["Berserking","Attiva: lanci e attacchi il 10% più velocemente per alcuni secondi."],["Rapid Regeneration","Attiva: recuperi il 50% della salute massima nel tempo, se resti fuori dai guai."],["Regeneration","Passiva: rigeneri salute il 10% più in fretta e una parte continua anche in combattimento."],["Beast Slaying","Passiva: fai più danni alle bestie."]],
+"Orc":[["Blood Fury","Attiva: più potenza d'attacco e magica per qualche secondo."],["Hardiness","Passiva: stordimenti più brevi su di te."],["Command","Passiva: i tuoi famigli fanno più danni."],["Axe Specialization","Passiva: più abilità con le asce."]],
+"Tauren":[["War Stomp","Attiva: stordisci i nemici vicini per 2 secondi."],["Endurance","Passiva: più salute massima."],["Nature Resistance","Passiva: resistenza alla Natura."],["Cultivation","Passiva: raccogli le erbe più facilmente."]],
+"Undead":[["Will of the Forsaken","Attiva: ti liberi da paura, sonno e charme."],["Cannibalize","Attiva: mangi un cadavere per recuperare salute."],["Shadow Resistance","Passiva: resistenza all'Ombra."],["Underwater Breathing","Passiva: respiri sott'acqua più a lungo."]],
+"Human":[["Perception","Attiva: vedi meglio chi è in furtività."],["The Human Spirit","Passiva: più Spirito."],["Diplomacy","Passiva: guadagni reputazione più in fretta."],["Sword Specialization","Passiva: più abilità con le spade e le mazze."]],
+"Dwarf":[["Stoneform","Attiva: più armatura e via veleni, malattie e sanguinamenti."],["Find Treasure","Attiva: mostra i tesori sulla minimappa."],["Frost Resistance","Passiva: resistenza al Gelo."],["Gun Specialization","Passiva: più abilità con le armi da fuoco."]],
+"Night Elf":[["Shadowmeld","Attiva: ti nascondi finché resti fermo."],["Quickness","Passiva: più schivata."],["Wisp Spirit","Passiva: da morto ti muovi più veloce."],["Nature Resistance","Passiva: resistenza alla Natura."]],
+"Gnome":[["Escape Artist","Attiva: ti liberi da rallentamenti e blocchi."],["Expansive Mind","Passiva: più Intelletto."],["Arcane Resistance","Passiva: resistenza Arcane."],["Engineering Specialization","Passiva: bonus in Ingegneria."]]
+}

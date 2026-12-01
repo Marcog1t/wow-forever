@@ -45,7 +45,9 @@ jobs:
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-        run: python scripts/extra.py
+        run: |
+          python scripts/aggiorna.py
+          python scripts/extra.py
       - name: Salva e chiudi la issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,6 +55,6 @@ jobs:
         run: |
           git config user.name "jonny-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/*.json
+          git add docs/*.json docs/pg dati/
           git diff --cached --quiet || { git commit -m "Elenco amici aggiornato"; git pull --rebase; git push; }
           gh issue close "$NUM" --comment "Fatto: tra un minuto lo vedi nell'app."

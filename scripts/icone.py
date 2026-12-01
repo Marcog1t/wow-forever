@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aggiorna as A  # riusa token() e le impostazioni
 
 ROOT = A.ROOT
+MASSIMO_RICERCHE = 150  # ricerche per giro, per non far durare troppo il lavoro
 OUT = os.path.join(ROOT, 'docs', 'icone.json')
 API = f'https://{A.REGION}.api.blizzard.com'
 STATICI = ['static-forever-eu', 'static-classic1x-eu', 'static-classic-eu']
@@ -58,6 +59,14 @@ def nomi_magie():
     blocco = html[html.index('const SPD={'):html.index('const RAC=')]
     nomi |= set(re.findall(r'"([^"]+)":\["[AXD]"', blocco))                               # magie
     nomi |= set(re.findall(r'\["(Berserking|Rapid Regeneration|Regeneration|Beast Slaying)"', html))
+    # le altre classi del gruppo (docs/classi/*.json)
+    cartella = os.path.join(ROOT, 'docs', 'classi')
+    for f in sorted(os.listdir(cartella)) if os.path.isdir(cartella) else []:
+        if f == 'razze.json':
+            nomi |= {x[0] for r in json.load(open(os.path.join(cartella, f), encoding='utf-8')).values() for x in r}
+            continue
+        c = json.load(open(os.path.join(cartella, f), encoding='utf-8'))
+        nomi |= {t[1] for t in c.get('td', [])} | set(c.get('magie', {}))
     return sorted(nomi)
 
 
@@ -92,7 +101,7 @@ def main():
     def da_provare(n):  # i nomi non trovati si riprovano solo una volta a settimana
         t = prova.get(n)
         return not t or (oggi - datetime.date.fromisoformat(t)).days >= 7
-    mancanti = [n for n in nomi_magie() if n not in dati['magie'] and da_provare(n)]
+    mancanti = [n for n in nomi_magie() if n not in dati['magie'] and da_provare(n)][:MASSIMO_RICERCHE]
     trovate, errori = 0, set()
     for nome in mancanti:
         for ns in STATICI:

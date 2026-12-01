@@ -38,7 +38,12 @@ def salva(nome, dati):
 
 
 def oggetti(tok):
+    import glob
     app = carica('dati-jonny.json', {})
+    app['diario'] = list(app.get('diario', []))
+    for f in glob.glob(os.path.join(DOCS, 'pg', '*.json')):  # anche le missioni degli amici
+        if not f.endswith('elenco.json'):
+            app['diario'] += json.load(open(f, encoding='utf-8')).get('diario', [])
     righe = open(os.path.join(DOCS, 'indice-missioni.txt'), encoding='utf-8').read().splitlines()
     premi = {}
     for r in righe:
@@ -60,7 +65,7 @@ def oggetti(tok):
     servono = {i for q in app.get('diario', []) for i in premi.get(q.get('id'), [])}
     nuovi = 0
     for iid in sorted(servono):
-        if str(iid) in cache:
+        if str(iid) in cache and 'stat' in cache[str(iid)]:
             continue
         ns = STATICI[0]
         d = None
@@ -78,7 +83,12 @@ def oggetti(tok):
                            'sottoclasse': sub, 'usabile': sub in USABILI or inv in ('NECK', 'FINGER', 'TRINKET', 'CLOAK'),
                            'slot': SLOT.get(inv, []), 'icona': icona(med),
                            'statistiche': ', '.join(s.get('display', {}).get('display_string', '') for s in pi.get('stats', [])),
-                           'punteggio': A.punteggio(pi.get('stats'), pi.get('spells'), (pi.get('weapon') or {}).get('dps', {}).get('value'), inv)}
+                           'punteggio': A.punteggio(pi.get('stats'), pi.get('spells'), (pi.get('weapon') or {}).get('dps', {}).get('value'), inv),
+                           # dati grezzi: l'app calcola valore e uso per la classe del personaggio scelto
+                           'stat': {(st.get('type') or {}).get('type'): st.get('value', 0) for st in pi.get('stats', []) if st.get('type')},
+                           'sp': sum(int(m) for sp in pi.get('spells', []) for m in __import__('re').findall(r'magical spells(?: and effects)? by up to (\d+)', sp.get('description', ''))),
+                           'dps': (pi.get('weapon') or {}).get('dps', {}).get('value'),
+                           'livello_richiesto': ((pi.get('requirements') or {}).get('level') or {}).get('value')}
         nuovi += 1
     salva('oggetti.json', cache)
     print(f'Oggetti in ricompensa: {nuovi} nuovi, {len(cache)} in archivio')
