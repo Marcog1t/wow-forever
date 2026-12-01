@@ -1,59 +1,19 @@
 1|The "Chow" Quest (123)aa|0|0|550|Dustwallow Marsh|0|529:75||159,118
 2|Sharptalon's Claw|30|20|2450|331|0|81:100
-5|Jitters' Growling Gut|0|0|390|Duskwood|0|72:25||
 10|The Scrimshank Redemption|0|0|4400|Tanaris|0|369:100||
 23|Ursangous's Paw|24|20|1950|331|0|81:100
 24|Shadumbra's Head|27|20|2200|331|0|81:100
 25|Stonetalon Standstill|25|23|2000|331|0|76:100
 32|Rise of the Silithid|0|0|5450|Tanaris|0|369:150,67:150||
-55|Morbent Fel|0|0|3850|Duskwood|3|72:200|2954,2953,1282|7344
-56|The Night Watch|0|0|1450|Duskwood|0|72:75||
-57|The Night Watch|0|0|2100|Duskwood|0|72:100||
-58|The Night Watch|0|0|2450|Duskwood|3|72:100|3604,3605,1729|
-66|The Legend of Stalvan|0|0|230|Duskwood|0|72:25||
-67|The Legend of Stalvan|0|0|1150|Duskwood|0|72:50||
-68|The Legend of Stalvan|0|0|1700|Duskwood|0|72:75||
-69|The Legend of Stalvan|0|0|575|Duskwood|0|72:25||
-70|The Legend of Stalvan|0|0|1700|Duskwood|0|72:75||
-72|The Legend of Stalvan|0|0|230|Duskwood|0|||
-74|The Legend of Stalvan|0|0|1150|Duskwood|0|72:50||
-75|The Legend of Stalvan|0|0|1150|Duskwood|0|72:50||
 77|A Sticky Situation|0|0|4400|The Hinterlands|0|76:100||
-78|The Legend of Stalvan|0|0|575|Duskwood|0|72:25||
-79|The Legend of Stalvan|0|0|230|Duskwood|0|72:25||939
-80|The Legend of Stalvan|0|0|230|Duskwood|0|72:25||
 81|Ripple Delivery|0|0|4400|Orgrimmar|0|76:100||
 82|Noxious Lair Investigation|0|0|3150|Tanaris|0|369:75||
-90|Seasoned Wolf Kabobs|0|0|2000|Duskwood|0|72:100||1017,2701
-93|Dusky Crab Cakes|0|0|775|Duskwood|0|72:50||3683
-95|Sven's Revenge|0|0|1000|Duskwood|0|72:50||
-97|The Legend of Stalvan|0|0|230|Duskwood|0|72:25||
-98|The Legend of Stalvan|0|0|4100|Duskwood|3|72:200|2044,2043,270053|
 99|Arugal's Folly|0|0|1350|Silverpine Forest|3|68:150|3586,3570,5242|
-101|The Totem of Infliction|0|0|2550|Duskwood|0|72:150||1131
 104|The Coastal Menace|20|15|1550|40|3|
 105|Alas, Andorhal|0|0|925|Western Plaguelands|0|67:150,529:150||17759
 110|Insect Part Analysis|0|0|440|Tanaris|0|369:10||
 113|Insect Part Analysis|0|0|440|Tanaris|0|369:10||
-133|Ghoulish Effigy|0|0|1650|Duskwood|0|||
-134|Ogre Thieves|0|0|1200|Duskwood|0|||
-148|Supplies from Darkshire|0|0|490|Duskwood|0|||
-149|Ghost Hair Thread|0|0|490|Duskwood|0|||
 152|The Coast Isn't Clear|19|10|1450|40|0|
-154|Return the Comb|0|0|200|Duskwood|0|||
-156|Gather Rot Blossoms|0|0|975|Duskwood|0|||
-157|Deliver the Thread|0|0|1450|Duskwood|0|||
-158|Zombie Juice|0|0|490|Duskwood|0|||
-159|Juice Delivery|0|0|975|Duskwood|0|||
-160|Note to the Mayor|0|0|600|Duskwood|0|||
-163|Raven Hill|0|0|390|Duskwood|0|72:25||
-164|Deliveries to Sven|0|0|925|Duskwood|0|72:50||
-165|The Hermit|0|0|1000|Duskwood|0|72:50||
-173|Worgen in the Woods|0|0|1150|Duskwood|0|72:50||
-174|Look to the Stars|0|0|2000|Duskwood|0|72:100||
-175|Look to the Stars|0|0|1000|Duskwood|0|||
-177|Look to the Stars|0|0|1500|Duskwood|0|72:75||
-181|Look to the Stars|0|0|2450|Duskwood|2|72:100|7106,7107|
 185|Tiger Mastery|31|28|1250|33|0|
 186|Tiger Mastery|33|28|1300|33|0|
 187|Tiger Mastery|35|28|2050|33|0|
@@ -82,61 +42,13 @@
 213|Hostile Takeover|36|31|2800|33|0|21:100,87:-500
 215|Jungle Secrets|0|0|1300|Stranglethorn Vale|0|72:50||
 216|Between a Rock and a Thistlefur|24|21|1950|331|0|76:100
-221|Worgen in the Woods|0|0|1750|Duskwood|0|72:75||
-222|Worgen in the Woods|0|0|1900|Duskwood|0|72:75||
-223|Worgen in the Woods|0|0|3150|Duskwood|2|72:150|2902,1547|5244
-225|The Weathered Grave|0|0|700|Duskwood|0|72:25||
-226|Wolves at Our Heels|0|0|1250|Duskwood|0|72:75||1127
-227|Morgan Ladimore|0|0|280|Duskwood|0|72:25||2154
-228|Mor'Ladim|0|0|2750|Duskwood|0|72:75||
-229|The Daughter Who Lived|0|0|280|Duskwood|0|72:25||
-230|Sven's Camp|0|0|1000|Duskwood|0|72:50||
-231|A Daughter's Love|0|0|1350|Duskwood|0|||2000,270051
 232|Errand for Apothecary Zinge|45|38|390|1497|0|68:10
 235|The Ashenvale Hunt|20|20|155|1637|0|81:10
 238|Errand for Apothecary Zinge|0|0|390|Undercity|0|68:10||
-240|Return to Jitters|0|0|775|Duskwood|0|72:50||
 243|Into the Field|0|0|2000|Tanaris|0|68:50||
-245|Eight-Legged Menaces|0|0|1250|Duskwood|0|72:75||3559
 247|The Hunt Completed|30|20|3050|331|0|81:150
-251|Translate Abercrombie's Note|0|0|250|Duskwood|0|||
-252|Translation to Ello|0|0|250|Duskwood|0|||3248
-253|Bride of the Embalmer|0|0|3650|Duskwood|2|469:200|3560,270044|6223
-254|Digging Through the Dirt|0|0|0|Duskwood|0|||
 261|Down the Scarlet Path|0|0|3000|Desolace|0|||
-262|The Shadowy Figure|0|0|500|Duskwood|0|72:25||
 264|Until Death Do Us Part|0|0|550|Thunder Bluff|0|||
-265|The Shadowy Search Continues|0|0|200|Duskwood|0|||
-266|Inquire at the Inn|0|0|200|Duskwood|0|||
-268|Return to Sven|0|0|500|Duskwood|0|72:25||
-269|Seeking Wisdom|0|0|600|Duskwood|0|72:25||
-270|The Doomed Fleet|0|0|1200|Duskwood|0|72:50||
-275|Blisters on the Land|0|0|2650|Wetlands|3||3558,1273,2263|
-276|Tramping Paws|0|0|1250|Wetlands|0|||
-277|Fire Taboo|0|0|1850|Wetlands|0|||4606
-279|Claws from the Deep|0|0|1750|Wetlands|0|72:100||
-281|Reclaiming Goods|0|0|500|Wetlands|0|72:25||929
-284|The Search Continues|0|0|500|Wetlands|0|72:25||422
-285|Search More Hovels|0|0|1000|Wetlands|0|72:50||
-286|Return the Statuette|0|0|1500|Wetlands|2|72:75|2950,2949|
-288|The Third Fleet|0|0|220|Wetlands|0|||
-289|The Cursed Crew|0|0|1750|Wetlands|0|72:75||
-290|Lifting the Curse|0|0|1200|Wetlands|0|72:50||
-292|The Eye of Paleth|0|0|1200|Wetlands|0|72:50||
-293|Cleansing the Eye|0|0|2450|Wetlands|0|72:100||2943
-294|Ormer's Revenge|0|0|1950|Wetlands|0|47:100||
-295|Ormer's Revenge|0|0|2200|Wetlands|0|47:100||
-296|Ormer's Revenge|0|0|2950|Wetlands|4|47:150|3493,3566,5246,270039|3682
-299|Uncovering the Past|0|0|2200|Wetlands|0|47:100||2913
-303|The Dark Iron War|0|0|2450|Wetlands|0|47:100||
-304|A Grim Task|0|0|3350|Wetlands|3|47:150|2916,2917,270050|
-305|In Search of the Excavation Team|0|0|975|Wetlands|0|47:50||
-306|In Search of the Excavation Team|0|0|490|Wetlands|0|47:25||
-321|Lightforge Iron|0|0|600|Duskwood|0|72:25||2702
-322|Blessed Arm|0|0|1200|Duskwood|0|47:50||
-323|Proving Your Worth|0|0|2300|Duskwood|0|72:100||
-324|The Lost Ingots|0|0|1750|Duskwood|0|47:75||
-325|Armed and Ready|0|0|600|Duskwood|0|72:25||
 328|The Hidden Key|0|0|1400|Stranglethorn Vale|0|72:50||4122
 329|The Spy Revealed!|0|0|1400|Stranglethorn Vale|0|72:50||
 330|Patrol Schedules|0|0|290|Stranglethorn Vale|0|||
@@ -170,8 +82,6 @@
 375|The Chill of Death|0|0|700|Tirisfal Glades|2|68:100|3833,5939|
 379|Slake That Thirst|0|0|3050|Tanaris|0|68:75,369:75||8524
 398|WANTED: Maggot Eye|0|0|850|Tirisfal Glades|2|68:100|5941,3444|
-401|Wait for Sirra to Finish|0|0|1850|Duskwood|0|||
-402|Sirra is Busy|0|0|0|Duskwood|0|||
 404|A Putrid Task|0|0|410|Tirisfal Glades|0|68:75||
 405|The Prodigal Lich|0|0|180|Tirisfal Glades|0|68:25||
 407|Fields of Grief|0|0|160|Tirisfal Glades|0|68:25||
@@ -207,26 +117,14 @@
 450|A Recipe For Death|0|0|1350|Silverpine Forest|0|68:150||
 451|A Recipe For Death|18|9|2050|130|3|68:200
 452|Pyrewood Ambush|0|0|1350|Silverpine Forest|3|68:150|3450,2818,3449|
-453|Finding the Shadowy Figure|0|0|1000|Duskwood|0|72:50||
-455|The Algaz Gauntlet|0|0|1250|Wetlands|0|47:75||
 460|Resting in Pieces|0|0|625|Silverpine Forest|0|68:50||
 461|The Hidden Niche|18|12|680|130|0|68:50
-463|The Greenwarden|0|0|825|Wetlands|0|||
-464|War Banners|0|0|2300|Wetlands|0|47:100||
-465|Nek'rosh's Gambit|0|0|1900|Wetlands|0|47:75||
-468|Report to Mountaineer Rockgar|0|0|170|Wetlands|0|47:25||
-469|Daily Delivery|0|0|825|Wetlands|0|72:50||
-470|Digging Through the Ooze|0|0|2400|Wetlands|0|47:150||3352
-471|Apprentice's Duties|0|0|2100|Wetlands|2|72:100|2545,3561|3681
-472|Fall of Dun Modr|0|0|1200|Wetlands|0|47:50||
-474|Defeat Nek'rosh|0|0|2550|Wetlands|2|47:100|3209,6194|
 477|Border Crossings|0|0|975|Silverpine Forest|0|68:100||
 478|Maps and Runes|0|0|750|Silverpine Forest|0|68:75||
 479|Ambermill Investigations|0|0|1150|Silverpine Forest|0|68:100||
 480|The Weaver|22|10|1750|130|2|68:100
 481|Dalar's Analysis|0|0|100|Silverpine Forest|0|68:10||
 482|Dalaran's Intentions|0|0|100|Silverpine Forest|0|68:10||
-484|Young Crocolisk Skins|0|0|1750|Wetlands|0|72:100||
 485|Find OOX-09/HL!|0|0|4400|The Hinterlands|0|21:100||
 491|Wand to Bethor|18|12|1700|130|3|68:150
 492|A New Plague|0|0|875|Tirisfal Glades|0|68:100||
@@ -261,7 +159,6 @@
 523|Baron's Demise|0|0|3900|Alterac Mountains|0|72:100||
 524|Elixir of Agony|30|24|3650|267|0|68:200
 525|Further Mysteries|0|0|1350|Alterac Mountains|0|72:50||
-526|Lightforge Ingots|0|0|1750|Duskwood|0|47:75||
 527|Battle of Hillsbrad|24|19|1950|267|0|68:100
 528|Battle of Hillsbrad|25|19|2000|267|0|68:100
 529|Battle of Hillsbrad|26|19|2100|267|0|68:100
@@ -347,10 +244,6 @@
 628|Excelsior|38|31|2850|33|0|21:100,87:-500
 629|The Vile Reef|37|30|2850|33|0|530:100
 630|Message in a Bottle|0|0|7350|Stranglethorn Vale|2||4118,270226|
-631|The Thandol Span|0|0|2500|Wetlands|0|47:100||
-632|The Thandol Span|0|0|2500|Wetlands|0|47:100||
-633|The Thandol Span|0|0|2500|Wetlands|2|47:100|4504,4505|
-634|Plea to the Alliance|0|0|1250|Wetlands|0|||
 635|Crystal in the Mountains|35|30|1350|45|0|
 636|Legends of the Earth <NYI>|0|0|280|Arathi Highlands|0|||
 638|Trollbane|37|32|710|33|0|530:25
@@ -362,7 +255,6 @@
 644|Sigil of Trollbane|42|32|3450|45|0|530:100
 645|Trol'kalar|0|0|850|Arathi Highlands|0|530:25||
 646|Trol'kalar|42|32|4300|45|4|530:150
-647|MacKreel's Moonshine|0|0|3050|Wetlands|0|47:150||
 648|Rescue OOX-17/TN!|0|0|5450|Tanaris|4|21:150|9643,9644,270102,270103|
 649|Ripple Recovery|0|0|440|Orgrimmar|0|||
 650|Ripple Recovery|0|0|4400|Orgrimmar|0|76:100||
@@ -572,7 +464,6 @@
 924|The Demon Seed|0|0|1250|Durotar|0|76:150||5420
 926|Flawed Power Stone|0|0|0|Durotar|0|||4986
 936|Assisting Arch Druid Runetotem|0|0|470|Orgrimmar|0|81:10||
-943|The Absent Minded Prospector|0|0|2400|Wetlands|3|47:150|5627,5626,270022|
 964|Skeletal Fragments|0|0|4500|Western Plaguelands|0|||
 969|Luck Be With You|0|0|725|Winterspring|0|530:100||
 974|Finding the Source|0|0|5650|Un'Goro Crater|0|||
@@ -692,7 +583,6 @@
 1127|Fool's Stout|0|0|0|Stranglethorn Vale|0|||5806
 1130|Melor Sends Word|30|20|0|1638|0|
 1131|Steelsnap|30|20|2450|1638|0|81:100
-1132|Fiora Longears|0|0|1200|Wetlands|0|||
 1133|Journey to Astranaar|0|0|0|Dustwallow Marsh|0|||
 1134|Pridewings of Stonetalon|0|0|1650|Ashenvale|0|69:100||
 1135|Highperch Venom|0|0|3650|Dustwallow Marsh|0|||6719
@@ -773,7 +663,6 @@
 1286|The Deserters|0|0|2850|Dustwallow Marsh|0|||
 1287|The Deserters|0|0|2850|Dustwallow Marsh|0|||
 1288|Vimes's Report|0|0|290|Dustwallow Marsh|0|||
-1302|James Hyal|0|0|700|Wetlands|0|||
 1319|The Black Shield|0|0|280|Dustwallow Marsh|0|||
 1320|The Black Shield|0|0|1350|Dustwallow Marsh|0|||
 1321|The Black Shield|0|0|280|Dustwallow Marsh|0|||
@@ -790,7 +679,6 @@
 1369|Broken Tears|33|30|2650|405|0|93:500
 1370|Stealing Supplies|0|0|1350|Desolace|3|92:500|3463,3464,3465|
 1371|Gizmo for Warug|35|30|2050|405|2|93:1000
-1372|Nothing But The Truth|0|0|350|Duskwood|0|68:25||
 1373|Ongeku|0|0|2850|Desolace|0|92:1000||
 1375|Khan Shaka|37|30|2850|405|0|
 1381|Khan Hratha|42|30|4300|405|2|
@@ -800,13 +688,10 @@
 1385|Brutal Politics|0|0|2050|Desolace|0|93:250||
 1386|Assault on the Kolkar|0|0|2550|Desolace|0|93:500||
 1387|Centaur Bounty|0|0|3750|Desolace|0|72:150||6790
-1388|Nothing But The Truth|0|0|350|Duskwood|0|68:25||
 1389|Draenethyst Crystals|35|30|2750|8|0|
-1391|Nothing But The Truth|0|0|2550|Duskwood|0|68:75||
 1392|Noboru the Cudgel|39|29|2250|8|0|
 1393|Galen's Escape|38|30|2850|8|0|
 1394|Final Passage|36|26|4200|400|2|67:200
-1395|Supplies for Nethergarde|0|0|2900|Duskwood|0|72:75||
 1396|Encroaching Wildlife|0|0|2850|Swamp of Sorrows|0|72:100||
 1398|Driftwood|0|0|3450|Swamp of Sorrows|0|72:100||
 1418|Neeka Bloodscar|35|30|1350|8|0|76:50
@@ -1919,24 +1804,6 @@
 80151|Curious Dalaran Relic|0|0|1550|Deadwind Pass|0|||
 80152|Curious Dalaran Relic|0|0|1550|Deadwind Pass|0|||
 81570|Jarl Needs a Blade|0|0|3450|Dustwallow Marsh|0|||9622,5016
-81730|Duskwood Mission I: Defeat Worgen|0|0|2200|Duskwood|0|||
-81731|Duskwood Mission II: Defeat Ogres|0|0|2200|Duskwood|0|||
-81732|Duskwood Mission III: Defeat Dragonkin|0|0|2200|Duskwood|0|||
-81733|Duskwood Mission IV: Ogre Intelligence|0|0|1650|Duskwood|0|||
-81734|Duskwood Mission V: Worgen Intelligence|0|0|1650|Duskwood|0|||
-81735|Duskwood Mission VI: Dragon Intelligence|0|0|1650|Duskwood|0|||
-81736|Duskwood Mission VII: Recover Shadowscythe|0|0|1650|Duskwood|0|||
-81737|Duskwood Mission VIII: Recover Ogre Magi text|0|0|1650|Duskwood|0|||
-81738|Duskwood Mission IX: Recover Dragon Egg|0|0|1650|Duskwood|0|||
-81739|Duskwood Mission X: Nightmare Moss|0|0|2200|Duskwood|0|||
-81740|Duskwood Mission XI: Cold Iron Ore|0|0|2200|Duskwood|0|||
-81741|Duskwood Mission XII: Dream-Touched Dragonscale|0|0|2200|Duskwood|0|||
-81742|Duskwood Mission XIII: Defeat Ylanthrius|0|0|4400|Duskwood|0|||
-81743|Duskwood Mission XIV: Defeat Vvarc'zul|0|0|2200|Duskwood|0|||
-81744|Duskwood Mission XV: Defeat Amokarok|0|0|2200|Duskwood|0|||
-81745|Duskwood Mission XVI: Rescue Kroll Mountainshade|0|0|1650|Duskwood|0|||
-81746|Duskwood Mission XVII: Rescue Alara Grovemender|0|0|1650|Duskwood|0|||
-81747|Duskwood Mission XVIII: Rescue Elenora Marshwalker|0|0|1650|Duskwood|0|||
 81768|Ashenvale Mission I: Defeat Satyrs|0|0|3450|Ashenvale|0|||
 81769|Ashenvale Mission II: Defeat Treants|0|0|3450|Ashenvale|0|||
 81770|Ashenvale Mission III: Defeat Dragonkin|0|0|3450|Ashenvale|0|||
@@ -2096,7 +1963,6 @@
 86970|Testing Our Hypothesis|0|0|0|Deadwind Pass|0|||
 87283|The Violet Satchel|0|0|0|Deadwind Pass|0|||
 87295|Deflective Surface|0|0|5100|Blasted Lands|0|||
-87318|Hearts of the Lost|0|0|2650|Wetlands|0|||
 87346|Chieftain Bloodmaw|0|0|5650|Azshara|0|576:100||
 87361|Laid to Rest|0|0|0|Eastern Plaguelands|0|529:200||
 87377|Never at Rest|0|0|0|Eastern Plaguelands|0|529:200||
@@ -2457,7 +2323,6 @@
 95141|Report to Rog'mar|0|0|290|Stranglethorn Vale|0|76:75||
 95143|Finding Tan'jani|0|0|290|Arathi Highlands|0|76:10||
 95144|Overseas Delivery|0|0|290|Tanaris|0|72:75||
-95161|Remember That I Love You|0|0|180|Duskwood|0|||
 95162|Paletusk Harvesting|41|38|3300|16591|0|
 95163|Drive Them Back|40|38|3150|16591|0|
 95165|See Ya, Scallywags!|44|38|3750|16591|0|
@@ -2674,7 +2539,6 @@
 97047|The Cook in the Cage|38|30|2850|33|0|
 97048|Returning to Port|38|30|2850|33|3|
 97119|Now We're Cooking|0|0|3000|Mount Hyjal|0|||250179,250071
-97171|Your First Horse|0|0|1550|Wetlands|4|72:25|5656,5655,2414,2411|
 97194|Learning to Ride|0|0|0|Orgrimmar|0|76:25||
 97200|Learning to Ride|40|40|0|1637|0|530:25
 97203|Learning to Ride|0|0|0|Tirisfal Glades|0|68:25||
@@ -2737,24 +2601,19 @@
 98024|Journey to the Crossroads|0|0|460|The Barrens|0|2778:25||
 98069|Stolen Freewind Supplies|30|25|2450|400|0|81:100
 98070|Stop the Screeching|30|25|2450|400|0|81:100
-98072|Crocs of the Sky|0|0|2200|Wetlands|0|72:100||
 98093|Field to Clear|23|18|1850|17|2|81:150
 98094|Scout Support|25|19|1000|267|0|81:150
 98095|Valuable Vantages|25|19|2000|267|2|81:150
 98096|Sisters In Duty|0|0|420|Azshara|0|69:10||
 98109|Bleeding Edge|0|0|600|Eastern Plaguelands|0|||
-98166|Your First Horse|0|0|1550|Wetlands|3|72:25|5656,5655,2414|
 98192|Skin Careful, Skin Sharp|43|38|3600|15|0|
 98203|Witch Doctor Ti'ik|0|0|5700|The Hinterlands|3||281298,281299,281301|
 98205|Whelps are the Worst!|44|39|3750|15|2|369:100
-98208|Bloom of the Heavens|0|0|1750|Wetlands|0|69:100||281318
-98209|Bloom of the Heavens|0|0|1200|Wetlands|0|69:50||
 98215|Dragon Scales, Post Burnt Tails|44|39|3750|15|0|369:100
 98231|Active Ingredient|44|39|3750|15|0|369:100
 98248|Shipping Label|0|0|75|The Barrens|0|2587:2000||
 98251|Never Coming Back|23|18|1400|1638|0|81:10
 98252|A Void Path|0|0|925|Ashenvale|0|81:10||
-98283|Carnage|0|0|3050|Wetlands|2||281309,281310|
 98298|Arugal's Folly|0|0|1150|Silverpine Forest|0|68:100||281315
 98299|Stop the Spread|20|9|1550|130|0|68:100
 98424|Fizsprocket's Notes|0|0|850|Mulgore|0|81:100||
@@ -2762,7 +2621,6 @@
 98427|Ceasing Operations|0|0|1150|Mulgore|0|81:150||281059,282285
 98430|The Longwalkers|0|0|700|Mulgore|0|81:100||
 98435|Thunderhorn's Report|0|0|85|Mulgore|2|81:10|3443,4961|
-98447|The Valor Family|0|0|2200|Duskwood|0|||
 98462|Shroud of the Winter Wilds|0|0|0|Winterspring|0|||281234
 98476|More Unstable Magic|0|0|0|Mulgore|0|2787:150||
 98477|Unstable Magic|0|0|1600|Mulgore|0|2787:500||

@@ -20,8 +20,8 @@ ZONE = {'Durotar', 'Mulgore', 'The Barrens', 'Stonetalon Mountains', 'Ashenvale'
         'Orgrimmar', 'Thunder Bluff', 'Moonglade', 'Mount Hyjal', 'Tirisfal Glades', 'Silverpine Forest',
         'Hillsbrad Foothills', 'Alterac Mountains', 'Arathi Highlands', 'Stranglethorn Vale', 'Badlands',
         'Swamp of Sorrows', 'The Hinterlands', 'Searing Gorge', 'Blasted Lands', 'Burning Steppes',
-        'Western Plaguelands', 'Eastern Plaguelands', 'Undercity', 'Duskwood', 'Wetlands', 'Riverglades',
-        'Deadwind Pass', 'Zephras Isle'}
+        'Western Plaguelands', 'Eastern Plaguelands', 'Undercity', 'Riverglades',
+        'Deadwind Pass', 'Zephras Isle'}  # Duskwood e Wetlands escluse: sono zone dell'Alleanza
 
 
 def main():

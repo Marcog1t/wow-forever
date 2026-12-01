@@ -746,17 +746,18 @@ const FAC={81:"Thunder Bluff",76:"Orgrimmar",68:"Undercity",530:"Darkspear Troll
 let IDX=[],qSel=null,SAMPLE=null;
 const qCache=(()=>{try{return JSON.parse(localStorage.getItem('jonny-q-it')||'{}')}catch(e){return {}}})();
 function parseIdx(t){IDX=t.trim().split('\n').map(l=>{const p=l.split('|');return {id:+p[0],n:p[1],l:+p[2],r:+p[3],x:+p[4],z:ZC[p[5]]||(isNaN(p[5])?p[5]:'Altro'),ic:+p[6],sc:(p[8]||'').split(',').filter(Boolean).map(Number),fi:(p[9]||'').split(',').filter(Boolean).map(Number),rp:(p[7]||'').split(',').filter(Boolean).map(s=>s.split(':')).filter(a=>FAC[a[0]]&&+a[1]>0).map(a=>`+${a[1]} ${FAC[a[0]]}`)}})}
+function stimaLivelli(){IDX=IDX.filter(m=>{if(m.l>0)return true;const z=ZONE.find(x=>x[0]===m.z);if(z&&z[3]==='A')return false;if(z){m.l=Math.round((z[1]+z[2])/2);m.est=true}return true})}
 function cerca(){
  const q=$('q-in').value.trim().toLowerCase(),L=D.profilo.livello;
- let res;if(!q){res=IDX.filter(m=>m.l>=L-1&&m.l<=L+3&&m.r<=L).sort((a,b)=>b.x-a.x).slice(0,12);$('q-hint').textContent=`Nessuna ricerca: ecco alcune missioni adatte al livello ${L} che rendono bene.`}
+ let res;if(!q){res=IDX.filter(m=>!m.est&&m.l>=L-1&&m.l<=L+3&&m.r<=L).sort((a,b)=>b.x-a.x).slice(0,12);$('q-hint').textContent=`Nessuna ricerca: ecco alcune missioni adatte al livello ${L} che rendono bene.`}
  else{res=IDX.filter(m=>m.n.toLowerCase().includes(q)).sort((a,b)=>Math.abs(a.l-L)-Math.abs(b.l-L)).slice(0,30);$('q-hint').textContent=res.length?`${res.length} risultati`:'Nessuna missione con questo nome nell\'archivio dell\'Orda. Controlla come è scritta in inglese.'}
- $('q-res').innerHTML=res.map(m=>`<button class="qr ${qSel===m.id?'on':''}" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${m.l}${m.x?` · ${nf(m.x)} XP`:''}</span></button>`).join('');
+ $('q-res').innerHTML=res.map(m=>`<button class="qr ${qSel===m.id?'on':''}" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${m.l?(m.est?'~':'')+m.l:'?'}${m.x?` · ${nf(m.x)} XP`:''}</span></button>`).join('');
 }
 function scheda(id){
  qSel=id;const m=IDX.find(x=>x.id===id),L=D.profilo.livello,det=QIT[id],c=qCache[id];if(!m)return;
  const cls=diff(m.l,L);
- const fatti=`<div class="qf"><div><small>Livello</small><b>${m.l}</b></div><div><small>Richiesto</small><b>${m.r}</b></div><div><small>Esperienza</small><b>${m.x?nf(m.x):'–'}</b></div><div><small>Zona</small><b>${esc(m.z)}</b></div></div>
- ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}`;
+ const fatti=`<div class="qf"><div><small>Livello</small><b>${m.l?(m.est?'~':'')+m.l:'?'}</b></div><div><small>Richiesto</small><b>${m.r||'?'}</b></div><div><small>Esperienza</small><b>${m.x?nf(m.x):'–'}</b></div><div><small>Zona</small><b>${esc(m.z)}</b></div></div>
+ ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.est||!m.l?'<p class="note">Livello stimato dalla zona: Blizzard non lo indica. Se è una missione dell\'Alleanza non potrai prenderla.</p>':''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}`;
  let corpo='';
  if(det){const k=det.consegna||[];corpo=`<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(det.cosa)}</dd><dt>Dove</dt><dd>${esc(det.dove)}</dd><dt>Consegna</dt><dd>${esc(k[0]||'')}${k[1]?`, ${esc(k[1])}`:''}${k[2]?` <span class="co">${k[2][0]}, ${k[2][1]}</span>`:''}</dd>${det.oggetti&&det.oggetti.length?`<dt>Oggetti</dt><dd>${det.scelta?'A scelta: ':''}${det.oggetti.map(esc).join(', ')}</dd>`:''}${det.storia?`<dt>Storia</dt><dd class="note">${esc(det.storia)}</dd>`:''}</dl><p class="note">Dettagli verificati su Wowhead.</p>`}
  else if(c){corpo=renderAI(c)}
@@ -918,7 +919,7 @@ function render(){
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('icone.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('oggetti.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('amici-dati.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('asta.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,q,ix,nm,ic,og,am,as])=>{OGG=og||{};AMICI=Array.isArray(am)?am:[];ASTA=as;D=j;QIT=q;NEM=nm;ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix)parseIdx(ix);render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
+Promise.all([fetch('dati-jonny.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('missioni-it.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),fetch('nemici.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('icone.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('oggetti.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('amici-dati.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('asta.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,q,ix,nm,ic,og,am,as])=>{OGG=og||{};AMICI=Array.isArray(am)?am:[];ASTA=as;D=j;QIT=q;NEM=nm;ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix){parseIdx(ix);stimaLivelli()}render();cerca();nemici()}).catch(()=>{$('err').style.display='block'});
 }
 </script>
 </body>
