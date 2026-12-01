@@ -1,0 +1,395 @@
+nw|10||2/13
+om|10||1/7
+15m|10||1/3|630|h|Path of Defense
+15q|10||2/3|210|h|Thun'grim Firegaze
+15r|10||3/3|840|h|Forged Steel
+4wp|10||1/4
+4wq|10||2/4
+4wr|10||3/4
+4ws|10||4/4
+4wt|10||1/4
+4xc|10||2/4
+4xd|10||3/4
+4xe|10||4/4
+15g|11
+16c|11||2/5|660|h|Call of Fire
+o7|12
+ng|12||3/13
+o5|13
+nh|13||4/13
+o6|13||2/7
+nr|14
+on|14|b|1/4
+oq|14|b|2/4
+os|14|b|3/4
+3w1|14
+ou|14|b|1/8
+p0|14|b|2/8
+p1|14|b|3/8
+30x|14||5/8
+4q8|14||3/5|740|h|Gathering the Cure
+4q9|14||4/5|740|h|Curing the Sick
+o8|15
+nk|15
+np|15
+p3|15||5/13
+2jp|15||5/7
+30y|15|b|6/8
+mr|15||1/3
+mt|15||2/3
+o3|15||1/4
+o2|16|b||1150|h|Root Samples
+oo|16|b|4/4
+od|16||3/7
+og|16||4/7
+oh|16||6/13
+p2|16|b|4/8
+nm|16||1/4
+ov|16|b
+ob|16||2/4
+p5|17||7/13
+2j5|18
+p7|18||10/13
+2il|18||8/13
+30z|18|b|7/8
+nn|18||2/4
+nu|18|b
+nz|18|b
+o1|18|b
+ow|18|b
+1u5|18||4/4|1350|h|Plundering the Plunderers
+oi|19||9/13
+310|19||8/8
+no|19||3/4
+51p|19||1/3
+51r|19||2/3
+pd|20||11/13
+33p|20||4/4
+oc|20||3/4
+or|20
+oy|20
+op|20||3/4
+oz|20
+3sp|20
+3w2|20||3/4
+3w3|20||3/4
+3w4|20||3/4
+3w5|20||3/4
+3w6|20||3/4
+tg|20||4/4
+tp|20|b
+r0|20|b|7/8||h|Water Sapta
+15y|20||4/8|780|h|News of Dogran
+160|20||7/8|390|h|Love's Gift
+163|20||6/8|1150|h|Dogran's Captivity
+1eo|20||2/7|1550|h|Trial at the Field of Giants
+1ep|20||3/7|780|h|Speak with Thun'grim
+4xa|20||1/4
+oe|21||1/4
+3wc|21||2/4
+157|21|b|1/5
+oj|22
+o4|22
+16i|22|b|2/8|435|h|Call of Water
+16n|22||3/8|870|h|Call of Water
+16o|22||4/8|1300|h|Call of Water
+ny|23|||1850|h|Dig Rat Stew
+nf|23||1/3
+1r|23|b|7/8|1400|h|Call of Water
+64|23||6/8|460|h|Call of Water
+16m|23||5/8|1400|h|Call of Water
+ok|24
+ox|24
+mu|24||3/3
+ot|24
+1wu|24|b|3/5|1950|h|Mission: Possible But Not Probable
+ol|25
+2ll|25
+2pl|25
+of|25||3/4
+p6|25||4/4
+1cc|25|b||2550|h|The Orb of Soran'ruk
+ni|26||2/3
+nl|26||3/3
+1i2|26||4/4|2100|h|Nether-lace Garment
+oa|27||12/13
+o9|27|b|13/13
+2pm|29
+w1|29
+1f2|30||4/7|3650|h|Brutal Armor
+1f3|30||5/7|1200|h|Ula'elek and the Brutal Gauntlets
+1f4|30||5/7|1200|h|Orm Stonehoof and the Brutal Helm
+1f5|30||5/7|1200|h|Velora Nitely and the Brutal Legguards
+1fc|30||5/7|3050|h|Brutal Hauberk
+nt|30
+1br|30|b|2/6|2450|h|The Affray
+1dr|30|b|3/6|245|h|The Windwatcher
+1dv|30|b|5/5|2450|h|The Binding
+1e1|30||2/5|610|h|Tome of the Cabal
+1dw|31|b|2/7|2500|h|Components for the Enchanted Gold Bloodrobe
+vt|33||1/3
+3ot|34|b|3/7|2000|h|Components for the Enchanted Gold Bloodrobe
+3ov|37|b|5/7|2850|h|Components for the Enchanted Gold Bloodrobe
+3ow|37|b|6/7|2100|h|Components for the Enchanted Gold Bloodrobe
+3oy|38|b|7/7|3550|h|The Completed Robe
+1dz|40|b|2/4|3150|h|Fragments of the Orb of Orahil
+3tu|40|b||2350|h|Shard of a Felhound
+3tv|40|b||2350|h|Shard of an Infernal
+3tw|40|b||3900|h|The Completed Orb of Dar'Orahil
+3u7|40|b||3900|h|The Completed Orb of Noh'Orahil
+3gq|40|b||315|h|Summon Felsteed
+2sx|47|b|1/4|420|h|Goblin Engineering
+2t1|47||1/4|420|h|Gnome Engineering
+2ta|47|b|4/4||h|Membership Card Renewal
+3i6|25||1/3
+3qh|25||2/3
+3px|26||1/4
+3r5|26||2/4
+vx|26||1/10
+3wm|27||3/4
+3rl|28
+3ty|28
+3wo|28||3/3
+3xc|28||4/4
+3of|29
+3oi|29
+3s8|29
+3yz|29
+3z3|30
+vy|30||2/10
+vz|30||3/10
+w0|30||4/10
+w2|30||5/10
+w7|30||7/10
+543|30||6/10
+544|30||9/10
+uo|30|b|1/7
+up|30|b
+wo|30|b|1/10
+1i6|30|b|3/5|1850|l|Get the Scoop
+uu|31|b
+4g2|31|b
+wn|33|b
+uq|35|b|2/7
+ur|35|b
+vw|35
+ww|35
+vv|35||3/3
+44x|35
+12q|36||10/10
+uv|36|b|1/10
+uw|36|b|2/10
+uy|36|b|3/10
+uz|36|b|4/10
+v0|36|b|5/10
+v1|36|b|6/10
+wq|37|b|2/10
+ws|37|b|3/10
+wt|37|b|4/10
+wu|37|b|5/10
+wv|37|b|6/10
+wy|37|b|7/10
+vl|38|b|4/7
+us|39|b|3/7
+1i7|40|b|4/5|3150|l|Rituals of Power
+wz|41|b|8/10
+x0|41|b|9/10
+x1|41|b|10/10
+x2|41|b|5/7
+x3|41|b
+x6|41|b|6/7
+x4|42|b|7/7
+v2|43|b|7/10
+v3|44|b|8/10
+v4|44|b|9/10
+v5|44|b|9/10
+v6|44|b|10/10
+75b|10|||630|n|Investigate the Scourge of Orgrimmar
+16a|10||1/5|420|n|Call of Fire
+4kn|10||1/5|85|n|Heeding the Call
+4ok|10||1/5|85|n|The Hunter's Path
+15p|11|||880|n|Creature of the Void
+15s|11|||660|n|The Binding
+4f2|12||1/5
+4f3|12||2/5
+1fm|13|||455|n|The Shattered Hand
+1ij|13|||680|n|The Shattered Hand
+4f5|15||4/5
+4f6|16||5/5
+1u3|16||2/4||n|Zando'zan
+1u6|16||3/4|115|n|Wrenix of Ratchet
+6j|20||1/4
+15v|20||1/8|155|n|Devourer of Souls
+15w|20||2/8|390|n|Blind Cazul
+15x|20||3/8|390|n|News of Dogran
+161|20||8/8|1150|n|The Binding
+16g|20||1/8|780|n|Call of Water
+1en|20||1/7|155|n|Speak with Ruga
+1wa|20||2/5|1150|n|Deep Cover
+1wc|20||1/5|155|n|The Shattered Salute
+1wv|26||4/5|1050|n|Hinott's Assistance
+1i0|26||2/4|2100|n|Waters of Xavian
+1i1|26||3/4|1600|n|Laughing Sisters
+13r|30||1/5
+13s|30||2/5
+16j|30|||2450|n|Call of Air
+2b8|30||1/5|610|n|Seeking Strahad
+3nl|31||1/7|630|n|In Search of Menara Voidrender
+24f|32||1/5|2550|n|Barbaric Battlements
+24g|32||2/5|2550|n|On Iron Pauldrons
+13u|33||3/5
+13v|33||4/5
+vu|33||2/3
+13t|33||3/5
+13w|33||5/5
+29y|35||3/3
+3tz|35||1/4|1350|n|Knowledge of the Orb of Orahil
+24h|36||3/5|2800|n|Trampled Under Foot
+24i|36||4/5|2800|n|Horns of Frenzy
+24j|36||5/5|280|n|Joys of Omosh
+1i9|40||1/6|315|n|Return to the Marsh
+24k|40||1/5|3150|n|The Old Ways
+24l|40||2/5|1550|n|Booty Bay or Bust!
+2sv|40|||315|n|Summon Felsteed
+439|40|||3150|n|The Art of the Armorsmith
+43a|40|||3150|n|The Way of the Weaponsmith
+2at|43||1/3
+53k|45|||970|n|You Too Good.
+53n|45|||970|n|To Gadgetzan You Go!
+29|48|b|4/4
+i1|48||1/4
+i2|48||2/4
+q0|50||1/5
+3bg|52
+6af|52||1/4|510|n|The Hunter's Charm
+6cp|52||1/4|510|n|A Simple Request
+6ht|52||1/4|510|n|A Troubled Spirit
+2pc|53||1/4|2650|n|Betrayed
+2pd|53||2/4
+3gu|53||1/5
+3hb|54||5/5
+sa|55||1/8
+6dw|55||1/3
+2pe|56||3/4|4350|n|Betrayed
+2pf|56||4/4|7300|n|Betrayed
+1|4|b
+xd|35
+xe|35
+xf|35|b|3/3
+xi|35|b|2/3
+xu|35|b|1/3
+ye|35||1/6
+yf|35||2/6
+yg|35||3/6
+yr|35||1/5
+z8|35
+10p|35||2/5
+wp|36|b
+z9|37
+za|37
+zd|37
+zg|37||5/5
+10q|37||3/5
+10r|37||4/5
+1i5|38|b|2/5|1450|o|Hidden Secrets
+z1|40||4/6
+z2|40||5/6
+1i4|40|b|2/5|3150|o|Items of Power
+1i8|40|b|5/5|3150|o|Mage's Wand
+5th|40||6/6
+1ia|40|b|2/6|2350|o|The Infernal Orb
+1ib|40|b|3/6|2350|o|The Exorcism
+1ic|40|b|4/6|3900|o|Power in Uldaman
+1id|40|b|5/6|2350|o|Mana Surges
+1ie|40|b|6/6|3150|o|Celestial Power
+3tt|40|b|3/4|2350|o|Cleansing of the Orb of Orahil
+3u8|40|b|4/4|1550|o|Returning the Cleansed Orb
+we|43
+wg|43
+wh|43||1/5
+wi|43||2/5
+wj|43||3/5
+xh|45
+53j|45|b||3900|o|Nat Pagle, Angler Extreme
+wk|45||4/5
+wl|45||5/5
+2zw|50|b
+2zu|51|b
+3h3|51|b
+2ys|52|b|1/13
+2yt|52|b|2/13
+30k|52|b|3/13
+30l|52|b|4/13
+30o|52|b|5/13
+30p|52|b|6/13
+30q|52|b|7/13
+31h|52|b|8/13
+373|52|b|3/4
+375|52||1/4
+376|52|b|3/4
+377|52||2/4
+2zv|52|b
+6zf|52|b|3/4|5100|r|Toxic Test
+6zg|52|b|2/4|5100|r|Bloodpetal Poison
+6zh|52|b|4/4|6350|r|A Better Ingredient
+378|53||4/4
+3b0|53|b|1/4
+3b1|53|b|2/4
+3b3|53|b|2/4
+3b4|53|b|2/4
+3c1|53|b|3/4
+3dp|53|b|4/4
+2zt|53|b
+39v|53|b|1/3
+39w|53|b|2/3
+39x|53|b|3/3
+3b6|53|b|1/3
+3b7|53|b|2/3
+31i|54|b|9/13
+321|54|b|12/13
+339|54|b|11/13
+35g|54|b|10/13
+3b5|55|b
+r2|55|b|1/3
+r8|55|b|2/3
+322|56|b|13/13
+3b8|56|b|3/3
+49r|47|b
+49s|47|b
+2lx|48|b
+2pp|52||1/3
+2pq|52||2/3
+2qd|52||2/3
+2qe|52||2/3
+2qx|52||2/3
+2qy|52||3/3
+2qz|52||3/3
+2r0|52||3/3
+2r1|52|b|3/3
+6ah|52|b|2/4|5100|t|Courser Antlers
+6cn|52|b|3/4|5100|t|Wavethrashing
+6co|52|b|4/4|6350|t|The Green Drake
+6cr|52|b|3/4|5100|t|Encoded Fragments
+6cs|52|b|4/4|6350|t|The Azure Key
+6d7|52|b|2/4|5100|t|Magic Dust
+6d8|52|b|3/4|5100|t|The Siren's Coral
+6d9|52|b|4/4|6350|t|Destroy Morphaz
+6db|52|b|2/4|5100|t|Of Coursers We Know
+6dc|52|b|3/4|5100|t|The Ichor of Undeath
+6dd|52|b|4/4|6350|t|Blood of Morphaz
+2s1|53|b
+49q|53|b
+2n1|55|b
+2pb|55|b
+4nj|55|b||5650|t|Runecloth
+4nk|55|b||5650|t|Sacred Cloth
+590|56|b|1/6
+2f9|57|b|2/12
+2ly|57|b
+591|57|b|1/6
+2pg|58|b|3/12
+2ph|58|b|4/12
+2pi|58|b|5/12
+2pj|58|b|6/12
+2s2|58|b|7/12
+2sl|58|b|8/12

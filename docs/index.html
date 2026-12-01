@@ -173,6 +173,9 @@ button[aria-pressed=true]{border-color:var(--fel);color:var(--fel)}
 .dpsf{height:170px}.dpsf svg{width:100%;height:100%}
 .guida{margin:6px 0 0;padding-left:22px}.guida li{margin:7px 0;line-height:1.5}
 #wl-guida h4,#wl-demoni h4{font-family:Cinzel,serif;color:var(--gold);margin:16px 0 4px;font-size:16px}
+.catena{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.catena h4{font-family:Cinzel,serif;color:var(--gold);margin:0 0 6px;font-size:16px}
+.catena ol{margin:6px 0;padding-left:22px}.catena li{margin:5px 0}.catena li.cur>button{color:var(--fel);font-weight:700}
+.lnk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px}.lnk:focus-visible{outline:2px solid var(--fel)}
 .costo{font-size:13px;color:var(--gold);margin-left:auto;white-space:nowrap}
 #prof-extra>.card{margin-top:22px}
 .ptrack{position:relative;height:18px;border-radius:9px;background:var(--pan2);margin:22px 0 6px}
@@ -426,6 +429,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
   <div class="card" style="margin-top:22px"><h3 id="ses-t">Le tue sessioni</h3><p class="lead" id="ses-l"></p><div class="fig ses" id="ses-fig"><svg id="ses-svg" aria-hidden="true"></svg></div><ul class="list" id="ses-list"></ul></div>
   <div class="grid2">
    <div class="card"><h3>Equipaggiamento</h3><p class="note" id="eq-note"></p><div class="doll" id="equip"></div></div>
+   <div class="card" style="margin-top:22px"><h3>Lista dei desideri</h3><p class="note" id="wish-n"></p><div class="qrs" id="wish"></div></div>
    <div>
     <div class="card"><h3>Classifica del gruppo</h3><p class="note">Tocca un nome per aprire la sua scheda.</p><ul class="list amici" id="amici"></ul><div class="btns"><button id="am-add">Aggiungi un amico</button></div></div>
     <div class="card"><h3>Statistiche</h3><div class="stats" id="stats"></div></div>
@@ -866,11 +870,20 @@ function cerca(){
  else{res=IDX.filter(m=>m.n.toLowerCase().includes(q)).sort((a,b)=>Math.abs(a.l-L)-Math.abs(b.l-L)).slice(0,30);$('q-hint').textContent=res.length?`${res.length} risultati`:'Nessuna missione con questo nome nell\'archivio dell\'Orda. Controlla come è scritta in inglese.'}
  $('q-res').innerHTML=res.map(m=>`<button class="qr ${qSel===m.id?'on':''}" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${m.l?(m.est?'~':'')+m.l:'?'}${m.x?` · ${nf(m.x)} XP`:''}</span></button>`).join('');
 }
+let CAT={catene:[],parti:{}};
+function catenaHtml(id){const c=CAT.catene.find(x=>x.q.includes(id)),parte=CAT.parti[id];if(!c&&!parte)return '';
+ if(!c)return `<p class="note">Fa parte di una catena: è la parte ${esc(parte.replace('/',' di '))}.</p>`;
+ const F=new Set(D.completate||[]),dia=new Set((D.diario||[]).map(q=>q.id));
+ const passi=c.q.map(q=>{const x=IDX.find(m=>m.id===q),pt=CAT.parti[q]||'';const stato=F.has(q)?'<span class="tag ok">fatta</span>':dia.has(q)?'<span class="tag sh">nel diario</span>':'';
+  return `<li class="${q===id?'cur':''}">${x?`<button class="lnk" data-id="${q}">${esc(x.n)}</button>`:'<span class="note">missione senza dettagli</span>'} <small class="note">${pt?'parte '+pt.split('/')[0]+' · ':''}${x&&x.l?'liv. '+(x.est?'~':'')+x.l:''}${x&&x.z?' · '+esc(x.z):''}</small> ${stato}</li>`}).join('');
+ const dopo=c.q.slice(c.q.indexOf(id)+1).find(q=>!F.has(q)),nx=dopo&&IDX.find(m=>m.id===dopo);
+ return `<div class="catena"><h4>Catena di missioni${parte?` · parte ${esc(parte.replace('/',' di '))}`:''}</h4>${nx?`<p>Dopo questa: <b>${esc(nx.n)}</b>${nx.z?` (${esc(nx.z)})`:''}.</p>`:''}<ol>${passi}</ol>${c.premio?`<p class="note">Alla fine della catena: ${esc(c.premio)}.</p>`:''}<p class="note">Catene da metabot.gg; le missioni sullo stesso passo possono essere alternative.</p></div>`}
+$('q-det').addEventListener('click',e=>{const b=e.target.closest('.catena .lnk');if(b)scheda(+b.dataset.id)});
 function scheda(id){
  qSel=id;const m=IDX.find(x=>x.id===id),L=D.profilo.livello,det=QIT[id],c=qCache[id];if(!m)return;
  const cls=diff(m.l,L);
  const fatti=`<div class="qf"><div><small>Livello</small><b>${m.l?(m.est?'~':'')+m.l:'?'}</b></div><div><small>Richiesto</small><b>${m.r||'?'}</b></div><div><small>Esperienza</small><b>${m.x?nf(m.x):'–'}</b></div><div><small>Zona</small><b>${esc(m.z)}</b></div></div>
- ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.est||!m.l?'<p class="note">Livello stimato da zona ed esperienza: Blizzard non lo indica. Se è una missione dell\'Alleanza non potrai prenderla.</p>':''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}`;
+ ${m.rp.length?`<p class="note">Reputazione: ${m.rp.map(esc).join(', ')}</p>`:''}${m.est||!m.l?'<p class="note">Livello stimato da zona ed esperienza: Blizzard non lo indica. Se è una missione dell\'Alleanza non potrai prenderla.</p>':''}${premiHtml(m.id)||(m.ic?`<p class="note">Ricompensa: ${m.ic} oggetti tra cui sceglierne uno.</p>`:'')}${catenaHtml(m.id)}`;
  let corpo='';
  if(det){const k=det.consegna||[];corpo=`<dl class="qdl"><dt>Cosa fare</dt><dd>${esc(det.cosa)}</dd><dt>Dove</dt><dd>${esc(det.dove)}</dd><dt>Consegna</dt><dd>${esc(k[0]||'')}${k[1]?`, ${esc(k[1])}`:''}${k[2]?` <span class="co">${k[2][0]}, ${k[2][1]}</span>`:''}</dd>${det.oggetti&&det.oggetti.length?`<dt>Oggetti</dt><dd>${det.scelta?'A scelta: ':''}${det.oggetti.map(esc).join(', ')}</dd>`:''}${det.storia?`<dt>Storia</dt><dd class="note">${esc(det.storia)}</dd>`:''}</dl><p class="note">Dettagli verificati su Wowhead.</p>`}
  else if(c){corpo=renderAI(c)}
@@ -887,7 +900,7 @@ async function chiediAI(){const m=IDX.find(x=>x.id===qSel);if(!m||!SAMPLE)return
  try{const r=await SAMPLE.json?await SAMPLE.json(prompt,{modelTier:'default'}):JSON.parse((await SAMPLE(prompt)).text);qCache[m.id]=r;try{localStorage.setItem('jonny-q-it',JSON.stringify(qCache))}catch(e){}$('q-body').innerHTML=renderAI(r)}
  catch(e){b.disabled=false;b.textContent='Riprova';$('q-body').insertAdjacentHTML('beforeend',`<p class="req">${e&&e.code==='rate_limited'?'Troppe richieste: riprova tra poco.':e&&e.code==='not_granted'?'Permesso negato: senza il consenso non posso scrivere la spiegazione.':'Non sono riuscito a preparare la spiegazione.'}</p>`)}}
 
-const qBtn=(m,extra)=>`<button class="qr" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${(m.est?'~':'')+m.l}${m.x?` · ${nf(m.x)} XP`:''}${extra||''}</span></button>`;
+const qBtn=(m,extra)=>`<button class="qr" data-id="${m.id}"><span class="qn">${esc(m.n)}</span><span class="qm">${esc(m.z)} · liv. ${(m.est?'~':'')+m.l}${m.x?` · ${nf(m.x)} XP`:''}${CAT.parti[m.id]?` · catena ${CAT.parti[m.id]}`:''}${extra||''}</span></button>`;
 function missioniXP(rec){const L=D.profilo.livello,F=new Set(D.completate||[]),dia=new Set((D.diario||[]).map(q=>q.id)),zn=rec.map(r=>r[0]);
  const lst=IDX.filter(m=>!m.dub&&zn.includes(m.z)&&m.l>=L-2&&m.l<=L+3&&m.x&&!F.has(m.id)).sort((a,b)=>b.x-a.x).slice(0,12);
  $('z-xp-n').textContent=lst.length?`Nelle zone consigliate, dal livello ${L-2} al ${L+3}, senza quelle che hai già fatto. Tocca una missione per i dettagli.`:'Nessuna missione trovata nelle zone consigliate.';
@@ -1265,6 +1278,17 @@ function demoniWarlock(){const el=$('wl-demoni');if(CLASSE!=='Warlock'){el.hidde
   const abl=ab.map(([a,r])=>{const pres=r.filter(x=>x<=L).length,next=r.find(x=>x>L);return pres?`${esc(a)} ${r.length>1?pres:''}${next?` <small class="note">(grado ${pres+1} al ${next})</small>`:''}`:`<span class="note">${esc(a)} al ${r[0]}</span>`}).join(' · ');
   return `<li><div class="row"><span><b>${esc(n)}</b></span><span class="tag ${ok?'ok':''}">${ok?'disponibile':'al livello '+lv}</span></div><div class="note" style="color:var(--ink)">${d}</div>${abl?`<div class="note">${abl}</div>`:''}</li>`}).join('')}</ul>
   <p class="note">Voidwalker, Succubus e Felhunter si ottengono con le missioni della classe ai livelli 10, 20 e 30. Le abilità dei demoni si imparano dal trainer dei demoni vicino al trainer del Warlock: il prezzo lo vedi in gioco. Evocare costa il 100% del mana base.</p>`}
+
+const TIPO_IT={HEAD:'Testa',NECK:'Collo',SHOULDER:'Spalle',BACK:'Mantello',CHEST:'Torso',WRIST:'Polsi',HANDS:'Mani',WAIST:'Cintura',LEGS:'Gambe',FEET:'Piedi',FINGER_1:'Anello',FINGER_2:'Anello',TRINKET_1:'Monile',TRINKET_2:'Monile',MAIN_HAND:'Arma',OFF_HAND:'Mano sinistra',RANGED:'A distanza'};
+const ORDINE_TIPO=Object.keys(TIPO_IT);
+function listaDesideri(){const L=D.profilo.livello,F=new Set(D.completate||[]),dia=new Set((D.diario||[]).map(q=>q.id)),best={};
+ for(const m of IDX){if(m.dub||!m.l||m.l<L-2||m.l>L+5||F.has(m.id))continue;
+  for(const o of premi(m.id)){if(!o.usabile||!(o.delta>0)||o.livello_richiesto>L+5)continue;
+   const t=(o.slot||[]).find(x=>TIPO_IT[x]);if(!t)continue;const k=TIPO_IT[t];if(!best[k]||o.delta>best[k].o.delta)best[k]={o,m,t}}}
+ const lst=Object.values(best).sort((a,b)=>ORDINE_TIPO.indexOf(a.t)-ORDINE_TIPO.indexOf(b.t));
+ $('wish-n').textContent=lst.length?`Per ogni pezzo, l'oggetto migliore che puoi prendere con le missioni dal livello ${L-2} al ${L+5}. Tocca per aprire la missione.`:'Per ora nessun oggetto migliore nelle missioni dei prossimi livelli (gli oggetti si scaricano con gli aggiornamenti automatici).';
+ $('wish').innerHTML=lst.map(({o,m,t})=>`<button class="qr" data-id="${m.id}"><span class="qn"><b>${TIPO_IT[t]}</b> · <span style="color:${QCOL[o.qualita]||'#ece6d6'}">${esc(o.nome)}</span> <span class="up">+${String(o.delta).replace('.',',')}</span></span><span class="qm">${esc(m.n)} · ${esc(m.z)} · liv. ${(m.est?'~':'')+m.l}${o.livello_richiesto>L?` · indossabile dal ${o.livello_richiesto}`:''}${dia.has(m.id)?' · <b>nel diario</b>':''}</span></button>`).join('')}
+$('wish').addEventListener('click',e=>{const b=e.target.closest('.qr');if(!b)return;location.hash='missioni';setTimeout(()=>scheda(+b.dataset.id),50)});
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
  const sub=`${p.razza||'Troll'} ${CLASSE}`;$('sub').textContent=sub+' · WoW Forever EU';$('h-sub').textContent=`${sub} · ${p.fazione==='Alliance'?'Alleanza':'Orda'} · WoW Forever EU`;
@@ -1274,7 +1298,7 @@ function render(){
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- immagini();personaggio();prossimoTalento();guidaWarlock();demoniWarlock();dannoWarlock();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
+ immagini();personaggio();listaDesideri();prossimoTalento();guidaWarlock();demoniWarlock();dannoWarlock();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
@@ -1293,7 +1317,7 @@ async function scegli(slug){
  caricaTC();render();cerca();nemici();
  $('q-det').innerHTML='<h3>Scegli una missione</h3><p class="note">Tocca un risultato per vedere livello, esperienza, zona, ricompense e cosa devi fare.</p>';
 }
-Promise.all([prendi('pg/elenco.json',[]),prendi('missioni-it.json',{}),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),prendi('nemici.json',[]),prendi('icone.json',{}),prendi('oggetti.json',{}),prendi('amici-dati.json',[]),prendi('asta.json',null),prendi('classi/razze.json',{}),prendi('classi/professioni.json',{})]).then(async([el,q,ix,nm,ic,og,am,as,rz,pr])=>{PRO=pr||{};
+Promise.all([prendi('pg/elenco.json',[]),prendi('missioni-it.json',{}),fetch('indice-missioni.txt').then(r=>r.ok?r.text():'').catch(()=>''),prendi('nemici.json',[]),prendi('icone.json',{}),prendi('oggetti.json',{}),prendi('amici-dati.json',[]),prendi('asta.json',null),prendi('classi/razze.json',{}),prendi('classi/professioni.json',{}),prendi('catene.json',null)]).then(async([el,q,ix,nm,ic,og,am,as,rz,pr,ct])=>{PRO=pr||{};if(ct)CAT=ct;
  ELENCO=Array.isArray(el)?el:[];OGG=og||{};AMICI=Array.isArray(am)?am:[];ASTA=as;QIT=q;NEM_JONNY=nm;RAZZE=rz||{};ICO={personaggio:{},oggetti:{},magie:{},...ic};if(ix){parseIdx(ix);stimaLivelli()}
  let want=new URLSearchParams(location.search).get('pg');try{want=want||localStorage.getItem('pg-scelto')}catch(x){}
  if(!want||!ELENCO.some(e=>e.slug===want&&!e.errore))want='jonny-maledetto';

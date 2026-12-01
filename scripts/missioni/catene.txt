@@ -1,0 +1,186 @@
+r,s,u,31#Aquarius Belt
+6g,6m,6r,aj,i6,nd,864#Skilled Handling Gloves, Master Apothecary Cape, Loreskin Shoulders, Model 4711-FTZ Power Source
+9r,24u,dh,24v,i0,n8,3721#Mechanical Chicken
+9u,9v,408#Darkwood Staff, Bonecracker
+9y,b9,9z,9x,a0,a6,bd,be,bz,411#Bone Buckler
+a3,a4,3901#Flax Boots, Scavenger Tunic, Roamer's Leggings
+a7,a8,a9,do
+ag,30e,ak,4xn,al,am,an,bv,ae,aa,ab,372#Ceremonial Knife, Striking Hatchet, Zombie Skin Bracers, Clasped Belt, Netted Gloves, Flax Belt
+bp,bq,br,bs,99#Logsplitter, Bonegrinding Pestle, Cinder Wand
+bw,bx,by,425#Quilted Bracers, Weathered Belt
+c3,ch,2hh,11r,1358#Brewer's Gloves, Long Draping Cape
+c5,c6,c7,c8,cb,c9,cc,ce,eq,cg,442#High Robe of the Adjudicator, Talonstrike, Ring of Scorn
+cf,ci,451#Elixir of Minor Fortitude, Swiftness Potion, Nightglow Concoction, Acidproof Cloak
+cs,ct,491#Stamped Trousers, Rugged Mail Gloves, Serrated Knife
+d9,da,dd,de,db,480#Ceranium Rod, Camouflaged Tunic
+dr,ee,ef,eg,521#Ethereal Talisman
+e5,e9,eb,ed,ek
+en,eo,f6,ep,es,ez,f1,550#Band of the Undercity, Sacred Burial Trousers, Deadskull Shield, Runic Darkblade, Skull Ring
+et,dz,e2,e3,508#Mantis Boots, Brigand's Pauldrons
+fu,fw,fv,573#Choker of the High Shaman
+fz,g1,628#Excelsior Boots
+g5,g6,g8,g9,ga,gc,gd,gf,gg,gh
+g7,55,5a,5e,9e,56,5b,5f,9f,9g,9h,9i,57,5c,5g,58,5d,5h,208#Master Hunter's Bow, Master Hunter's Rifle
+gj,gb,gl,g0,gn,gs,608#Blackwater Tunic, Darktide Cape
+gu,gv,gx,613#Collection Plate
+h9,uv,uw,uy,uz,v0,v1,v2,v3,v4,v5,vb,v6
+hc,hd,he
+hq,hr,hs,ht,hv,hw,hx,646#Blood-tinged Armor, Pit Fighter's Shield
+hu,i3,i4,i5,j4,j3,j8,656#Pulsating Crystalline Shard
+i7,io,iq,ir,jh,ji,847#Call of the Raptor
+ih,ii,ik,il,im,667#Coldwater Ring, Seafire Band
+is,it,iu,iv,680#Silent Hunter, Skullsplitter, Mistspray Kilt, Sword of Hammerfall
+je,jf,13i,13m,13n,13o
+jq,jt,ju,jr,jv,js,jw,ke,ll,778#Nifty Stopwatch, Enchanted Stonecloth Bracers
+km,6j,4xa,4xb,n,o,2,247#Wildhunter Cloak
+kr,ku,780#Nomadic Vest, Tough Hunk of Bread
+kt,kv,l8,765#Compact Fighting Knife, Goblin Smasher
+kw,kx,kz,l1,l7,lb,lf,lg,lh,lj,776#Kodo Hunter's Leggings
+lq,m1,m3
+lv,3kx,lw,lx,4402#Soft Wool Belt, Battleworn Cape, Cactus Apple Surprise
+m0,m2,md
+mv,me,n0,mz,n1,mh,po,926#Flawed Power Stone
+nx,nw,ng,nh,p3,oh,p5,2il,oi,p7,ve,pd,vf,oa,vk,873#Beastmaster's Girdle, Branding Rod, Ward of the Vale, Spirit Hunter Headdress
+rk,2a,a,32,35,w,4i
+rs,rw,sa,57u,v7,v8,v9,va,5a4,5a5,wx
+th,ti,tj,to,tk,tl,tm,tn,u6
+u7,u8,1089#Sacred Band, Panther Armor, Juggernaut Leggings
+x7,x8,1197#Cliffrunner's Aim, Azure Sash
+11t,11u,11x,1366#Lilac Sash, Braced Handguards
+11z,12h,12i,121,123,127,1381#Ceremonial Centaur Blanket
+120,12e,12g,122,125,126,12c
+13k,13p,144,145
+14w,150,1474#Small Soul Pouch
+154,155,156,158,1488#Basalt Buckler, Enforcer Pauldrons
+159,15n,m2,md
+164,165,14n,1518#Earth Sapta
+167,168,14m,1521#Earth Sapta
+16b,16a,2av,2aw,16c,16d,16e,14o,1527#Fire Sapta
+16h,16g,2ax,2ay,16i,16n,16o,16m,64,r0,1r,2s,1103#Water Sapta
+1bq,1br,1dr,1bk,1bm,1bl,1792#Whirlwind Axe, Whirlwind Sword, Whirlwind Warhammer
+1ej,1ek,1el,1822#Heirloom Axe, Heirloom Hammer, Heirloom Dagger, Heirloom Sword
+1ge,1gq,1gr,1978#Blade of Cunning
+1hz,1i0,1i1,1946#Nether-lace Robe, Nether-lace Tunic
+1i3,1i5,1i4,1i6,1i7,1952#Icefury Wand, Nether Force Wand, Ragefire Wand
+1if,1ig,1ih,1962#Lesser Spellfire Robes
+1qq,1p6,1p7
+1u2,1u4,1u3,1u6,2381#Thistle Tea
+20d,20e,21d,21x,2662#Noggenfogger Elixir
+246,25a,8273#Undercity Reservist's Cap, Antiquated Nobleman's Tunic
+248,2f9,2pg,2ph,2pi,2pj,2s2,2sl,2sp,2sq,2sr,3628#Necklace of Sanctuary, Demon's Blood, Demon Hide Sack
+25c,20t,20u,20v,25t,22h,232
+27a,27e,27f,27b,27c,27d,27g,3z0
+27s,27t,2874#Swashbuckler Sash, Shinkicker Boots
+29h,29i,29j,29k,29l,2938#Royal Highmark Vestments, Honorguard Chestpiece, Aegis of Battle
+2al,2am,2976#Battlehard Cape, Jademoon Orb
+2aq,2ar,2be
+2bd,1dy,2b8,1cu,1e1,1e2,1e3,1e4,1e5,1795#Box of Souls
+2ep,2eq,2er,2ew,2es,2et,2eu,2ev,3129#Force of the Hippogryph, Spirit of the Faerie Dragon, Strength of the Treant, Will of the Mountain Giant
+2lv,2m1,3402#Pattern: Shadoweave Mask
+2nl,2nm,2nn,2nw,2nx,2ny,2o6,2o7,2op
+2ps,2pz,3oz,2q0,3wp,3p0,6b9,6ba
+2py,2st,2sx,385,2t2,2t3,2t8,2ta
+2r4,2r5,2r6
+2sz,2t1,2t6,2t7,2tb
+2wi,q0,2x4,2wh,2x2,2x6,2xo
+2x3,r5,3zf,6se
+30i,32l,5k1,30j,32m,335,336,337,338
+34t,34u,34v
+35y,4jj,4jk,4jl,4jm,4jn,364,365,366,367,368
+3hl,3np,3n5
+3na,3pk,3pl,3pm,3sb,3ni,3nj,49e,49n,3oj
+3nn,3nk,3nl,3nm,1dw,3ot,3ou,3ov,3ow,3ox,4786#Enchanted Gold Bloodrobe
+3u1,3tx,3tz,3u0,1dz,3tt,3u8
+3u3,3u4,4973#Attuned Dampener
+3ug,3uh,3ui,4987#Cerise Drape
+3vh,3vi,3vj,3w8,3w9,3wa,5051#Felstone Good Luck Charm
+3we,3wf,3wg,5057#Hunter's Insignia Medal
+3x7,3x8,3x9,3xa,3xb,3y9,3yb,5128#Crystal Breeze Mantle, Fernpulse Jerkin, Willow Band Hauberk
+3xh,3xi,3xj,3xk,418,3xm,419,na,2x,40y,41a,qs,41b,496,411,41c,4h6,41d,4h8,414,41e,493,41f,417,41g,5238#Heroic Commendation Medal, Valiant Shortsword, Intrepid Shortsword, Skeleton Key, Mark of Resolution
+3yu,4bl,3z1,3z4,41l,40r,3z5,3z6,40q,3zk,3zx,40m,4l1,4ex,5942#Ring of Protection, Archlight Talisman, Magebane Scion
+3z7,3z9,3za,3zb,3zh,5242#Brantwood Sash, Blight Leather Gloves, Gearforge Girdle
+40i,40j,40k,5385#Hunt Tracker Blade, Tidecrest Blade
+49y,4fi,4gl,4id,4ie,4ig,4it,4iu,4l4
+4jx,4jy,4xi
+4km,4kn,4ko,4ki,4kq,4ks,4mq
+4ms,4nb,4nd
+4oh,4oi,4oj,4od,4p3,4p4,4p5
+4ol,4ok,4om,4oe,4oz,4oy,4ox
+4q6,4q7,4q8,4q9,4qa
+4qo,4qp,4qq,4qr,6148#Gorewood Bow, Stormrager, Sacred Protector
+4vl,4vn,4vm,4vo
+51q,51p,51r,51t,51v,51u
+53h,3h5,3h6
+53i,qx,r3,3pd,3pe,3pf,3pg,3ph,3pi,4807#Juju Flurry, Juju Power, Juju Ember, Juju Chill, Juju Escape, Juju Might
+5v5,5v6,7603#Shard of the Green Flame
+611,612,615,616,617
+618,619,61a,61b,61d
+61t,61u,7843#Owlbeast Hide Gloves
+61x,61y,7847#Highland Bow, Flask of Forest Mojo
+6dx,6dy,8282#Elixir of the Mongoose, Elixir of the Sages
+6e4,6e5,6dz,6f7,6e7,6f8
+6e6,6m7,6n2,6qm,6e8,6m8,6ng,6qn,6el,6m9,6mg,6mt,6qo,6em,6en,6ma,6mh,6mv,6qt,6ep,6mi,6kn,6mj,6ln,6qg,6qh,6qi,6qu,6qv,8745#Black Qiraji Resonating Crystal, Fang of Korialstrasz, Shadowsong's Sorrow, Runesword of the Red, Ravencrest's Legacy, Proxy of Nozdormu
+6eo,6eq,6et,6eu,6ey,8315#Corrupted Blackwood Staff
+6er,6ex,6f1
+6ff,6fg,6fh,6fx,6fw,8363#Twilight Cultist Medallion of Station
+6fr,6fp,6fq,6fz,6g0,8364#Twilight Cultist Ring of Lordship
+6hm,6hn,6ho,6hp
+6hw,6hv,6hx,6hy
+6ll,6lm,h7
+6qz,6r0,6r1,6r2,6r3,8764#Signet Ring of the Bronze Dragonflight
+6r4,6r5,6r6,6r7,6r8,8766#Signet Ring of the Bronze Dragonflight
+6r9,6ra,6rb,6rc,6rd,8765#Signet Ring of the Bronze Dragonflight
+6uh,6ui,6uj,6ub,6ur
+6vc,6ys,6xf,6xg,6xi,6xj,6xk,6yt
+6vv,6vu,6vt,6vw,6vx,6w0,6xd,6xe
+6wj,6wk,6wl,6wm,6yf
+6zr,6zg,6zf,6zh
+71d,71e,71f,6yx,74d,74g,9230#Ramaladni's Icy Grasp, Glacial Leggings, Icebane Leggings, Icy Scale Leggings, Polar Leggings
+mr,mt,mu
+nf,ni,849#Totemic Clan Ring
+nm,nn,no,33p
+o3,ob,oc,tg
+oe,3wc,op,3w2,3w3,3w4,3w5,3w6,of,906#Barkshell Tunic, Dry Moss Tunic
+om,o6,od,og,2jp,15d,15e,914#Crescent Staff, Wingblade, Jackseed Belt, Sower's Cloak
+on,oq,os,888#Wayfaring Gloves, Padded Lamellar Boots
+ou,p0,p1,p2,30x,30y,30z,3924#Tork Wrench, Samophlange Screwdriver
+q0,2wi,2x4,2wh,2x2,2x6,2xo
+r2,r8,4842#Deep River Cloak
+uo,uq,us,vl,x2,x6,x4
+vt,vu,vv
+vx,vy,vz,w0,w2,543,w7,w8,544,12q
+wh,wi,wj,wk,1173#Fiendish Skiv, Chillnail Splinter
+wo,wq,ws,wt,wu,wv,wy,wz,x0,1189#Razzeric's Customized Seatbelt, Razzeric's Racing Grips
+xu,xi,1203#Reedknot Ring, Artisan's Trousers
+ye,yf,yg,z1,z2,7541#Band of Allegiance, Lonetree's Circle
+yr,10p,10q,10r,zg
+157,ud,ue,uf,1096#Engineer's Cloak, Draftsman Boots
+15m,15q,1503#Thun'grim's Axe, Thun'grim's Mace, Thun'grim's Dagger, Thun'grim's Sword
+15v,15w,15x,15y,15z,163,160,1513#Small Soul Pouch
+1en,1eo,1ep,1f2,1f3,1f4,1f5,1fc,1f6,1f8,1fa,1f7,1f9,1847#Brutal Gauntlets, Brutal Helm, Brutal Legguards, Brutal Hauberk
+1wc,1wa,1wu,1wv,2480#Hinott's Oil
+24f,24g,24h,24i,2755#Plans: Barbaric Iron Gloves
+2at,2an,2as
+2pc,2pd,2pe,3507#Pyrestone Orb, Belgrom's Hammer
+2pp,2pq,2qd,2qe,2qx,2qy,2qz,2r0,2r1
+2ys,2yt,30k,30l,30o,349,30p,30q,31h,31i,35g,339,321,3962#Linken's Boomerang, Videre Elixir
+375,377,376,4148#Bloodpetal Zapper
+39v,39w,39x
+3b0,3b1,3b3,3b4,3c1,3dp,3dq,3dr,3ds,3dt,4386#Crystal Restore, Crystal Force, Crystal Ward, Crystal Yield, Crystal Charge, Crystal Spire
+3b6,3b7,4292#Plainstalker Tunic, Outrider Leggings
+3gu,3gt,3gw,3h7,3h8,3h9,3ha,4511#Oblivion Orb, Snarkshaw Spaulders, Eschewal Greaves
+3i6,3qh,5064#Desert Shoulders, Tundra Boots, Grimtoll Wristguards
+3px,3r5,3wm,5088#Brute Hammer, Stingshot Wand, Clink Shield
+4f2,4f3,4f4,4f5,5730#Kris of Orgrimmar, Hammer of Orgrimmar, Axe of Orgrimmar, Staff of Orgrimmar
+4wp,4wq,4wr,4ws
+4wt,4xc,4xd,4xe
+591,590,59h,59i,59j,59k,7486#Ocean's Breeze, Tidal Loop
+5df,5dz,5e0
+5s2,5s3,5s5
+5wz,6de,7669#Divination Scryer
+61e,61f,61j,61c,61k
+61l,61m,61n,61o,61p
+6af,6ah,6cn,6co
+6cp,6cq,6cr,6cs
+6dw,6e0,6e1
+6ht,6hz,6i0,6i1

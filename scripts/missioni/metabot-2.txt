@@ -1,0 +1,507 @@
+7gh|60
+4qf|60
+4qg|60
+4qo|60||1/5
+4qp|60||2/5
+4qq|60||3/5
+4qr|60|b|4/5
+4qs|60||5/5
+47s|60|b|7/9
+6w2|60
+6wj|60|b|1/5
+5vp|60|b|||e|A Warning
+5vq|60|b||9950|e|The Balance of Light and Shadow
+71d|60|b|1/4
+71e|60|b|1/4
+71f|60|b|1/4
+lv|1||1/3|40|f|The New Horde
+1u7|1||3/3|40|f|Simple Parchment
+2d5|1||3/3|40|f|Simple Tablet
+2dm|1||3/3|40|f|Etched Tablet
+2dn|1||3/3|40|f|Encrypted Tablet
+2do|1||3/3|40|f|Rune-Inscribed Tablet
+2dp|1||3/3|40|f|Hallowed Tablet
+2dq|1||3/3|40|f|Glyphic Tablet
+2dr|1||3/3|40|f|Etched Parchment
+2ds|1||3/3|40|f|Encrypted Parchment
+2dt|1||3/3|40|f|Rune-Inscribed Parchment
+2du|1||3/3|40|f|Tainted Parchment
+3kx|1||1/3|40|f|Your Place In The World
+4ib|1||||f|Welcome!
+lw|2||2/3|170|f|Cutting Teeth
+lx|3||3/3|250|f|Sting of the Scorpid
+3ea|3||3/3|380|f|Galgar's Cactus Apple Surprise
+159|4||1/4|355|f|Vile Familiars
+15n|4||2/4|35|f|Vile Familiars
+m0|4||1/3|445|f|Vile Familiars
+475|4|||445|f|Lazy Peons
+4xm|4|||445|f|Thazz'ril's Pick
+14n|4||3/3||f|Earth Sapta
+164|4||1/3|270|f|Call of Earth
+165|4||2/3|270|f|Call of Earth
+166|4|b|3/3|445|f|Call of Earth
+169|4|b|3/3|445|f|Call of Earth
+4cw|4|||270|f|Garments of Spirituality
+4cx|4|||90|f|In Favor of Spirituality
+ly|5|||450|f|Sarkoth
+m2|5|||670|f|Burning Blade Medallion
+mc|5|||110|f|Sarkoth
+md|5|||225|f|Report to Sen'jin Village
+1o1|5
+n2|7
+n3|7
+ls|7
+lz|7
+mv|7||1/8
+mq|7
+mx|8
+lu|8
+mp|8
+mn|8
+mg|9
+mk|9
+ml|9
+n6|9|b
+my|10
+n9|10
+15u|10|||210|f|Gan'rul's Summons
+1fn|10|||210|f|Therzok
+1gc|10|||840|f|Ju-Ju Heaps
+2av|10||1/5|420|f|Call of Fire
+4d0|10||||f|Hex of Weakness
+4d2|10|||210|f|Hex of Weakness
+4d8|10|||210|f|Touch of Weakness
+4da|10|||210|f|Touch of Weakness
+4oe|10||2/5|840|f|Taming the Beast
+4oj|10||1/5|85|f|The Hunter's Path
+4ol|10||1/5|85|f|The Hunter's Path
+4ox|10||5/5|420|f|Training the Beast
+4oy|10||4/5|840|f|Taming the Beast
+4oz|10||3/5|840|f|Taming the Beast
+n7|11|b
+mo|11
+me|12||2/8
+mz|12||4/8
+n0|12||3/8
+n1|12||5/8
+n4|12
+nc|12
+ne|12
+16d|12||3/5|910|f|Call of Fire
+mh|13||6/8
+14o|13||5/5||f|Fire Sapta
+16e|13||4/5|1150|f|Call of Fire
+16f|13||5/5|1150|f|Call of Fire
+pq|14|b|8/8
+po|14||7/8
+1u4|16||1/4|115|f|To Orgrimmar!
+2ax|20||1/8|780|f|Call of Water
+4cu|20|||390|f|Devouring Plague
+4ds|20||||f|Shadowguard
+1f6|30||6/7|1200|f|Satyr Hooves
+1f7|30||7/7|1850|f|Brutal Gauntlets
+53z|45|||970|f|Horde Trauma
+6ae|60|||6600|f|Honoring a Hero
+2dv|1||2/3|40|g|Simple Note
+2dw|1||2/3|40|g|Etched Note
+2dx|1||2/3|40|g|Rune-Inscribed Note
+2dy|1||2/3|40|g|Verdant Note
+4ic|1||||g|Welcome!
+kr|2||1/3|170|g|The Hunt Begins
+kw|2||1/11|85|g|A Humble Task
+ku|3||2/3|250|g|The Hunt Continues
+kx|3||2/11|250|g|A Humble Task
+kz|3||3/11|250|g|Rites of the Earthmother
+l1|4||4/11|445|g|Rite of Strength
+lo|4||3/3|445|g|The Battleboars
+lp|4|||355|g|Attack on Camp Narache
+14m|4||3/3||g|Earth Sapta
+167|4||1/3|270|g|Call of Earth
+168|4||2/3|180|g|Call of Earth
+l7|5||5/11|335|g|Rites of the Earthmother
+1a0|5|||110|g|A Task Unfinished
+2ls|5|||670|g|Break Sharptusk!
+ks|5||1/6
+kp|6
+lb|6||6/11
+ky|6||2/6
+l5|6
+lf|7||7/11
+lg|7||8/11
+l0|7||3/6
+l2|8||4/6
+kn|8
+kt|8||1/3
+kv|8||2/3
+la|8
+kq|8
+lh|10||9/11
+lj|10||10/11
+l3|10||5/6
+l4|10||6/6
+l8|10||3/3
+n5|10
+nx|10||1/13
+15t|10|||85|g|Veteran Uzzek
+2aw|10||1/5|420|g|Call of Fire
+4d3|10|||210|g|Hex of Weakness
+4d9|10|||210|g|Touch of Weakness
+4ko|10||1/5|85|g|Heeding the Call
+4od|10||2/5|840|g|Taming the Beast
+4oi|10||1/5|85|g|The Hunter's Path
+4p3|10||3/5|840|g|Taming the Beast
+4p4|10||4/5|840|g|Taming the Beast
+4p5|10||5/5|420|g|Training the Beast
+l9|12||3/3
+le|12
+nq|12
+lk|14||11/11
+2ay|20||1/8|780|g|Call of Water
+75c|10|||630|i|Investigate the Scourge of Thunder Bluff
+lc|8
+ld|10
+16b|10||1/5|420|i|Call of Fire
+1gb|10|||85|i|Speak with Un'thuwa
+4d4|10|||210|i|Hex of Weakness
+4db|10|||210|i|Touch of Weakness
+4ki|10||2/5|210|i|Moonglade
+4km|10||1/5|85|i|Heeding the Call
+4mq|10||5/5|840|i|Body and Heart
+4oh|10||1/5|85|i|The Hunter's Path
+4om|10||1/5|85|i|The Hunter's Path
+ko|11
+4q6|14||1/5|100|i|Lessons Anew
+7c|15
+1if|15||1/4|105|i|Report to Anastasia
+r|16||1/4|115|i|A Lesson to Learn
+tk|18||4/8
+tl|18||5/8
+km|20||1/4
+16h|20||1/8|780|i|Call of Water
+4cq|20|||390|i|Shadowguard
+4cs|20|||390|i|Devouring Plague
+tm|23||6/8
+tn|23||7/8
+u6|23||8/8
+x7|25||1/3
+x8|29||2/3
+x9|29||3/3
+ve|30||10/13
+vf|30||11/13
+1f8|30||6/7|1200|i|Chimaeric Horn
+1f9|30||7/7|1850|i|Brutal Helm
+16k|30|||2450|i|Call of Air
+1bq|30||1/6|610|i|The Islander
+vk|37||12/13
+1i3|38||1/5|285|i|Journey to the Marsh
+1vs|47||3/5
+2ad|50||4/5
+2ae|50||5/5
+2af|50
+2ag|50
+2wh|50||2/5
+2wi|50||1/5
+2x2|50||3/5
+2x6|50||4/5
+6hm|52||1/3|3800|i|Elemental Mastery
+6zr|52||1/4|510|i|Torwa Pathfinder
+2xo|55||5/5
+rs|55||1/8
+v7|55||2/9
+6s8|60|||660|i|The Horde Needs Your Help!
+618|60||1/3
+619|60||1/3
+61a|60||1/3
+61b|60||2/3
+61d|60||3/3
+4yy|19
+51t|19||3/3
+4xb|20||2/4
+51v|21||3/3
+54h|23
+4zi|24
+502|24
+50n|24
+n|24||3/4
+51s|24
+60|24
+51u|25||3/3
+p|25
+4yx|26
+53x|26
+o|27||3/4
+52j|27
+52t|27
+mw|27
+1ha|27
+t1|30|b|10/11
+t2|30|b|11/11
+2|30||3/4
+6v|30||4/4
+5ca|30
+50o|30
+sw|30|b|5/9
+sx|30|b|6/9
+62i|34
+62j|44
+62k|60
+th|17||1/8
+4xt|18
+517|18
+51w|18
+545|18
+tj|18||3/8
+4yd|18
+ti|19||2/8
+4zh|19
+51q|19||1/3
+501|20
+15z|20||5/8|1550|j|Ken'zigla's Draught
+4uk|21
+ud|21|b|2/5
+ue|21|b|3/5
+ua|22|b
+uc|22|b
+to|23||3/8
+4v1|23
+4x9|25
+4xl|25
+u7|25||1/3
+4ui|26
+4uj|26
+te|26
+uf|27|b|4/5
+ug|27|b|5/5
+4jd|28
+u8|29||2/3
+u9|29||3/3
+46l|25
+4g3|31
+11y|31||4/4
+11t|32||1/4
+11u|32||2/4
+154|33||1/5
+155|33||2/5
+158|33||4/5
+11z|33||1/6
+120|33||1/6
+121|33|b|3/6
+4fh|33|b
+4ah|34|b
+156|35||3/5
+11x|35||3/4
+122|35|b|3/6
+123|35|b|4/6
+4hp|35|b
+4qm|35
+4r5|36|b
+4qn|36
+125|37|b|4/6
+126|37|b|5/6|2850|m|Khan Jehn
+127|37|b|5/6
+45m|37
+4nf|38|b
+45h|38
+4b1|38
+48t|39|b
+4qc|39|b
+4qe|39|b
+15c|40||5/5
+12c|42|b|6/6|4300|m|Khan Hratha
+12d|42|b|6/6
+52g|60||6/12
+2r3|25|b
+27i|42||1/6
+2an|43||2/3
+2aq|43||1/3
+2az|43
+27j|43||2/6
+28m|43||3/6
+28n|43||4/6
+2as|44||3/3
+27a|45||1/4|1950|p|Wild Leather Armor
+27b|45||2/4|2900|p|Wild Leather Shoulders
+27c|45||2/4|2900|p|Wild Leather Vest
+27d|45||2/4|2900|p|Wild Leather Helmet
+27e|45||1/4|2900|p|Wild Leather Boots
+27f|45||1/4|2900|p|Wild Leather Leggings
+27g|45||3/4|3900|p|Master of the Wild Leather
+2ao|45||3/3
+2al|45||1/3
+2am|45||2/3
+5yq|45||5/6
+24u|45|b|1/3
+24v|45|b|2/3
+2ep|45||1/8
+2eq|45||2/8
+2et|45||5/8
+2ar|46||2/3
+26e|46
+36v|46|b|7/10
+2be|47||3/3
+5yr|47||5/6
+2er|47||3/8
+2es|47||4/8
+5ys|48||6/6
+5yu|48
+5yy|48
+29s|48|b|4/7
+5ej|48|b
+5yh|48|b
+2eu|50||6/8
+2ev|50||7/8
+2ew|50||3/8
+2ex|50||8/8
+2d2|50
+2d3|50
+349|52|b|5/13
+36g|52
+5yl|55|b
+5ym|55|b
+27y|55|b
+6j0|48|b
+5v5|50|b|1/3||s|What Niby Commands
+4r6|51
+3z7|51|b|1/6
+3z9|52|b|2/6
+3za|52|b|3/6
+6hw|52|b|1/3|3800|s|Hot and Itchy
+6hx|52|b|2/3|5100|s|The Wrong Stuff
+6hy|52|b|3/3|6350|s|Trolls of a Feather
+3z8|54|b
+3zb|54|b|4/6
+3h5|54||2/3
+3h6|54||3/3
+6j1|55|b||5650|s|Deadwood of the North
+35y|55||1/3
+364|55||3/3
+365|55||3/3
+366|55||3/3
+367|55||3/3
+368|55||3/3
+3zh|55|b|5/6
+40i|55|b|1/4
+40j|55|b|2/4
+5v6|55|b|2/3|5650|s|Flawless Fel Essence
+5v7|55|b|3/3|7050|s|Kroshius' Infernal Core
+6j9|56|b
+3hl|56||1/3
+40k|57|b|3/4
+45l|57|b|4/4
+6j4|58|b||6200|s|Winterfall Activity
+41m|58|b|6/6
+3np|58||2/3
+5vs|58|b|5/8|6200|s|Ulathek the Traitor
+3n5|59||3/3
+6jl|60|b||6600|s|The Root of All Evil
+6jp|60|||9950|s|The Brokering of Peace
+5vt|60|b|6/8|6600|s|Xorothian Stardust
+4nh|52
+4ni|52|b
+53h|54||1/3
+3pl|54|b|3/10
+3pm|54|b|4/10
+6jb|56|b
+3qi|56|b|3/3
+2x3|56|b|1/4
+3x6|56|b
+3x7|56|b|1/7
+3x8|56|b|2/7
+3x9|56|b|3/7
+3xa|56|b|4/7
+53f|56|b
+3we|56||1/4
+3xb|57|b|5/7
+r5|58|b|2/4
+3zf|58|b|3/4
+3wf|58||2/4
+3rm|59
+3rn|59
+3y9|59|b|6/7
+3yb|59|b|6/7
+3yg|59|b|7/7
+3r3|59|b|3/4
+43d|60|b||8300|u|Sweet Serenity
+43e|60|b||8300|u|Snakestone of the Shadow Huntress
+43f|60|b||8300|u|Corruption
+3wg|60||3/4
+3wh|60||4/4
+53i|60||1/4|660|u|A Little Luck
+v9|55|b|5/9
+6dx|55|b|1/3
+6e0|55|b|2/3
+va|57|b|6/9
+5a4|57|b|7/9
+6dy|57|b|2/3
+6e1|57|b|3/3
+6er|57|b|1/3|3000|w|Desert Recipe
+6ex|57|b|2/3|6000|w|Sharing the Knowledge
+6f1|57|b|3/3|3000|w|Kitchen Assistance
+6e2|58|b|3/3
+6e4|58|b|1/5
+6e3|59|b
+6e5|59|b|2/5
+6f7|59|b|4/5
+6f8|59|b|5/5
+1ay|43|b
+1az|44|b
+1bf|44|b
+1g6|44|b
+2ps|44|b|1/8
+53m|45|b||3900|q|Clamlette Surprise
+24z|45|b|4/5|3900|q|A Good Head On Your Shoulders
+250|45|b|4/5|3900|q|The World At Your Feet
+251|45|b|4/5|3900|q|The Mithril Kid
+27s|45|b|1/3
+27t|45|b|2/3
+27u|45|b|3/3
+27v|45|b
+27w|45|b
+6gd|45|b
+6ge|45|b
+6r|46||3/6
+aj|46|b|4/6
+i6|46|b|5/6
+nd|46|b|5/6
+rk|46|b|1/6
+259|46|b
+2t2|47|b|2/4|420|q|The Pledge of Secrecy
+2t3|47|b|3/4|3150|q|Show Your Work
+2t8|47|b|4/4||q|Membership Card Renewal
+2a|47|b|2/6
+245|47|b
+6v1|47|b
+a|48|b|3/6
+w|48||6/6
+32|48|b|4/6
+35|48|b|5/6
+9r|48|b|1/3
+i0|48|b|2/3
+2ft|48|b
+20d|49|b|1/5
+20e|49|b|2/5
+21d|49|b|3/5
+21x|49|b|4/5
+21y|49|b|5/5
+4iv|49|b
+17c|50|b
+2k9|50|b|5/5|7100|q|Did You Lose This?
+2le|50|b
+2no|51|b|2/3
+3gw|53|b|2/5
+3h4|54|b
+3h7|54|b|3/5
+3h9|54||4/5
+4h5|57|b|7/12
+4h6|57|b|7/12
+6ba|58|b|8/8
+4kq|10||3/5|420|v|Great Bear Spirit
+4ks|10||4/5|85|v|Back to Thunder Bluff
+4q7|14||2/5|740|v|The Principal Source
+4qa|14||5/5|980|v|Power over Poison
+s|16||2/4|880|v|Trial of the Lake
+u|16|b|3/4|880|v|Trial of the Sea Lion
+v|16||4/4|1150|v|Aquatic Form
+v8|55|b|4/9
+wx|57|b|9/9
+5a5|57|b|8/9

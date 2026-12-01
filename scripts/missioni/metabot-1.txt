@@ -1,0 +1,672 @@
+9x|8||3/6
+14v|10|||630|2|The Binding
+14x|10|||630|2|Creature of the Void
+1ga|10|||840|2|The Balnir Farmstead
+4d5|10|||210|2|Hex of Weakness
+4d6|10||||2|Touch of Weakness
+1ge|13||1/4|680|2|The Deathstalkers
+1gq|13||2/4|230|2|The Deathstalkers
+1gr|13||3/4|230|2|The Deathstalkers
+1iy|13||4/4|910|2|The Deathstalkers
+11q|15||5/5
+11r|15||4/5
+1ih|15||3/4|800|2|Gathering Materials
+1ii|15||4/4|1050|2|Spellfire Robes
+1ig|16||2/4|1150|2|Investigate the Alchemist Shop
+1ji|16|||880|2|Fenwick Thatros
+1u2|16||1/4|115|2|Find the Shattered Hand
+1jj|20|||1550|2|Tools of the Trade
+14w|20||1/3|155|2|Devourer of Souls
+14y|20||3/3|1550|2|The Binding
+150|20||2/3|1550|2|Hearts of the Pure
+4cr|20|||390|2|Shadowguard
+4dr|20||||2|Devouring Plague
+1hz|26||1/4|210|2|Speak with Deino
+1fa|30||6/7|1200|2|Dragonmaw Shinbones
+1fb|30||7/7|1850|2|Brutal Legguards
+1e3|30||3/5|610|2|Tome of the Cabal
+1e5|30||4/5|2450|2|Tome of the Cabal
+2bd|30||1/5|610|2|Seeking Strahad
+3nn|31||1/7|630|2|In Search of Menara Voidrender
+3u1|35||1/4|1350|2|Knowledge of the Orb of Orahil
+wc|36
+dr|39||1/5
+3gp|40|||315|2|Summon Felsteed
+kg|44||3/4
+6g|45||1/6
+6m|45||2/6
+o0|46|b|6/6
+2py|47||1/4|420|2|Goblin Engineering
+2sz|47||1/4|420|2|Gnome Engineering
+2b7|47
+2x4|50||1/5
+2r4|52||1/3
+2r5|52||2/3
+2r6|52||3/3
+3b9|52
+3ip|52|b
+3lh|52|b
+3w9|52||3/5
+3ky|55
+rw|55||1/8
+3ba|56
+4ll|56
+6sx|60||||2|One Commendation Signet
+6t6|60||||2|Ten Commendation Signets
+6vc|60||1/7||2|Dangerous Love
+6xf|60||2/7||2|Fenstad's Hunch
+6xg|60||3/7||2|Zinge's Assessment
+6xi|60||4/7||2|Tracing the Source
+6xj|60||5/7||2|Tracing the Source
+6xk|60||6/7||2|The Source Revealed
+5f4|60|||660|2|Great-father Winter is Here!
+6g2|60||||2|Chicken Clucking for a Mint
+611|60||1/3
+612|60||1/3
+615|60||1/3
+616|60||2/3
+617|60||3/3
+a3|1||1/3|40|0|Rude Awakening
+2dz|1||3/3|40|0|Simple Scroll
+2e0|1||3/3|40|0|Encrypted Scroll
+2e1|1||3/3|40|0|Hallowed Scroll
+2e2|1||3/3|40|0|Glyphic Scroll
+2e3|1||3/3|40|0|Tainted Scroll
+4if|1||||0|Welcome!
+a4|2||2/3|170|0|The Mindless Ones
+ag|2||1/9|170|0|The Damned
+30d|3||3/3|250|0|Rattling the Rattlecages
+30e|3||2/9|315|0|Scavenging Deathknell
+14u|4|||190|0|Piercing the Veil
+ak|4||2/9|355|0|Night Web's Hollow
+al|4||3/9|355|0|The Scarlet Crusade
+4cy|4|||270|0|Garments of Darkness
+4cz|4|||90|0|In Favor of Darkness
+8|5|||110|0|A Rogue's Deal
+ge|5|||110|0|A Rogue's Deal
+am|5||4/9|670|0|The Red Messenger
+an|5||5/9|335|0|Vital Intelligence
+4xn|5||2/9|450|0|Marla's Last Wish
+489|5
+b8|6
+48a|6
+a7|6||1/4
+a1|7
+a5|7
+bb|7
+ae|7||7/9
+75d|8|||530|0|Investigate the Scourge of the Undercity
+9y|8||1/6
+a6|8||4/6
+b9|8||2/6
+bv|8||6/9
+bu|8
+af|8
+aa|9||7/9
+9z|9||2/6
+a0|9||3/6
+a8|9||2/4
+ab|10||8/9
+be|10|b|6/6
+bz|10|b|6/6
+b2|10
+9v|10||2/3
+a2|10
+cd|10
+152|10|||210|0|Halgar's Summons
+1ei|10|||85|0|Speak with Dillinger
+1ej|10||1/4|840|0|Ulag the Cleaver
+1ek|10||2/4|210|0|Speak with Coleman
+1g9|10|||85|0|Speak with Anastasia
+1gd|10|||210|0|Mennet Carkad
+9w|11
+a9|11||3/4
+do|11||4/4
+9u|11||1/3
+1el|11||3/4|660|0|Agamand Heirlooms
+1em|11||4/4|880|0|Heirloom Weapon
+ac|12||9/9
+bd|12||5/6
+bf|12||6/6
+bc|13||3/3
+4jx|55||1/3
+4jy|55||2/3
+6o8|60|b|||0|Darkcore the Elder
+6oc|60|b|||0|Graveborn the Elder
+6va|60||||0|Dearest Elenia,
+788|60|||660|0|The Festival of Fire
+1a1|60|||1650|0|Stinking Up Southshore
+6f6|60|||1650|0|Rotten Eggs
+785|60|||4950|0|A Thief's Reward
+bp|10||1/5
+4vl|10||1/4
+4vm|10||3/4
+4vn|10||2/4
+4vo|10||4/4
+bq|11||2/5
+bx|11||2/4
+by|11||3/4
+c3|11||1/5
+ch|11||2/5
+cf|12||1/3
+bt|12||4/4
+bw|12||1/4
+2hh|12||3/5
+br|14||3/5
+c5|14||1/8
+d9|14||1/6
+da|14||2/6
+dd|14||3/6
+de|14||4/6
+2r|15||5/5
+bs|15||4/5
+ci|15||2/3
+ck|15
+c6|16||2/8
+c7|16||3/8
+c8|16||4/8
+c9|16||5/8
+ce|16||6/8
+cg|16||7/8
+db|16||5/6
+cb|17||4/8
+cc|17||5/8
+cs|17||1/3
+cj|18||3/3
+ct|18|b|2/3
+dn|18||3/3
+eq|20||6/8
+dp|20
+ec|21
+dc|22||6/6
+2s|23|b|8/8||1|Call of Water
+un|23||8/8||1|Call of Water
+ca|24||8/8
+6o5|60|b|||1|Obsidian the Elder
+it|32||2/4
+in|33
+i7|34||1/7
+io|34||2/7
+iq|34||3/7
+ir|34||4/7
+hn|35|b
+if|35|b
+jh|37||5/7
+ji|37||6/7
+nj|37||7/7
+hu|37|b|1/7
+hr|37||2/8
+i3|38|b|2/7
+iu|38||3/4
+iv|40||4/4
+iw|40||4/4
+j4|40||4/7
+hs|40||3/8
+ht|40||4/8
+ie|40|b
+ig|40|b
+ih|40|b|1/6
+ii|40|b|2/6
+ik|40|b|3/6
+il|40|b|4/6
+im|40|b|5/6
+ip|40
+hv|41||5/8
+i4|42|b|3/7
+hw|42||6/8
+hx|42||7/8
+hy|42||8/8
+ij|44|b|6/6
+53y|45|||3900|4|Triage
+i8|50|b|7/7
+3yy|55|||4200|4|Elemental Leatherworking
+6ie|59
+g7|30|b|1/6
+fz|31|b|1/3
+55|31|b|2/6
+5a|31|b|2/6
+5l|32|b
+56|33|b|3/6
+5b|33|b|3/6
+5e|34|b|2/6
+g5|34||1/9
+3ou|34|b|4/7|1350|5|Components for the Enchanted Gold Bloodrobe
+57|35|b|4/6
+59|35|b
+gt|35|b
+9p|35|b
+5f|36|b|3/6
+5x|36|b
+g1|36|b|2/3
+fs|36
+58|37|b|5/6
+94|37|b|3/6
+g6|37||2/9
+gk|37
+hh|37
+3ox|37|b|7/7||5|Fine Gold Thread
+ha|37|b|3/3
+hf|37|b|2/3
+hq|37||1/8
+ft|37
+5c|38|b|4/6
+hg|38|b|3/3
+fu|38||1/4
+5d|40|b|5/6
+9e|40|b|2/6
+9f|40|b|3/6
+9g|40|b|3/6
+9h|40|b|3/6
+9i|40|b|3/6
+g9|40|b|4/9
+24o|40|b|3/5|3150|5|The Mithril Order
+5g|41|b|4/6
+g8|41||3/9
+go|41|b
+gu|41|b|1/4
+gv|41|b|2/4
+fv|41||3/4
+fw|41||2/4
+gb|41|b|2/5
+gj|41|b|1/5
+gl|41|b|2/5
+gn|41|b|3/5
+gm|42
+5t|42|b
+g0|42|b|2/5
+5h|43|b|5/6
+5s|43|b|6/6
+hc|43|b|1/3
+hd|43|b|2/3
+gs|43|b|4/5
+h5|43|b
+gx|44|b|3/4
+h1|44|b|4/4
+fx|44||4/4
+h9|44|b|1/10
+vb|44|b|9/10
+gc|45||5/9
+gd|45||6/9
+gw|45|b|5/5
+9o|45|b
+24p|45|b|4/5|3900|5|Smelt On, Smelt Off
+24q|45|b|4/5|3900|5|The Great Silver Deceiver
+24r|45|b|4/5|3900|5|The Art of the Imbue
+24s|45|b|5/5|2900|5|Galvan's Finest Pupil
+24t|45|b|5/5|3900|5|Expert Blacksmith!
+gi|45|b
+gh|46|b|9/9
+ga|46|b|4/9
+gf|46||7/9
+gg|46||8/9
+2t6|47|b|2/4|420|5|The Pledge of Secrecy
+2t7|47|b|3/4|3150|5|Show Your Work
+2tb|47|b|4/4||5|Membership Card Renewal
+6lj|47|b
+6ll|50|b|1/3
+6lm|50|b|2/3
+g4|50|b
+2vd|50|b|3/3|7100|5|An OOX of Your Own
+he|51|b|3/3
+hi|51|b
+h7|52|b|3/3
+61q|55|b|||5|Arena Grandmaster
+60y|55|b
+3z0|55||4/4|4200|5|Tribal Leatherworking
+75k|55|b
+2sp|58|b|9/12
+2sq|58|b|10/12
+6bl|60|b|||5|Master Angler
+6bm|60|b|||5|Apprentice Angler
+6cd|60|b|||5|Rare Fish - Keefer's Angelfish
+6cg|60|b|||5|Rare Fish - Dezian Queenfish
+6ch|60|b|||5|Rare Fish - Brownell's Blue Striped Racer
+6oy|60|b|||5|Winterhoof the Elder
+6q4|60|b|||5|Starglade the Elder
+757|60|b
+75e|60|b
+ss|60|b
+3kd|60|b
+dq|20
+1ww|20||5/5|155|3|Hinott's Assistance
+du|22
+f9|22
+ds|22
+dv|22
+en|24||1/7
+dx|24
+dy|24
+eo|25||2/7
+f6|25||2/7
+ep|26||3/7
+es|26||4/7
+ez|28||5/7
+fr|28
+e5|28||1/5
+e9|28||2/5
+f1|30||6/7
+eb|30||3/5
+ed|30||4/5
+ek|30||5/5
+f7|30
+5nd|31|||2500|3|Soothing Turtle Bisque
+fa|32||7/7
+fg|32
+is|32||1/4
+fc|33
+fd|33
+et|34||1/5
+f4|34
+fh|34
+f5|35
+dz|36||2/5
+e2|36||3/5
+ee|39||2/5
+e4|40|b|5/5
+fq|40
+ef|41||3/5
+e3|42||4/5
+eg|43||4/5
+eh|43||5/5
+6hl|60|||1650|3|Ruined Kegs
+ev|34
+1bm|37|b|5/6||6|Essence of the Exile
+1bk|40|b|4/6|2350|6|Cyclonian
+1bl|40|b|5/6|2350|6|The Summoning
+1ds|40|b|6/6|3900|6|Whirlwind Weapon
+6cq|52|b|2/4|5100|6|Sealed Azure Bag
+6hn|52|b|1/3|3800|6|Mastering the Elements
+6ho|52|b|2/3|5100|6|Spirit Totem
+6hp|52|b|3/3|6350|6|Da Voodoo
+6yt|60|b|7/7||6|A Bubbling Cauldron
+565|60|b|||6|Syndicate Emblems
+5dz|60|b|2/3|3300|6|You're a Mean One...
+5fn|60|b|2/3|3300|6|You're a Mean One...
+6d5|60|b|||6|Junkboxes Needed
+6gz|60|||3300|6|Invaders of Alterac Valley
+12l|35|b
+13e|35
+12p|38|b
+12o|39|b
+je|40||1/6
+jf|42||2/6
+13m|43||4/6
+13n|43||5/6
+13k|43||1/4
+13q|44
+13p|44||2/4
+13i|45||3/6
+13o|45||6/6
+20u|50||3/7
+6hz|52|b|2/4|5100|7|Warrior Kinship
+6i0|52|b|3/4|5100|7|War on the Shadowsworn
+6i1|52|b|4/4|6350|7|Voodoo Feathers
+20v|55||4/7
+2lq|55|b
+2pk|55|b
+3fl|45|b
+3fm|46|b
+3fn|47|b
+2nl|48|b|1/9
+2nm|48|b|2/9
+2nn|48|b|3/9
+5yo|48|b
+5yp|48|b
+5yj|49|b
+5yk|49|b
+5yn|49|b
+2lv|50|b|1/3|4700|a|Shadoweaver
+2m1|50|b|2/3|4700|a|The Undermarket
+2mi|50|b|3/3|4700|a|The Undermarket
+2nw|50|b|4/9
+2nx|50|b|5/9
+2ny|50|b|6/9
+2o6|50|b|7/9
+2op|50|b|9/9
+5xx|50|b
+5y0|50|b
+5yi|50|b
+2o7|52|b|8/9
+2r2|52|b|5/5
+6ob|60|b|||a|Ironband the Elder
+5yw|60|b
+5yx|60|b
+6cx|60|b
+6cy|60|b
+jl|37|b
+17b|37|b|||8|Flash Bomb Recipe
+jq|37|b|1/6
+jt|37|b|1/6
+ju|37|b|2/6
+jv|37|b|3/6
+jr|39|b|2/6
+1qq|39||1/3
+k8|40||2/4
+13f|40
+13g|40
+jj|40|b
+j8|41|b|6/7
+js|42|b|3/6
+jw|42|b|4/6
+ke|42|b|4/6
+ll|42|b|5/6
+kc|43|b|2/4
+lq|43||1/3
+1p7|44||3/3
+lm|45|b|6/6
+jx|50|b|3/4
+ln|50|b|4/4
+m1|50||2/3
+m3|50|b|3/3
+2y5|52
+30i|52||1/7|5100|8|Disharmony of Flame
+34u|54||2/3
+3yx|55|||4200|8|Dragonscale Leatherworking
+1zp|50|b
+1zq|50|b
+1zr|50|b
+1zs|50|b
+1zt|50|b
+1zu|50|b
+209|50|b
+20a|50|b
+20b|50|b
+20c|50|b
+20t|50||2/7
+25c|50||1/7
+1y1|55|b||8450|b|To Serve Kum'isha
+1y2|55|b||5650|b|Kum'isha's Endeavors
+2p9|55|b
+2pa|55|b
+22h|57|b|6/7
+232|57|b|7/7
+25t|57|b|5/7
+23l|58|b
+6o7|60|b|||b|Bellowrage the Elder
+248|60|b|1/12
+2sr|60|b|11/12
+2ss|60|b|12/12
+5ul|60|b||6600|b|The Prison's Bindings
+5um|60|b||6600|b|The Prison's Casing
+5un|60|b||6600|b|Suppression
+3xh|50||1/12
+3xi|50||1/12
+3xj|50||1/12
+3vh|52|b|1/5
+3vj|52||2/5
+3xk|53||2/12
+40y|53|b|5/12
+418|53||3/12
+419|53||4/12
+41a|53||5/12
+3wb|54|b|5/5
+3ug|54|b|1/3
+4xi|55||3/3
+411|55|b|7/12
+414|55|b|9/12
+41b|55||6/12
+41c|55||7/12
+41d|55||8/12
+41e|55||9/12
+461|55|b
+462|55|b
+463|55|b
+464|55|b
+465|55|b
+466|55|b
+467|55|b
+468|55|b
+3wi|55|b
+3wj|55|b
+3wk|55|b
+na|55||4/12
+3xm|56||3/12
+3z6|56|b|5/11
+4ms|56|b|1/3
+3uh|56|b|2/3
+3uj|56||3/3
+3u3|56|b|1/3
+3u4|56|b|2/3
+3u5|56|b|3/3
+4nb|57|b|2/3
+qs|57||5/12
+496|57||6/12
+417|58|b|11/12
+41f|58||10/12
+41g|58||11/12
+41i|58||12/12
+4nd|58|b|3/3
+6q2|60|b|||d|Moonstrike the Elder
+6qa|60|b|||d|Meadowrun the Elder
+2x|60||4/12
+44e|60
+4it|60|b|7/9
+4iu|60|b|8/9
+4l4|60|b|9/9
+48w|60|b
+48z|60|b
+493|60||9/12
+49d|60|b
+49g|60|b
+4h8|60||8/12
+3ze|60|b|3/5
+3zg|60|b|4/5
+3zi|60|b|5/5
+3zj|60|b|5/5
+47p|60|b|4/9
+47q|60|b|5/9
+47t|60|b|8/9
+3bc|50|b
+3na|52|b|1/10
+3pk|54|b|2/10
+33q|54|b
+33r|54|b
+34t|54||1/3
+3fz|55|b
+3gh|55|b
+3gi|55|b
+3gj|55|b
+3gk|55|b
+5u3|58|b|2/8|7750|c|Rage of Blood
+5u4|58|b|3/8|3100|c|Wildeyes
+5vr|58|b|4/8|6200|c|Lord Banehollow
+6nw|60|b|||c|Rumblerock the Elder
+6p7|60|b|||c|Dawnstrider the Elder
+49e|60|b|8/10
+6wx|60|b||6600|c|Three Kings of Flame
+6wy|60|b|9/15|6600|c|Components of Importance
+6wz|60|b|9/15|6600|c|Components of Importance
+6x0|60|b|9/15|6600|c|Components of Importance
+6x1|60|b|9/15|6600|c|Components of Importance
+6xl|60|b|12/15|6600|c|More Components of Importance
+6xm|60|b|12/15|6600|c|More Components of Importance
+6xn|60|b|12/15|6600|c|More Components of Importance
+6xo|60|b|12/15|6600|c|More Components of Importance
+6xu|60|b||6600|c|Final Preparations
+5vu|60|b|4/8|6600|c|Bell of Dethmoora
+5vv|60|b|4/8|6600|c|Wheel of the Black March
+5vw|60|b|4/8|6600|c|Doomsday Candle
+5vx|60|b|7/8|6600|c|Imp Delivery
+5vy|60|b|5/8|6600|c|Arcanite
+5vz|60|b|8/8|6600|c|Dreadsteed of Xoroth
+29g|42
+14c|43|b|5/7
+14t|43|b|6/7
+29h|43||1/6
+144|44|b|3/4
+29i|45||2/6
+29j|45||3/6
+246|47||1/3
+25a|47||2/3
+6dt|47||3/3
+25|48|b|3/4
+dh|48|b|1/3
+n8|48|b|2/3
+614|48
+61g|48
+61h|48
+61i|48
+61r|48
+61t|48||1/3
+61u|48||2/3
+61w|48
+61s|49
+3oz|50|b|3/8
+613|50
+61v|50||3/3
+621|50
+622|50
+61x|51||1/3
+61y|51||2/3
+61z|51||3/3
+62d|51
+62e|51
+29l|55||5/6
+29m|55||6/6
+6o3|60|b|||9|Highpeak the Elder
+3yu|55|b|1/11
+3z1|55|b|2/11
+40r|55|b|4/11
+48v|55|b
+490|55|b
+491|55|b
+492|55|b
+4bl|55|b|1/11
+4n9|55|b
+4r8|55|b
+3z4|56|b|3/11
+3z5|56|b|4/11
+3zk|56|b|7/11
+40q|56|b|6/11
+41l|56|b|3/11
+49y|56|b|1/9
+49z|56|b
+4a0|56|b
+4fi|56|b|2/9
+41q|56|b|4/8
+3zx|57|b|7/11
+4gl|57|b|3/9
+41r|57|b|5/8
+3wp|58|b|5/8
+4id|58|b|4/9
+4ie|58|b|5/9
+41s|58|b|6/8
+4na|58
+4ne|58|b
+4nt|58|b
+4nu|58
+6oa|60|b|||e|Snowcrown the Elder
+6pc|60|b|||e|Windrun the Elder
+40m|60|b|8/11
+4l1|60|b|9/11
+4l2|60|b|11/11
+70d|60|b|||e|Shadows of Doom
+729|60|b|||e|Under the Shadow
+4nc|60|b
+4qd|60
+428|60|b|4/5
+429|60|b|5/5
+42p|60|b
+495|60|b
+499|60|b
+4ex|60|b|10/11

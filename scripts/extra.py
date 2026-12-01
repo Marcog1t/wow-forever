@@ -105,7 +105,7 @@ def oggetti(tok):
         for r in righe:
             p = r.split('|')
             e = stima_livello(p, zone)
-            if e is not None and L - 2 <= e <= L + 4:
+            if e is not None and L - 2 <= e <= L + 5:
                 servono |= set(premi.get(int(p[0]), []))
     servono = sorted(servono, key=lambda i: str(i) in cache)[:MAX_OGGETTI + len(cache)]
     nuovi = 0
