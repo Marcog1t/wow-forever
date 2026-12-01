@@ -61,8 +61,8 @@ def stima_livello(p, zone):
         return int(p[2])
     nome = zc.get(p[5], p[5]) if len(p) > 5 else ''
     z = zr.get(nome)
-    if z and z[2] == 'A':
-        return None
+    if not z or z[2] == 'A':
+        return None  # città e zone sconosciute: livello non stimabile
     x = int(p[4] or 0) if len(p) > 4 else 0
     l = min(range(1, 63), key=lambda L: abs(xp_missione(L) - x)) if x else None
     if z:
