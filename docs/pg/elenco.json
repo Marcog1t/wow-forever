@@ -28,5 +28,15 @@
 "esperienza": 81549,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/123/6821499-avatar.jpg",
 "file": "pg/drakthar-zannafredda.json"
+},
+{
+"slug": "titan-spaccaossa",
+"nome": "Titan Spaccaossa",
+"classe": "Warrior",
+"razza": "Undead",
+"livello": 29,
+"esperienza": 11933,
+"avatar": "https://render.worldofwarcraft.com/forever-eu/character/1/18279169-avatar.jpg",
+"file": "pg/titan-spaccaossa.json"
 }
 ]
