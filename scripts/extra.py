@@ -46,11 +46,23 @@ def oggetti(tok):
         if len(p) >= 10:
             premi[int(p[0])] = [int(x) for x in (p[8] + ',' + p[9]).split(',') if x]
     cache = carica('oggetti.json', {})
+    mappa = cache.setdefault('_premi', {})
+    for q in app.get('diario', []):  # ricompense delle missioni nel diario, dalle API di Blizzard
+        qid = str(q.get('id'))
+        if qid in mappa:
+            continue
+        m = get(f'{API}/data/wow/quest/{qid}?namespace=static-forever-eu&locale={A.LOCALE}', tok)
+        it = (m.get('rewards') or {}).get('items') or {}
+        mappa[qid] = {'scelta': [(i.get('item') or {}).get('id') for i in it.get('choice_of', [])],
+                      'fissi': [(i.get('item') or {}).get('id') for i in it.get('items', [])]}
+    for qid, v in mappa.items():
+        premi[int(qid)] = [i for i in v['scelta'] + v['fissi'] if i]
     servono = {i for q in app.get('diario', []) for i in premi.get(q.get('id'), [])}
     nuovi = 0
     for iid in sorted(servono):
         if str(iid) in cache:
             continue
+        ns = STATICI[0]
         d = None
         for ns in STATICI:
             d = get(f'{API}/data/wow/item/{iid}?namespace={ns}&locale={A.LOCALE}', tok)

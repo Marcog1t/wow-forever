@@ -733,8 +733,8 @@ function diario(){
 
 let OGG={},AMICI=[],ASTA=null;
 const QCOL={Poor:'#9d9d9d',Common:'#ece6d6',Uncommon:'#1eff00',Rare:'#3b8cff',Epic:'#b46cf2',Legendary:'#ff8000'};
-function premi(id){const ix=IDX.find(m=>m.id===id);if(!ix)return [];const eq=(D&&D.equip)||[];
- return [...ix.sc.map(i=>[i,true]),...ix.fi.map(i=>[i,false])].map(([i,sc])=>{const o=OGG[i];if(!o)return null;
+function premi(id){const ix=IDX.find(m=>m.id===id)||{sc:[],fi:[]};const pm=(OGG._premi||{})[id]||{};const sc=ix.sc.length?ix.sc:(pm.scelta||[]),fi=ix.fi.length?ix.fi:(pm.fissi||[]);const eq=(D&&D.equip)||[];
+ return [...sc.map(i=>[i,true]),...fi.map(i=>[i,false])].map(([i,sc])=>{const o=OGG[i];if(!o)return null;
   const cur=eq.filter(e=>(o.slot||[]).includes(e.tipo));const base=(o.slot||[]).length?Math.min(...(o.slot||[]).map(sl=>{const e=eq.find(x=>x.tipo===sl);return e&&e.punteggio!=null?e.punteggio:0})):null;
   const delta=o.usabile&&base!=null&&o.punteggio!=null?Math.round((o.punteggio-base)*10)/10:null;return {...o,id:i,scelta:sc,delta}}).filter(Boolean)}
 function premiHtml(id){const ps=premi(id);if(!ps.length)return '';
