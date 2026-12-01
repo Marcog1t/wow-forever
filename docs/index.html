@@ -470,6 +470,7 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
    <div class="tc-pts"><b id="tc-left" class="big">17</b><small>punti liberi</small></div>
    <div class="tc-pts"><b id="tc-split" class="big">0/0/0</b><small id="tc-split-l">Affl./Demo./Destr.</small></div>
    <div class="btns tc-btns"><label class="tc-bs"><span class="sr">Build</span><select id="tc-bsel" aria-label="Build da caricare"></select></label><button id="tc-iv">Carica la build</button><button id="tc-game" hidden>I miei talenti in gioco</button><button id="tc-undo">Annulla ultimo</button><button id="tc-reset">Azzera</button><button id="tc-copy">Copia build</button></div>
+   <p class="note" id="tc-bdesc" style="margin:8px 0 0;max-width:70ch"></p>
   </div>
   <p class="note" id="tc-msg" aria-live="polite"></p>
   <div class="tc-tabs" role="tablist" id="tc-tabs"></div>
@@ -602,6 +603,7 @@ function rem(id){const i=TC.order.lastIndexOf(id);if(i<0)return;const o=TC.order
  TC.order=o;$('tc-msg').textContent='';saveTC();drawTC()}
 function drawTC(){
  const bs=$('tc-bsel');if(bs.dataset.cl!==PG){bs.innerHTML=BUILDS.map((b,i)=>`<option value="${i}">${esc(b[0])}</option>`).join('');bs.value=buildScelta();bs.dataset.cl=PG}
+ const bd=BUILDS[+bs.value||0];$('tc-bdesc').innerHTML=(bd&&bd[2]||'')+(CLASSE==='Warlock'&&BUILDS.length>1?' <span>Nota: la stima dei danni nella Scheda non conta il demone, quindi la build sul demone lì sembra un po\' più debole di quanto è.</span>':'');
  const r=ranksOf(TC.order),free=Math.max(0,TC.level-9)-TC.order.length;
  $('tc-level').value=TC.level;$('tc-left').textContent=free;$('tc-split').textContent=[0,1,2].map(i=>treePts(r,i)).join('/');$('tc-split-l').textContent=TREES.map(x=>x[1].slice(0,5)+'.').join('/');
  $('tc-tabs').innerHTML=TREES.map((x,i)=>`<button role="tab" aria-pressed="${i===tab}" data-tab="${i}">${x[1]} ${treePts(r,i)}</button>`).join('');
@@ -904,6 +906,13 @@ let TAL_RANK=/^(Siphon Life|Shadowburn|Conflagrate|Incinerate|Bane of Havoc|Wrac
 const WL={TREES,TD,TRAINER,HINT,SPD,TALSP,SCH,IV,TAL_RANK,RAC};
 const TS_WL=["ico","ico","ico","ico","ico","sup","sup","sup","sup","uhp","uhp","uhp","uhp","uhp","den","den","ilt","ilt","idr","idr","idr","fc","fc","fc","pan","pan","pan","ss","ss","ss","sl","mal","mal","mal","mal","mal","iba","iba","nf","nf","sup","fv","fv","fv","sm","sm","sm","sm","sm","msu","msu"];
 let BUILDS=[];
+const DESC_WL=[
+ `<b>40 punti in Affliction, 11 in Demonology.</b> Punta sui <b>tuoi</b> danni e sulla tua resistenza. Prende presto Nightfall (25), Pandemic (27) e Siphon Life (30). In Demonology sceglie Demonic Embrace (+15% Stamina), Demonic Aegis e Demonic Sacrifice: puoi sacrificare il demone e tenerti il bonus. Al 51 arriva Wrack, il talento finale di Affliction. <i>Adatta se giochi molto da solo e vuoi che i DoT facciano il lavoro.</i>`,
+ `<b>39 punti in Affliction, 12 in Demonology.</b> Punta sul <b>demone</b>. Unholy Power (+10% danni del demone) già dal 19-23, Demonic Energies al 24 (il demone si cura con i tuoi incantesimi e prende il mana di Life Tap), Master Summoner alla fine. Pandemic (34) e Siphon Life (40) arrivano più tardi e non prende Wrack. <i>Adatta se livelli con Voidwalker o Felhunter davanti: più tranquilla, ma i tuoi danni crescono più piano.</i>`];
+const DESC_BUILD={Druid:'Gatto e orso: danni in mischia in Cat Form e resistenza in Bear Form. Furor e Feral Instinct presto, Leader of the Pack al 30, Shifting Power al 40.',
+ Warrior:'Arms con arma a due mani: Deep Wounds e Two-Handed Weapon Specialization presto, Sweeping Strikes al 30, Mortal Strike al 40, poi Cruelty ed Enrage in Fury.',
+ Mage:'Frost: Frostbolt più veloce e critici di Gelo (Ice Shards, Shatter, Fingers of Frost), Ice Barrier al 40; poi 18 punti in Arcane per il mana.',
+ Shaman:'Enhancement: critico e Flurry presto, Stormstrike al 25, poi Elemental fino a Trial by Fire e qualche punto in Restoration.'};
 const NOME_BUILD={Druid:'Feral (Timesaver)',Warrior:'Arms (Timesaver)',Mage:'Frost: punti di Timesaver, ordine controllato da me',Shaman:'Enhancement (Timesaver)'};
 const CLASSE_IT={Warlock:'Warlock',Druid:'Druido',Warrior:'Guerriero',Mage:'Mago',Shaman:'Sciamano'};
 const INCANT=['Warlock','Mage'];
@@ -925,7 +934,7 @@ function usaClasse(c,cfg,razza){
  T=TD.map(a=>({id:a[0],en:a[1],it:a[2],tree:a[3],row:a[4],col:a[5],max:a[6],pre:a[7],g:a[8],d:a[9]}));
  TB=Object.fromEntries(T.map(t=>[t.id,t]));BYEN=Object.fromEntries(T.map(t=>[t.en,t]));
  RAC=RAZZE[razza]||(c==='Warlock'?WL.RAC:[]);BOOK=null;bkS='tutte';
- BUILDS=c==='Warlock'?[['Affliction con Wrack (Icy Veins)',WL.IV],['Affliction con Unholy Power (Timesaver)',TS_WL]]:[[NOME_BUILD[c]||'Build da livellamento',IV]];
+ BUILDS=c==='Warlock'?[['Affliction con Wrack (Icy Veins)',WL.IV,DESC_WL[0]],['Affliction con Unholy Power (Timesaver)',TS_WL,DESC_WL[1]]]:[[NOME_BUILD[c]||'Build da livellamento',IV,DESC_BUILD[c]||'']];
  calcolaCosti();
 }
 const PREZZO=[[1,0],[2,10],[4,100],[8,200],[10,300],[12,600],[14,900],[16,1500],[20,2000],[22,2500],[24,3000],[26,4000],[28,5000],[30,6000],[32,7000],[34,8000],[36,9000],[38,10000],[40,11000],[42,12000],[44,13000],[46,14000],[48,16000],[50,18000],[52,20000],[54,22000],[56,24000],[58,26000],[60,28000]];
@@ -1028,6 +1037,7 @@ $('tc-trees').addEventListener('contextmenu',e=>{const b=e.target.closest('.tal-
 $('tc-info').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;a.dataset.act==='add'?add(sel):rem(sel)});
 $('tc-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=+b.dataset.tab;drawTC()});
 $('tc-level').addEventListener('change',e=>{let v=Math.round(+e.target.value)||10;v=Math.min(60,Math.max(10,v));TC.level=v;TC.order=TC.order.slice(0,v-9);saveTC();talenti()});
+$('tc-bsel').addEventListener('change',()=>drawTC());
 $('tc-iv').addEventListener('click',()=>{const bi=+$('tc-bsel').value||0,b=BUILDS[bi];try{localStorage.setItem(chiave('build'),bi)}catch(x){}TC.order=b[1].slice(0,Math.max(0,TC.level-9));saveTC();$('tc-msg').textContent=`Caricata la build "${b[0]}" fino al livello ${TC.level}.`;talenti()});
 $('tc-game').addEventListener('click',()=>{const o=[];const g=(D.talenti||[]).map(x=>[BYEN[x.nome],x.grado]).filter(x=>x[0]).sort((a,b)=>a[0].row-b[0].row);for(const[t,n]of g)for(let i=0;i<n;i++)o.push(t.id);TC.order=o;saveTC();$('tc-msg').textContent='Caricati i talenti che hai in gioco (l\'ordine è per riga, non quello reale).';talenti()});
 $('tc-undo').addEventListener('click',()=>{TC.order.pop();saveTC();talenti()});
