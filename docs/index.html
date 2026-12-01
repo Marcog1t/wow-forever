@@ -590,7 +590,7 @@ function personaggio(){
  $('p-lead').textContent=L<60?`Hai fatto il ${String(pc.toFixed(1)).replace('.',',')}% della strada verso il 60. Il livello ${L+1} arriva tra ${nf((XP[L]||0)-p.esperienza)} XP.`:'';
  const MS=[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Felsteed'],[50,'Inferno'],[60,'Dreadsteed']];
  $('path').innerHTML=`<div class="jt"><i style="width:${pc.toFixed(2)}%"></i>${MS.map(([l,n])=>`<span class="jm ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"></span>`).join('')}<b class="jy" style="left:${pc.toFixed(2)}%">${L}</b></div>`;
- $('pathl').innerHTML=MS.map(([l,n])=>`<span class="jl ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"><b>${l}</b>${n}</span>`).join('');
+ $('pathl').innerHTML=MS.filter(([l])=>l>L).map(([l,n])=>`<span class="jl ${L>=l?'ok':''}" style="left:${(cum(l)/TOT*100).toFixed(2)}%"><b>${l}</b>${n}</span>`).join('');
  $('figs').innerHTML=[[nf(p.esperienza),`XP su ${nf(p.xp_livello)} del livello ${L}`],[nf(manca),'XP al 60'],[p.missioni_completate,'missioni completate'],[p.missioni_in_corso,'missioni nel diario']].map(([v,l])=>`<div class="fg"><div class="big">${esc(v)}</div><small>${esc(l)}</small></div>`).join('');
  const by=Object.fromEntries(D.equip.map(e=>[e.slot,e]));const vuoti=SLOTS.filter(([k])=>!by[k]&&k!=='Off Hand').length;
  $('eq-note').textContent=vuoti?`${vuoti} slot vuoti: qualunque pezzo con Intelletto o Stamina è già un miglioramento.`:'Tutti gli slot sono occupati.';
