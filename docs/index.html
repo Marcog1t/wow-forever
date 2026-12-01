@@ -162,6 +162,12 @@ button[aria-pressed=true]{border-color:var(--fel);color:var(--fel)}
 .ptal .ti{width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid var(--gold)}.ptal .ti img,.ptal .ti svg{width:100%;height:100%;display:block}
 .ptal h3{margin:0}.ptal p{margin:4px 0 0}
 .qr .up{color:var(--fel);font-weight:700}
+.dps-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.dps-top .big{font-size:44px;color:var(--fel);line-height:1}
+.dps h4{font-family:Cinzel,serif;color:var(--gold);margin:18px 0 6px;font-size:16px}
+.dpart{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.dpart .bar{margin:0}.dpart b{text-align:right}
+.dpsf{height:170px}.dpsf svg{width:100%;height:100%}
 .costo{font-size:13px;color:var(--gold);margin-left:auto;white-space:nowrap}
 #prof-extra>.card{margin-top:22px}
 .ptrack{position:relative;height:18px;border-radius:9px;background:var(--pan2);margin:22px 0 6px}
@@ -400,6 +406,16 @@ dialog.det h4{font-family:Cinzel,serif;color:var(--gold);margin:14px 0 6px;font-
   </div>
   <div class="card ptal" id="prox-tal" hidden></div>
   <div class="card journey"><h3 id="lv-title">Livello attuale</h3><div class="lvb"><div class="lvb-t"><i id="lvb-i"></i></div><p class="lvb-l" id="lvb-l"></p></div><h3 id="j-title" style="margin-top:18px">Verso il 60</h3><div class="path" id="path"></div><div class="segl" id="pathl"></div><div class="figs" id="figs"></div></div>
+  <div class="card dps" id="dps-card" style="margin-top:22px" hidden>
+   <h3>Danni stimati</h3>
+   <div class="dps-top"><div><div class="big" id="dps-n">–</div><small>danni al secondo (DPS) su un nemico del tuo livello</small></div>
+    <div class="btns" id="dps-t" style="margin-top:0"></div></div>
+   <div class="btns" id="dps-tal" style="margin-top:6px"></div>
+   <div id="dps-parti"></div>
+   <h4>Cosa cambia salendo di livello</h4><div class="fig dpsf"><svg id="dps-svg" aria-hidden="true"></svg></div><ul class="list" id="dps-liv"></ul>
+   <h4>Quanto vale una statistica</h4><div class="stats" id="dps-val"></div>
+   <p class="note" id="dps-nota"></p>
+  </div>
   <div class="card" style="margin-top:22px"><h3 id="ses-t">Le tue sessioni</h3><p class="lead" id="ses-l"></p><div class="fig ses" id="ses-fig"><svg id="ses-svg" aria-hidden="true"></svg></div><ul class="list" id="ses-list"></ul></div>
   <div class="grid2">
    <div class="card"><h3>Equipaggiamento</h3><p class="note" id="eq-note"></p><div class="doll" id="equip"></div></div>
@@ -1100,6 +1116,90 @@ $('pg-list').addEventListener('click',e=>{const li=e.target.closest('[data-pg]')
 $('pg-list').addEventListener('keydown',e=>{const li=e.target.closest('[data-pg]');if(li&&e.key==='Enter'){$('pg-dlg').close();scegli(li.dataset.pg)}});
 $('am-det-x').addEventListener('click',()=>$('am-det').close());
 
+
+// ---------- Stima dei danni del Warlock ----------
+// Gradi delle magie in WoW Forever (metabot.gg, dati di gioco): [livello, min, max, tempo di lancio, mana] ecc.
+const WS={
+ sb:{n:'Shadow Bolt',s:'sh',d:1,r:[[1,11,15,1.7,25],[6,20,26,2.2,40],[12,37,43,2.8,70],[20,54,62,3,110],[28,73,83,3,160],[36,95,107,3,210],[44,133,149,3,265],[52,180,202,3,315],[60,253,283,3,380]]},
+ imm:{n:'Immolate',s:'fi',d:1,r:[[1,8,15,2,25],[10,17,30,2,45],[20,32,60,2,90],[30,56,95,2,155],[40,72,125,2,220],[50,106,190,2,295],[60,158,275,2,380]]},
+ cor:{n:'Corruption',s:'sh',r:[[4,40,12,2,35],[14,65,15,2,55],[24,132,18,2,100],[34,168,18,2,160],[44,240,18,2,225],[54,342,18,2,290],[60,438,18,2,340]]},
+ boa:{n:'Bane of Agony',s:'sh',r:[[8,72,24,0,25],[18,120,24,0,50],[28,168,24,0,90],[38,252,24,0,130],[48,396,24,0,170],[58,552,24,0,215]]},
+ sil:{n:'Siphon Life',s:'sh',r:[[30,110,30,0,150],[38,190,30,0,205],[48,290,30,0,285],[58,410,30,0,365]]},
+ sp:{n:'Searing Pain',s:'fi',d:1,r:[[18,21,25,1.5,45],[26,30,36,1.5,68],[34,40,48,1.5,91],[42,56,68,1.5,118],[50,78,92,1.5,141],[58,105,123,1.5,168]]},
+ cfg:{n:'Conflagrate',s:'fi',d:1,r:[[25,84,106,0,100],[32,107,137,0,130],[40,128,164,0,165],[48,172,216,0,200],[54,212,266,0,230],[60,251,313,0,255]]},
+ inc:{n:'Incinerate',s:'fi',d:1,r:[[40,90,104,2.5,205],[50,134,156,2.5,265],[60,201,233,2.5,325]]}};
+const grado=(k,L)=>{const r=WS[k].r.filter(x=>x[0]<=L);return r[r.length-1]||null};
+const penBasso=lv=>lv<20?Math.max(.25,1-(20-lv)*.0375):1;
+let DPS_T=30,DPS_B=false;try{DPS_T=+localStorage.getItem('jonny-dps-t')||30;DPS_B=localStorage.getItem('jonny-dps-b')==='1'}catch(e){}
+function talentiGioco(){const g={};for(const x of D.talenti||[])if(BYEN[x.nome])g[BYEN[x.nome].id]=x.grado;return g}
+function stimaDPS(L,t,o){ // t = gradi dei talenti {id:n}; o = {sp,crit,hit,T}
+ const T=o.T,sp=o.sp+(t.dk?L*t.dk/3:0),hit=Math.min(99,96+(t.sup||0)),malv=(t.mal||0);
+ const crit=s=>Math.min(100,o.crit+(s==='sh'?malv:0)+((t.agf&&s==='sp')?2*t.agf:0))/100;
+ const dmgMod=(s,dest)=>(1+(s==='sh'?.02*(t.sm||0):0))*(1+(dest?.02*(t.agf||0):0))*(t.slk?1.03:1);
+ const multDir=dest=>1.5+(dest?.1*(t.ruin||0):0),multDot=1.5+(.5/3)*(t.pan||0);
+ const parti={};let tempo=0,mana=0;const add=(n,v)=>{parti[n]=(parti[n]||0)+v};
+ const hitF=hit/100;
+ // DoT: danno nel tempo rimasto
+ const dot=(k,extra=1)=>{const g=grado(k,L);if(!g)return false;const dur=g[2],tot=g[1],resto=Math.max(0,T-tempo),q=Math.min(1,resto/dur);
+  let frac=q;if(k==='boa'){const tick=Math.floor(Math.min(resto,dur)/2),w=i=>i<4?.5:i<8?1:1.5;let a=0;for(let i=0;i<tick;i++)a+=w(i);frac=a/12}
+  const coef=k==='sil'?.5:Math.min(1,dur/15),c=crit('sh');
+  const v=(tot+sp*coef)*frac*extra*dmgMod('sh')*hitF*(1+c*(multDot-1));add(WS[k].n,v);mana+=g[4];return true};
+ const cast=(k)=>{const g=grado(k,L);let ct=g[3];if(k==='sb'||k==='imm'||k==='inc')ct=Math.max(1.5,ct-.1*(t.bn||0));if(k==='cor')ct=Math.max(0,ct-.4*(t.ico||0));return Math.max(1.5,ct)};
+ const sb=grado('sb',L),inc=t.inc?grado('inc',L):null;
+ const val=(k,g,bonus=1)=>((g[1]+g[2])/2+sp*Math.min(1,cast(k)/3.5)*penBasso(g[0]))*bonus;
+ const csb=cast('sb'),vsb=val('sb',sb)*dmgMod('sh',1)*hitF*(1+crit('sh')*(multDir(1)-1));
+ let isb=1;if(t.isb){const casts=12/csb,up=1-Math.pow(1-crit('sh'),Math.max(1,casts));isb=1+.04*t.isb*up}
+ const scad={cor:-1,boa:-1,sil:-1,imm:-1};let cfgPronto=0,wrackFatto=false;
+ const usaDot=k=>{const ok=k==='sil'?t.sl:true;return ok&&grado(k,L)&&scad[k]<=tempo+.01};
+ let giri=0;
+ while(tempo<T-.01&&giri++<200){const resto=T-tempo;
+  if(usaDot('cor')&&resto>6){tempo+=cast('cor');dot('cor',1+.02*(t.ico||0));scad.cor=tempo+grado('cor',L)[2];continue}
+  if(usaDot('boa')&&resto>8){tempo+=1.5;dot('boa',1+.05*(t.iba||0));scad.boa=tempo+24;continue}
+  if(usaDot('sil')&&resto>8){tempo+=1.5;dot('sil');scad.sil=tempo+30;continue}
+  if(grado('imm',L)&&scad.imm<=tempo+.01&&resto>5){const g=grado('imm',L);tempo+=cast('imm');const c=crit('fi');
+   add('Immolate',(g[1]*(1+.1*(t.aft||0))+sp*.2*penBasso(g[0]))*dmgMod('fi',1)*hitF*(1+c*(multDir(1)-1)));
+   add('Immolate',(g[2]+sp*.65*penBasso(g[0]))*Math.min(1,Math.max(0,T-tempo)/15)*dmgMod('fi',1)*hitF);mana+=g[4];scad.imm=tempo+15;continue}
+  if(t.cfg&&grado('cfg',L)&&scad.imm>tempo&&cfgPronto<=tempo){const g=grado('cfg',L),c=Math.min(1,crit('fi')+.05*(t.fab||0));tempo+=1.5;
+   add('Conflagrate',((g[1]+g[2])/2+sp*.43)*dmgMod('fi',1)*hitF*(1+c*(multDir(1)-1)));mana+=g[4];cfgPronto=tempo+10;if((t.saf||0)<5)scad.imm=tempo;continue}
+  if(t.wr&&!wrackFatto&&resto>6&&scad.cor>tempo){wrackFatto=true;const dps=60+Math.max(0,L-40)*3.2,attivi=['cor','boa','sil'].filter(k=>scad[k]>tempo);
+   add('Wrack',dps*6*dmgMod('sh')*hitF*(1+.12*(t.ss||0)*attivi.length));
+   for(const k of attivi){const g=grado(k,L);add(WS[k].n,(g[1]+sp)*6/g[2]*dmgMod('sh')*hitF);scad[k]-=6}tempo+=6;continue}
+  let f={n:'Shadow Bolt',ct:csb,v:vsb*isb,m:sb[4]};
+  if(inc){const ci=cast('inc'),vi=val('inc',inc,scad.imm>tempo?1.25:1)*dmgMod('fi',1)*hitF*(1+crit('fi')*(multDir(1)-1));if(vi/ci>f.v/f.ct)f={n:'Incinerate',ct:ci,v:vi,m:inc[4]}}
+  if(tempo+f.ct>T+.01)break;tempo+=f.ct;add(f.n,f.v);mana+=f.m}
+ const tot=Object.values(parti).reduce((a,b)=>a+b,0);
+ return {dps:tot/T,parti,mana:Math.round(mana)}}
+function ordineInTalenti(o){const r={};for(const id of o)r[id]=(r[id]||0)+1;return r}
+function talentiA(L){if(!DPS_B&&L===D.profilo.livello)return talentiGioco();const b=BUILDS[buildScelta()];return ordineInTalenti(b[1].slice(0,Math.max(0,L-9)))}
+function dannoWarlock(){const el=$('dps-card');if(CLASSE!=='Warlock'){el.hidden=true;return}el.hidden=false;
+ const p=D.profilo,L=p.livello,g=talentiGioco();
+ const critBase=(p.critico_magie||0)-(g.mal||0)*1; // il critico del gioco include già Malevolence
+ const base={sp:p.spell_power||0,crit:p.critico_magie||0,T:DPS_T};
+ const tNow=talentiA(L),oNow={...base,crit:critBase+(tNow.mal||0)};
+ const r=stimaDPS(L,tNow,oNow);
+ $('dps-n').textContent=nf(Math.round(r.dps));
+ $('dps-t').innerHTML=[15,30,60].map(s=>`<button data-s="${s}" aria-pressed="${DPS_T===s}">${s} s</button>`).join('');
+ $('dps-tal').innerHTML=`<button data-b="0" aria-pressed="${!DPS_B}">Talenti in gioco</button><button data-b="1" aria-pressed="${DPS_B}">Build: ${esc(BUILDS[buildScelta()][0])}</button>`;
+ const tot=Object.values(r.parti).reduce((a,b)=>a+b,0)||1;
+ $('dps-parti').innerHTML=Object.entries(r.parti).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="dpart"><span>${esc(n)}</span><div class="bar"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><b>${nf(Math.round(v))}</b></div>`).join('')+`<p class="note">Danno totale in ${DPS_T} secondi: ${nf(Math.round(tot))} · mana usato: ${nf(r.mana)}${p.mana?` di ${nf(p.mana)}`:''}.${p.mana&&r.mana>p.mana?' Il mana non basta per tutto il combattimento: in pratica dovrai usare Life Tap, e i danni veri saranno un po\' più bassi.':''}</p>`;
+ // livelli futuri
+ const serie=[];for(let l=L;l<=60;l++){serie.push([l,stimaDPS(l,l===L?tNow:ordineInTalenti(BUILDS[buildScelta()][1].slice(0,Math.max(0,l-9))),{...base,crit:critBase+((l===L?tNow:ordineInTalenti(BUILDS[buildScelta()][1].slice(0,Math.max(0,l-9)))).mal||0)}).dps])}
+ const cambi=[];for(let i=1;i<serie.length&&cambi.length<6;i++){const[l,v]=serie[i],prev=serie[i-1][1];const nuovi=[];const tb=ordineInTalenti(BUILDS[buildScelta()][1].slice(0,Math.max(0,l-9))),usate=['sb','imm','cor','boa'].concat(tb.sl?['sil']:[],tb.cfg?['cfg']:[],tb.inc?['inc']:[]);for(const k of usate){const a=grado(k,l),b=grado(k,l-1);if(a&&a!==b)nuovi.push(`${WS[k].n} ${WS[k].r.indexOf(a)+1}`)}
+  const tid=BUILDS[buildScelta()][1][l-10];if(v-prev>.05*prev||nuovi.length)cambi.push(`<li><div class="row"><span>Livello ${l}</span><span class="tag ${v>prev?'ok':''}">${v>=prev?'+':''}${((v/prev-1)*100).toFixed(0)}% · ${nf(Math.round(v))} DPS</span></div><div class="note">${nuovi.length?esc(nuovi.join(', ')):'Talenti'}${tid&&TB[tid]?` · talento della build: ${esc(TB[tid].en)}`:''}</div></li>`)}
+ $('dps-liv').innerHTML=cambi.join('')||'<li class="note">Sei al livello massimo.</li>';
+ const svg=$('dps-svg');const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||serie.length<2){svg.innerHTML='';return}
+  const ml=40,mr=10,mt=10,mb=24,mx=Math.max(...serie.map(x=>x[1]))*1.08,X=l=>ml+(l-L)/Math.max(1,60-L)*(W-ml-mr),Y=v=>mt+(1-v/mx)*(H-mt-mb);
+  let gr='';for(let i=0;i<=3;i++){const v=mx*i/3;gr+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c2438"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#a69db3">${Math.round(v)}</text>`}
+  for(let l=Math.ceil(L/10)*10;l<=60;l+=10)gr+=`<text x="${X(l)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#a69db3">${l}</text>`;
+  const pts=serie.map(([l,v])=>`${X(l).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  svg.innerHTML=gr+`<polyline points="${pts}" fill="none" stroke="#7bd75a" stroke-width="2.5"/><circle cx="${X(L)}" cy="${Y(serie[0][1])}" r="4.5" fill="#7bd75a"/>`};
+ window.__dpsDraw=draw;draw();if(!window.__dro){window.__dro=new ResizeObserver(()=>window.__dpsDraw());window.__dro.observe(svg)}
+ // valore delle statistiche
+ const d=(o)=>stimaDPS(L,tNow,{...oNow,...o}).dps-r.dps;
+ $('dps-val').innerHTML=[['+10 spell power',d({sp:oNow.sp+10})],['+1% critico',d({crit:oNow.crit+1})],['+1% probabilità di colpire',stimaDPS(L,{...tNow,sup:(tNow.sup||0)+1},oNow).dps-r.dps]].map(([k,v])=>`<div><span>${k}</span><b>${v<.05?'già al massimo':'+'+v.toFixed(1).replace('.',',')+' DPS'}</b></div>`).join('');
+ $('dps-nota').textContent=`Stima teorica su un bersaglio fermo del tuo livello: prima i DoT (Corruption, Bane of Agony${tNow.sl?', Siphon Life':''}), poi Immolate e poi Shadow Bolt fino alla fine. Non conta il demone, il movimento, le resistenze e il mana che finisce. Danni delle magie di WoW Forever (metabot.gg); il peso dello spell power e alcuni talenti sono approssimati. Il grafico usa la build scelta e il tuo equipaggiamento di oggi. Per il numero vero usa un damage meter in gioco.`}
+$('dps-t').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;DPS_T=+b.dataset.s;try{localStorage.setItem('jonny-dps-t',DPS_T)}catch(x){}dannoWarlock()});
+$('dps-tal').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;DPS_B=b.dataset.b==='1';try{localStorage.setItem('jonny-dps-b',DPS_B?'1':'0')}catch(x){}dannoWarlock()});
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
  const sub=`${p.razza||'Troll'} ${CLASSE}`;$('sub').textContent=sub+' · WoW Forever EU';$('h-sub').textContent=`${sub} · ${p.fazione==='Alliance'?'Alleanza':'Orda'} · WoW Forever EU`;
@@ -1109,7 +1209,7 @@ function render(){
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- immagini();personaggio();prossimoTalento();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
+ immagini();personaggio();prossimoTalento();dannoWarlock();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
