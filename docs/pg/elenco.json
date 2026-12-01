@@ -18,5 +18,15 @@
 "esperienza": 49960,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
+},
+{
+"slug": "drakthar-zannafredda",
+"nome": "Drakthar Zannafredda",
+"classe": "Mage",
+"razza": "Orc",
+"livello": 45,
+"esperienza": 81549,
+"avatar": "https://render.worldofwarcraft.com/forever-eu/character/123/6821499-avatar.jpg",
+"file": "pg/drakthar-zannafredda.json"
 }
 ]
