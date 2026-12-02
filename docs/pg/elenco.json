@@ -5,7 +5,7 @@
 "classe": "Warlock",
 "razza": "Troll",
 "livello": 28,
-"esperienza": 17,
+"esperienza": 2017,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/248/131923192-avatar.jpg",
 "file": "dati-jonny.json"
 },
@@ -35,7 +35,7 @@
 "classe": "Warrior",
 "razza": "Undead",
 "livello": 29,
-"esperienza": 11933,
+"esperienza": 22004,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/1/18279169-avatar.jpg",
 "file": "pg/titan-spaccaossa.json"
 }
