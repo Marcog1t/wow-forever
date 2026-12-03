@@ -2,7 +2,7 @@
 import json, os, importlib.util
 QUI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(QUI, '..', '..', 'docs', 'classi')
-CLASSI = {'Druid': ('druido', 'Druido'), 'Warrior': ('guerriero', 'Guerriero'), 'Mage': ('mago', 'Mago'), 'Shaman': ('sciamano', 'Sciamano')}
+CLASSI = {'Druid': ('druido', 'Druido'), 'Warrior': ('guerriero', 'Guerriero'), 'Mage': ('mago', 'Mago'), 'Shaman': ('sciamano', 'Sciamano'), 'Paladin': ('paladino', 'Paladino')}
 
 def carica(n):
     s = importlib.util.spec_from_file_location(n, os.path.join(QUI, n + '.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m

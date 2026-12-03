@@ -41,6 +41,7 @@ PESI = {
     'Druid': {'AGILITY': 1.0, 'STRENGTH': 1.0, 'STAMINA': 0.8, 'INTELLECT': 0.4, 'SPIRIT': 0.2},
     'Warrior': {'STRENGTH': 1.0, 'AGILITY': 0.7, 'STAMINA': 0.9},
     'Shaman': {'STRENGTH': 1.0, 'AGILITY': 0.6, 'INTELLECT': 0.6, 'STAMINA': 0.8, 'SPELL_POWER': 0.6},
+    'Paladin': {'STRENGTH': 1.0, 'STAMINA': 0.8, 'INTELLECT': 0.6, 'AGILITY': 0.4, 'SPELL_POWER': 0.5},
 }
 INCANTATORI = ('Warlock', 'Mage')
 

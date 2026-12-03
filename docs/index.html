@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona-192.png">
-<title>WoW Forever Companion</title>
+<title>WoW Forever</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -937,17 +937,19 @@ const DESC_WL=[
 const DESC_BUILD={Druid:'Gatto e orso: danni in mischia in Cat Form e resistenza in Bear Form. Furor e Feral Instinct presto, Leader of the Pack al 30, Shifting Power al 40.',
  Warrior:'Arms con arma a due mani: Deep Wounds e Two-Handed Weapon Specialization presto, Sweeping Strikes al 30, Mortal Strike al 40, poi Cruelty ed Enrage in Fury.',
  Mage:'Frost: Frostbolt più veloce e critici di Gelo (Ice Shards, Shatter, Fingers of Frost), Ice Barrier al 40; poi 18 punti in Arcane per il mana.',
+ Paladin:'Retribution: Benediction e i talenti di Judgement per il mana, Pursuit of Justice al 21, Seal of Command al 22, Vengeance al 30, Unsealed Wrath al 40; poi Divine Strength, Improved Seals e Holy Conduit in Holy.',
  Shaman:'Enhancement: critico e Flurry presto, Stormstrike al 25, poi Elemental fino a Trial by Fire e qualche punto in Restoration.'};
-const NOME_BUILD={Druid:'Feral (Timesaver)',Warrior:'Arms (Timesaver)',Mage:'Frost: punti di Timesaver, ordine controllato da me',Shaman:'Enhancement (Timesaver)'};
+const NOME_BUILD={Druid:'Feral (Timesaver)',Warrior:'Arms (Timesaver)',Mage:'Frost: punti di Timesaver, ordine controllato da me',Shaman:'Enhancement (Timesaver)',Paladin:'Retribution (Method)'};
 const CLASSE_IT={Warlock:'Warlock',Druid:'Druido',Warrior:'Guerriero',Mage:'Mago',Shaman:'Sciamano',Paladin:'Paladino'};
 const INCANT=['Warlock','Mage'];
 const MSC={Warlock:[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Felsteed'],[50,'Inferno'],[60,'Dreadsteed']],
  Druid:[[10,'Bear Form'],[20,'Cat Form'],[30,'Travel Form'],[40,'Cavalcatura'],[50,'Gift of the Wild'],[60,'Livello 60']],
  Warrior:[[10,'Defensive Stance'],[20,'Cleave'],[30,'Berserker Stance'],[40,'Cavalcatura'],[50,'Recklessness'],[60,'Livello 60']],
  Mage:[[10,'Frost Nova'],[20,'Blink'],[30,'Ice Armor'],[40,'Cavalcatura'],[50,'Teleport: Dalaran'],[60,'Livello 60']],
+ Paladin:[[10,'Righteous Fury'],[20,'Consecration'],[30,'Seal of Light'],[40,'Summon Warhorse'],[50,'Holy Wrath'],[60,'Livello 60']],
  Shaman:[[10,'Searing Totem'],[20,'Ghost Wolf'],[30,'Windfury Weapon'],[40,'Cavalcatura'],[50,'Riptide 2'],[60,'Livello 60']],
  _:[[10,'Talenti'],[20,'Livello 20'],[30,'Livello 30'],[40,'Cavalcatura'],[50,'Livello 50'],[60,'Livello 60']]};
-const STATN={Warlock:'Intelletto o Stamina',Mage:'Intelletto o Stamina',Druid:'Agilità, Forza o Stamina',Warrior:'Forza o Stamina',Shaman:'Forza, Intelletto o Stamina'};
+const STATN={Warlock:'Intelletto o Stamina',Mage:'Intelletto o Stamina',Druid:'Agilità, Forza o Stamina',Warrior:'Forza o Stamina',Shaman:'Forza, Intelletto o Stamina',Paladin:'Forza, Intelletto o Stamina'};
 let CLASSE='Warlock',CLASSI={},RAZZE={},ELENCO=[],SENZA_DATI=false;
 function usaClasse(c,cfg,razza){
  SENZA_DATI=c!=='Warlock'&&!cfg;
@@ -1093,7 +1095,7 @@ function immagini(){
 
 $('tr-f').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;TRN=+b.dataset.n;try{localStorage.setItem('jonny-trn',TRN)}catch(x){}trainer()});
 const REPO='https://github.com/Marcog1t/wow-forever/issues/new';
-const issue=t=>`${REPO}?title=${encodeURIComponent(t)}&body=${encodeURIComponent('Richiesta inviata da Jonny Companion.')}`;
+const issue=t=>`${REPO}?title=${encodeURIComponent(t)}&body=${encodeURIComponent('Richiesta inviata dall\'app WoW Forever.')}`;
 const cumXP=l=>{let t=0;for(let i=1;i<l;i++)t+=XP[i]||0;return t};
 function gruppo(){
  const g=ELENCO.filter(e=>!e.errore).map(e=>({...e}));
@@ -1298,7 +1300,7 @@ $('wish').addEventListener('click',e=>{const b=e.target.closest('.qr');if(!b)ret
 function render(){
  const p=D.profilo;$('nome').textContent=p.nome;$('lvl').textContent=p.livello;
  const sub=`${p.razza||'Troll'} ${CLASSE}`;$('sub').textContent=sub+' · WoW Forever EU';$('h-sub').textContent=`${sub} · ${p.fazione==='Alliance'?'Alleanza':'Orda'} · WoW Forever EU`;
- document.title=`${p.nome} · WoW Forever Companion`;
+ document.title=`${p.nome} · WoW Forever`;
  $('tc-lead').textContent=`Gli alberi del ${CLASSE} di WoW Forever`;
  $('g-lead').textContent=`Tutte le magie del ${CLASSE} e le razziali dei ${p.razza||'Troll'}: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.`+(SENZA_DATI?` Talenti, maestro e magie del ${CLASSE_IT[CLASSE]||CLASSE} sono in arrivo: per ora vedi profilo, equipaggiamento, professioni, missioni e lista desideri.`:'');
  const dt=new Date(D.aggiornato);

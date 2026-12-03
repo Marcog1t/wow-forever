@@ -1,4 +1,4 @@
-# Jonny Companion
+# WoW Forever
 
 App companion in italiano per **Jonny Maledetto**, Troll Warlock su WoW Forever EU.
 
