@@ -5,7 +5,7 @@
 "classe": "Warlock",
 "razza": "Troll",
 "livello": 28,
-"esperienza": 2017,
+"esperienza": 2282,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/248/131923192-avatar.jpg",
 "file": "dati-jonny.json"
 },
@@ -15,7 +15,7 @@
 "classe": "Shaman",
 "razza": "Tauren",
 "livello": 47,
-"esperienza": 60941,
+"esperienza": 65284,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
 },
@@ -25,7 +25,7 @@
 "classe": "Mage",
 "razza": "Orc",
 "livello": 45,
-"esperienza": 81549,
+"esperienza": 82524,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/123/6821499-avatar.jpg",
 "file": "pg/drakthar-zannafredda.json"
 },
@@ -35,8 +35,18 @@
 "classe": "Warrior",
 "razza": "Undead",
 "livello": 29,
-"esperienza": 22004,
-"avatar": "https://render.worldofwarcraft.com/forever-eu/character/1/18279169-avatar.jpg",
+"esperienza": 36622,
+"avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/1/18279169-avatar.jpg",
 "file": "pg/titan-spaccaossa.json"
+},
+{
+"slug": "luce-putrida",
+"nome": "Luce Putrida",
+"classe": "Paladin",
+"razza": "Undead",
+"livello": 10,
+"esperienza": 1456,
+"avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/24/171906840-avatar.jpg",
+"file": "pg/luce-putrida.json"
 }
 ]
