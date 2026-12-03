@@ -596,7 +596,7 @@ const chiave=k=>PG==='jonny-maledetto'?'jonny-'+k:k+'-'+PG;
 const saveTC=()=>{try{localStorage.setItem(chiave('talenti'),JSON.stringify(TC))}catch(e){}};
 function caricaTC(){let s=null;try{s=JSON.parse(localStorage.getItem(chiave('talenti'))||'null')}catch(e){}
  const L=D.profilo.livello;TC=s&&Array.isArray(s.order)&&s.order.every(id=>TB[id])?s:{level:L,order:IV.slice(0,Math.max(0,L-9))};
- if(!TB[sel])sel=T[0].id;tab=0}
+ if(T.length&&!TB[sel])sel=T[0].id;tab=0}
 const ranksOf=o=>{const r={};for(const id of o)r[id]=(r[id]||0)+1;return r};
 const treePts=(r,tr,belowRow=99)=>T.filter(t=>t.tree===tr&&t.row<belowRow).reduce((s,t)=>s+(r[t.id]||0),0);
 function valid(o){const r=ranksOf(o);if(o.length>Math.max(0,TC.level-9))return false;
@@ -630,7 +630,7 @@ function drawTC(){
 }
 const it_old=n=>{const m=n.match(/^(.*?)(?: (\d+))?( \(missione\))?$/);const b=m[1],x=IT[b];return x?`<span class="it">${esc(x)}${m[2]?' '+m[2]:''}${m[3]?' <small>(missione)</small>':''} <small>${esc(b)}</small></span>`:esc(n)};
 const itList=s=>esc(s).replace(/ \(missione\)/g,' <small class="note">(missione)</small>');
-const talAt=l=>{const id=TC.order[l-10];if(!id)return null;return {n:TB[id].en,t:'ADX'[TB[id].tree],r:ranksOf(TC.order.slice(0,l-9))[id]}};
+const talAt=l=>{const id=TC&&TC.order[l-10];if(!id||!TB[id])return null;return {n:TB[id].en,t:'ADX'[TB[id].tree],r:ranksOf(TC.order.slice(0,l-9))[id]}};
 
 const DUN=[["Ragefire Chasm","Orgrimmar",9,19],["Hall of Thanes","Dun Morogh",11,19,1],["The Deadmines","Westfall",14,24,1],["Ruins of Lordaeron","Tirisfal Glades",15,24],["Wailing Caverns","The Barrens",15,24],["Shadowfang Keep","Silverpine Forest",18,28],["Blackfathom Deeps","Ashenvale",21,30],["The Stockade","Stormwind",22,30,1],["Excavation Site","Wetlands",24,31],["Razorfen Kraul","Barrens del sud",25,34],["Gnomeregan","Dun Morogh",25,38],["City of Dalaran","Alterac (missioni a Tarren Mill)",26,34],["Scarlet Monastery","Tirisfal Glades",26,45],["The Drowned City","Stranglethorn",30,43],["Razorfen Downs","Barrens del sud",35,44],["Uldaman","Badlands",37,47],["Krol'dok Stronghold","Riverglades",37,47],["Zul'Farrak","Tanaris",40,50],["Maraudon","Desolace",41,50],["Sunken Temple","Swamp of Sorrows",46,54],["Alcaz Prison","Dustwallow Marsh",48,53],["Blackrock Depths","Blackrock Mountain",50,60],["Dire Maul","Feralas",52,60],["Lower Blackrock Spire","Blackrock Mountain",54,60],["Scholomance","Western Plaguelands",54,60],["Stratholme","Eastern Plaguelands",54,60],["Blackmaw Hold","Azshara",55,60],["Shaper's Terrace","Un'Goro Crater",58,60]];
 
@@ -939,7 +939,7 @@ const DESC_BUILD={Druid:'Gatto e orso: danni in mischia in Cat Form e resistenza
  Mage:'Frost: Frostbolt più veloce e critici di Gelo (Ice Shards, Shatter, Fingers of Frost), Ice Barrier al 40; poi 18 punti in Arcane per il mana.',
  Shaman:'Enhancement: critico e Flurry presto, Stormstrike al 25, poi Elemental fino a Trial by Fire e qualche punto in Restoration.'};
 const NOME_BUILD={Druid:'Feral (Timesaver)',Warrior:'Arms (Timesaver)',Mage:'Frost: punti di Timesaver, ordine controllato da me',Shaman:'Enhancement (Timesaver)'};
-const CLASSE_IT={Warlock:'Warlock',Druid:'Druido',Warrior:'Guerriero',Mage:'Mago',Shaman:'Sciamano'};
+const CLASSE_IT={Warlock:'Warlock',Druid:'Druido',Warrior:'Guerriero',Mage:'Mago',Shaman:'Sciamano',Paladin:'Paladino'};
 const INCANT=['Warlock','Mage'];
 const MSC={Warlock:[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Felsteed'],[50,'Inferno'],[60,'Dreadsteed']],
  Druid:[[10,'Bear Form'],[20,'Cat Form'],[30,'Travel Form'],[40,'Cavalcatura'],[50,'Gift of the Wild'],[60,'Livello 60']],
@@ -948,9 +948,12 @@ const MSC={Warlock:[[10,'Voidwalker'],[20,'Succubus'],[30,'Felhunter'],[40,'Fels
  Shaman:[[10,'Searing Totem'],[20,'Ghost Wolf'],[30,'Windfury Weapon'],[40,'Cavalcatura'],[50,'Riptide 2'],[60,'Livello 60']],
  _:[[10,'Talenti'],[20,'Livello 20'],[30,'Livello 30'],[40,'Cavalcatura'],[50,'Livello 50'],[60,'Livello 60']]};
 const STATN={Warlock:'Intelletto o Stamina',Mage:'Intelletto o Stamina',Druid:'Agilità, Forza o Stamina',Warrior:'Forza o Stamina',Shaman:'Forza, Intelletto o Stamina'};
-let CLASSE='Warlock',CLASSI={},RAZZE={},ELENCO=[];
+let CLASSE='Warlock',CLASSI={},RAZZE={},ELENCO=[],SENZA_DATI=false;
 function usaClasse(c,cfg,razza){
- if(c==='Warlock'||!cfg){({TREES,TD,TRAINER,HINT,SPD,TALSP,SCH,IV,TAL_RANK}=WL)}
+ SENZA_DATI=c!=='Warlock'&&!cfg;
+ if(c==='Warlock'){({TREES,TD,TRAINER,HINT,SPD,TALSP,SCH,IV,TAL_RANK}=WL)}
+ else if(!cfg){TREES=[['Albero 1','Albero 1','#888'],['Albero 2','Albero 2','#888'],['Albero 3','Albero 3','#888']];TD=[];TRAINER={};HINT={};SPD={};TALSP={};IV=[];TAL_RANK=/(?!)/;
+  SCH={A:[TREES[0][1],TREES[0][2]],D:[TREES[1][1],TREES[1][2]],X:[TREES[2][1],TREES[2][2]],R:['Razziali','#7bd75a']}}
  else{const L='ADX';TREES=cfg.alberi.map(([n,col])=>[n,n,col]);TD=cfg.td;TRAINER=cfg.trainer;HINT=cfg.hint||{};IV=cfg.build;
   SPD=Object.fromEntries(Object.entries(cfg.magie).map(([n,[i,d]])=>[n,[L[i],d]]));
   SCH={A:[TREES[0][1],TREES[0][2]],D:[TREES[1][1],TREES[1][2]],X:[TREES[2][1],TREES[2][2]],R:['Razziali','#7bd75a']};
@@ -1297,11 +1300,11 @@ function render(){
  const sub=`${p.razza||'Troll'} ${CLASSE}`;$('sub').textContent=sub+' · WoW Forever EU';$('h-sub').textContent=`${sub} · ${p.fazione==='Alliance'?'Alleanza':'Orda'} · WoW Forever EU`;
  document.title=`${p.nome} · WoW Forever Companion`;
  $('tc-lead').textContent=`Gli alberi del ${CLASSE} di WoW Forever`;
- $('g-lead').textContent=`Tutte le magie del ${CLASSE} e le razziali dei ${p.razza||'Troll'}: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.`;
+ $('g-lead').textContent=`Tutte le magie del ${CLASSE} e le razziali dei ${p.razza||'Troll'}: quelle che hai già e quelle che arriveranno. I nomi sono quelli del gioco, le descrizioni in italiano.`+(SENZA_DATI?` Talenti, maestro e magie del ${CLASSE_IT[CLASSE]||CLASSE} sono in arrivo: per ora vedi profilo, equipaggiamento, professioni, missioni e lista desideri.`:'');
  const dt=new Date(D.aggiornato);
  $('foot').textContent=`Dati aggiornati al ${isNaN(dt)?D.aggiornato:dt.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Si aggiornano da soli ogni 2 ore, dopo che esci dal gioco. Fonti: Blizzard API, Icy Veins, Wowhead, Conquest Capped.`;
  $('tc-game').hidden=!(D.talenti&&D.talenti.length);
- immagini();personaggio();listaDesideri();prossimoTalento();guidaWarlock();demoniWarlock();dannoWarlock();upgradeMissioni();amici();sessioni();asta();zone();trainer();dungeons();talenti();grimorio();professioni();
+ const sicuro=f=>{try{f()}catch(e){console.warn(e)}};sicuro(()=>{immagini()});sicuro(()=>{personaggio()});sicuro(()=>{listaDesideri()});sicuro(()=>{prossimoTalento()});sicuro(()=>{guidaWarlock()});sicuro(()=>{demoniWarlock()});sicuro(()=>{dannoWarlock()});sicuro(()=>{upgradeMissioni()});sicuro(()=>{amici()});sicuro(()=>{sessioni()});sicuro(()=>{asta()});sicuro(()=>{zone()});sicuro(()=>{trainer()});sicuro(()=>{dungeons()});sicuro(()=>{talenti()});sicuro(()=>{grimorio()});sicuro(()=>{professioni()});
 }
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
