@@ -15,7 +15,7 @@
 "classe": "Shaman",
 "razza": "Tauren",
 "livello": 48,
-"esperienza": 4111,
+"esperienza": 65285,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
 },
@@ -24,9 +24,9 @@
 "nome": "Drakthar Zannafredda",
 "classe": "Mage",
 "razza": "Orc",
-"livello": 45,
-"esperienza": 82524,
-"avatar": "https://render.worldofwarcraft.com/forever-eu/character/123/6821499-avatar.jpg",
+"livello": 46,
+"esperienza": 48280,
+"avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/123/6821499-avatar.jpg",
 "file": "pg/drakthar-zannafredda.json"
 },
 {
@@ -44,8 +44,8 @@
 "nome": "Luce Putrida",
 "classe": "Paladin",
 "razza": "Undead",
-"livello": 10,
-"esperienza": 1456,
+"livello": 15,
+"esperienza": 2176,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/24/171906840-avatar.jpg",
 "file": "pg/luce-putrida.json"
 }
