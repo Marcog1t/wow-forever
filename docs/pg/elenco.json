@@ -24,20 +24,15 @@
 "nome": "Drakthar Zannafredda",
 "classe": "Mage",
 "razza": "Orc",
-"livello": 47,
-"esperienza": 109211,
+"livello": 49,
+"esperienza": 18627,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/123/6821499-avatar.jpg",
 "file": "pg/drakthar-zannafredda.json"
 },
 {
 "slug": "titan-spaccaossa",
 "nome": "Titan Spaccaossa",
-"classe": "Warrior",
-"razza": "Undead",
-"livello": 31,
-"esperienza": 29717,
-"avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/1/18279169-avatar.jpg",
-"file": "pg/titan-spaccaossa.json"
+"errore": "Non trovato: serve almeno il livello 10 e un logout dopo l'ultima sessione."
 },
 {
 "slug": "luce-putrida",
