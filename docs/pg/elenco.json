@@ -15,7 +15,7 @@
 "classe": "Shaman",
 "razza": "Tauren",
 "livello": 49,
-"esperienza": 87772,
+"esperienza": 95545,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
 },
@@ -32,15 +32,20 @@
 {
 "slug": "titan-spaccaossa",
 "nome": "Titan Spaccaossa",
-"errore": "Non trovato: serve almeno il livello 10 e un logout dopo l'ultima sessione."
+"classe": "Warrior",
+"razza": "Undead",
+"livello": 31,
+"esperienza": 29717,
+"avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/1/18279169-avatar.jpg",
+"file": "pg/titan-spaccaossa.json"
 },
 {
 "slug": "luce-putrida",
 "nome": "Luce Putrida",
 "classe": "Paladin",
 "razza": "Undead",
-"livello": 21,
-"esperienza": 20632,
+"livello": 22,
+"esperienza": 21404,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/24/171906840-avatar.jpg",
 "file": "pg/luce-putrida.json"
 }
