@@ -3164,3 +3164,4 @@
 99326|Your First Horse|0|0|0|Hillsbrad Foothills|3|72:25|5656,5655,2414|
 99411|Kyle's Gone Missing!|0|0|625|Mulgore|0|81:100||
 99670|Return to Jereman|0|0|75|Mount Hyjal|1|2765:150|275738|
+100361|You're Hired!|0|0|0|The Barrens|0|2587:3000||262888
