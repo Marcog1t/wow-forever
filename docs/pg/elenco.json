@@ -24,8 +24,8 @@
 "nome": "Drakthar Zannafredda",
 "classe": "Mage",
 "razza": "Orc",
-"livello": 54,
-"esperienza": 165041,
+"livello": 55,
+"esperienza": 29604,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/123/6821499-avatar.jpg",
 "file": "pg/drakthar-zannafredda.json"
 },
@@ -34,8 +34,8 @@
 "nome": "Titan Spaccaossa",
 "classe": "Warrior",
 "razza": "Undead",
-"livello": 33,
-"esperienza": 45472,
+"livello": 34,
+"esperienza": 30345,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/1/18279169-avatar.jpg",
 "file": "pg/titan-spaccaossa.json"
 },
