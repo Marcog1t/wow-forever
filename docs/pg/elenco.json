@@ -15,7 +15,7 @@
 "classe": "Shaman",
 "razza": "Tauren",
 "livello": 58,
-"esperienza": 8312,
+"esperienza": 8848,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
 },
@@ -35,7 +35,7 @@
 "classe": "Warrior",
 "razza": "Undead",
 "livello": 35,
-"esperienza": 5904,
+"esperienza": 10626,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/1/18279169-avatar.jpg",
 "file": "pg/titan-spaccaossa.json"
 },
@@ -44,8 +44,8 @@
 "nome": "Luce Putrida",
 "classe": "Paladin",
 "razza": "Undead",
-"livello": 32,
-"esperienza": 51920,
+"livello": 34,
+"esperienza": 6263,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/24/171906840-avatar.jpg",
 "file": "pg/luce-putrida.json"
 }
