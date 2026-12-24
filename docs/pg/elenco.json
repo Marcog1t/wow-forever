@@ -14,8 +14,8 @@
 "nome": "Nocciolone Troncostorto",
 "classe": "Shaman",
 "razza": "Tauren",
-"livello": 59,
-"esperienza": 57756,
+"livello": 60,
+"esperienza": 0,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/69/5293637-avatar.jpg",
 "file": "pg/nocciolone-troncostorto.json"
 },
@@ -25,7 +25,7 @@
 "classe": "Mage",
 "razza": "Orc",
 "livello": 59,
-"esperienza": 41448,
+"esperienza": 173674,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/123/6821499-avatar.jpg",
 "file": "pg/drakthar-zannafredda.json"
 },
@@ -35,7 +35,7 @@
 "classe": "Warrior",
 "razza": "Undead",
 "livello": 36,
-"esperienza": 25162,
+"esperienza": 33796,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/1/18279169-avatar.jpg",
 "file": "pg/titan-spaccaossa.json"
 },
@@ -44,8 +44,8 @@
 "nome": "Luce Putrida",
 "classe": "Paladin",
 "razza": "Undead",
-"livello": 37,
-"esperienza": 74549,
+"livello": 38,
+"esperienza": 13887,
 "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/24/171906840-avatar.jpg",
 "file": "pg/luce-putrida.json"
 }
